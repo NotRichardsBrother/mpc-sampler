@@ -927,7 +927,7 @@ body:not(.skin-v5) .openbadge{display:none}
 <script>
 (function(){
 "use strict";
-var NAMES=["Kick","Snare","Closed Hat","Open Hat","Clap","Rim","Low Tom","Mid Tom","High Tom","Crash","Ride","808 Sub","Cowbell","Shaker","Chord Stab","FX"];
+var NAMES=["Punch Kick","Closed Hat","Boom Snare","Bright Crash","808 Sub Kick","Open Hat","Tight Snare","Dark Crash","Dusty Kick","Pedal Hat","Clap Snare","Splash Crash","Trap Kick","Sizzle Hat","Rim Snare","China Crash"];
 var NP=16, STEPS=16;
 function mkPads(){var a=[];for(var i=0;i<NP;i++){a.push({buf:null,raw:null,tuned:null,atOn:false,name:null,src:"DRUM",vol:1,pitch:0,trim:0,steps:new Array(STEPS).fill(false)});}return a;}
 var pads=mkPads();
@@ -1047,26 +1047,26 @@ function metalHat(t,dur,peak,out){
   noise(t,dur,peak*0.5,"highpass",8000,0,out);
 }
 var synth={
-  0:function(t,p){osc("sine",150*p,45*p,t,0.45,1.1,null,0.12);noise(t,0.02,0.3,"lowpass",3000);},
-  1:function(t,p){osc("triangle",190*p,120*p,t,0.18,0.6);noise(t,0.2,0.8,"highpass",1500);},
-  2:function(t,p){chokeOpenHat(t);metalHat(t,0.05,0.35,hatOut(false));},
-  3:function(t,p){chokeOpenHat(t);metalHat(t,0.45,0.3,hatOut(true));},
-  4:function(t,p){for(var i=0;i<3;i++)noise(t+i*0.012,0.02,0.6,"bandpass",1200*p,1.2);noise(t+0.036,0.25,0.7,"bandpass",1200*p,1.2);},
-  5:function(t,p){osc("triangle",1700*p,400*p,t,0.05,0.5);noise(t,0.03,0.4,"bandpass",2500*p,3);},
-  6:function(t,p){osc("sine",140*p,70*p,t,0.4,0.9,null,0.2);},
-  7:function(t,p){osc("sine",200*p,100*p,t,0.35,0.9,null,0.18);},
-  8:function(t,p){osc("sine",280*p,150*p,t,0.3,0.9,null,0.18);},
-  9:function(t,p){noise(t,1.6,0.45,"highpass",5000);metalHat(t,1.2,0.12,busIn);},
-  10:function(t,p){metalHat(t,0.9,0.12,busIn);osc("square",520*p,520*p,t,0.25,0.05);},
-  11:function(t,p){var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(110*p,t);o.frequency.exponentialRampToValueAtTime(45*p,t+0.08);
-    g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(1.1,t+0.01);g.gain.setTargetAtTime(0.0001,t+0.9,0.25);
-    var sh=ctx.createWaveShaper();var c=new Float32Array(256);for(var i=0;i<256;i++){var x=i/128-1;c[i]=Math.tanh(x*2);}sh.curve=c;
-    o.connect(g);g.connect(sh);sh.connect(busIn);o.start(t);o.stop(t+2.2);},
-  12:function(t,p){var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2600*p;bp.Q.value=2;var g=ctx.createGain();env(g,t,0.003,0.9,0.35);bp.connect(g);g.connect(busIn);
-    [560,845].forEach(function(f){var o=ctx.createOscillator();o.type="square";o.frequency.value=f*p;o.connect(bp);o.start(t);o.stop(t+0.45);});},
-  13:function(t,p){noise(t,0.07,0.5,"highpass",6000*p);},
-  14:function(t,p){[220,261.63,329.63,392].forEach(function(f){osc("sawtooth",f*p,null,t,0.35,0.18);});},
-  15:function(t,p){osc("sawtooth",200*p,2400*p,t,0.6,0.25,null,0.6);noise(t,0.6,0.2,"bandpass",1500,1);}
+  // Column 1 (Pads 1,5,9,13 -> 0,4,8,12): 4 distinct Kicks
+  0:function(t,p){osc("sine",165*p,46*p,t,0.42,1.15,null,0.11);noise(t,0.018,0.32,"lowpass",3200);},
+  4:function(t,p){osc("sine",92*p,34*p,t,0.78,1.2,null,0.22);osc("triangle",62*p,34*p,t,0.5,0.25,null,0.18);},
+  8:function(t,p){osc("triangle",128*p,48*p,t,0.32,1.0,null,0.08);noise(t,0.035,0.28,"bandpass",950*p,1.5);},
+  12:function(t,p){osc("sine",210*p,42*p,t,0.36,1.15,null,0.06);noise(t,0.01,0.45,"highpass",2200);},
+  // Column 2 (Pads 2,6,10,14 -> 1,5,9,13): 4 distinct Hi-Hats
+  1:function(t,p){chokeOpenHat(t);metalHat(t,0.05,0.38,hatOut(false));},
+  5:function(t,p){chokeOpenHat(t);metalHat(t,0.48,0.34,hatOut(true));},
+  9:function(t,p){chokeOpenHat(t);metalHat(t,0.08,0.32,hatOut(false));noise(t,0.04,0.28,"bandpass",5200*p,2.2);},
+  13:function(t,p){chokeOpenHat(t);metalHat(t,0.28,0.26,hatOut(true));noise(t,0.22,0.32,"highpass",6800*p);},
+  // Column 3 (Pads 3,7,11,15 -> 2,6,10,14): 4 distinct Snares
+  2:function(t,p){osc("triangle",185*p,110*p,t,0.19,0.68);noise(t,0.22,0.85,"highpass",1400);},
+  6:function(t,p){osc("sine",255*p,155*p,t,0.12,0.6);noise(t,0.13,0.82,"highpass",2600);},
+  10:function(t,p){osc("triangle",200*p,130*p,t,0.11,0.42);for(var i=0;i<3;i++)noise(t+i*0.011,0.022,0.62,"bandpass",1350*p,1.3);noise(t+0.032,0.22,0.75,"highpass",1800);},
+  14:function(t,p){osc("triangle",480*p,290*p,t,0.055,0.78);noise(t,0.05,0.48,"bandpass",2800*p,2.5);},
+  // Column 4 (Pads 4,8,12,16 -> 3,7,11,15): 4 distinct Crashes
+  3:function(t,p){metalHat(t,1.15,0.36,busIn);noise(t,1.1,0.52,"highpass",4800*p);},
+  7:function(t,p){metalHat(t,1.25,0.32,busIn);noise(t,1.2,0.48,"bandpass",3100*p,0.9);},
+  11:function(t,p){metalHat(t,0.42,0.38,busIn);noise(t,0.38,0.55,"highpass",6200*p);},
+  15:function(t,p){metalHat(t,0.9,0.4,busIn);noise(t,0.85,0.58,"bandpass",4200*p,1.6);osc("square",540*p,320*p,t,0.14,0.16);}
 };
 var playChan=null;
 function playBuf(buf,t,rate,trim,vol,hatMode){
@@ -1085,7 +1085,7 @@ function trigger(i,t,vel){
   t=t||ctx.currentTime;
   playChan=(pd.src&&pd.src!=="DRUM")?MX.mic:MX.npc;
   if(pd.buf){
-    playBuf(pd.buf,t,p,pd.trim,pd.vol*(vel==null?1:vel),pd.src==="DRUM"?null:(i===2?"choke":i===3?"open":null));
+    playBuf(pd.buf,t,p,pd.trim,pd.vol*(vel==null?1:vel),pd.src==="DRUM"?null:((i===1||i===9)?"choke":(i===5||i===13)?"open":null));
     playChan=null;
   }else{
     var pg=ctx.createGain();pg.gain.value=pd.vol*(vel==null?1:vel);pg.connect(MX.npc);
@@ -1167,9 +1167,9 @@ function toggleRec(){audio();recording=!recording;if(recording&&!playing)play();
 /* ================= presets ================= */
 function S(str){return str.replace(/[^x.]/g,"").split("").map(function(c){return c==="x";});}
 var PRESETS={
-  boombap:{bpm:90,swing:30,p:{0:"x.......x.x.....",1:"....x.......x...",2:"x.x.x.x.x.x.x.x.",3:"..............x."}},
-  trap:{bpm:140,swing:0,p:{0:"x.....x...x.....",1:"........x.......",2:"x.xxx.x.x.xxx.xx",11:"x.....x...x....."}},
-  house:{bpm:124,swing:0,p:{0:"x...x...x...x...",4:"....x.......x...",2:"..x...x...x...x.",3:"..x...x...x...x.",13:"..............x."}},
+  boombap:{bpm:90,swing:30,p:{0:"x.......x.x.....",2:"....x.......x...",1:"x.x.x.x.x.x.x.x.",5:"..............x."}},
+  trap:{bpm:140,swing:0,p:{12:"x.....x...x.....",4:"x.....x...x.....",6:"........x.......",1:"x.xxx.x.x.xxx.xx"}},
+  house:{bpm:124,swing:0,p:{0:"x...x...x...x...",10:"....x.......x...",1:"..x...x...x...x.",5:"..x...x...x...x.",3:"x..............."}},
   empty:{bpm:null,swing:null,p:{}}
 };
 function loadPreset(k){
