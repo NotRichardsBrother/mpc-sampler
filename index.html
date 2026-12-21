@@ -631,28 +631,23 @@ body:not(.skin-v5) .openbadge{display:none}
 #view-mic .exphead{background:linear-gradient(180deg,#33322d 0%,#22211e 60%,#141412 100%)!important;color:#f0ece2!important;border:1px solid #0c0c0b!important}
 
 /* Distinct hardware colorways: FX & Grit (Industrial Amber-Bronze) + Mic & Auto-Tune (Sleek Anodized Studio Red) */
-#view-fx .exphead{background:linear-gradient(180deg,#7a5a36 0%,#533b21 55%,#3d2a16 100%) !important;border-bottom:1px solid #1e1308 !important;color:#fff3df !important;}
+#view-fx .exphead{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,rgba(0,0,0,.05) 1px 3px),linear-gradient(180deg,#8c6438 0%,#634422 55%,#472f15 100%) !important;border:1px solid #1e1308 !important;color:#fff3df !important;}
 #view-fx .exphead .eh-name{color:#fff3df !important;}
-#view-fx .exphead .eh-btn{background:rgba(0,0,0,.35) !important;color:#ffd08a !important;border-color:rgba(255,208,138,.45) !important;}
-#view-fx .body{background:linear-gradient(180deg,#493520 0%,#352616 55%,#261a0e 100%) !important;color:#f5e6d0 !important;}
-#view-fx .fxcard{background:linear-gradient(180deg,rgba(24,15,7,.72),rgba(16,10,4,.86)) !important;border-color:rgba(240,168,68,.28) !important;}
-#view-fx .fxname{color:#ffca7a !important;}
-#view-fx .sfxbtn{background:linear-gradient(180deg,#4e3820,#2e2012) !important;border-color:rgba(240,168,68,.35) !important;color:#ffe6be !important;}
-#view-fx .sfxbtn:active,#view-fx .sfxbtn.on{background:linear-gradient(180deg,#f0a030,#c47412) !important;color:#1a0e04 !important;}
+#view-fx .exphead .eh-btn{background:rgba(0,0,0,.38) !important;color:#ffd08a !important;border-color:rgba(255,208,138,.5) !important;}
+#view-fx .face{color:#fff3df !important;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,.06) 1px 3px),linear-gradient(180deg,#5b4022 0%,#3e2b16 55%,#271a0c 100%) !important;border:1px solid #1a1006 !important;box-shadow:inset 6px 0 0 #47321b,inset -6px 0 0 #47321b,inset 0 1px 0 rgba(255,210,145,.22),0 6px 16px rgba(0,0,0,.7) !important;}
+#view-fx .face .brandrow .bs,#view-fx .face label,#view-fx .face .status,#view-fx .face .kval{color:#ffd699 !important;}
+#view-fx .face .kbox,#view-fx .face .box,#view-fx .face .panel{background:rgba(22,12,4,.48) !important;border-color:rgba(255,190,95,.28) !important;color:#fff3df !important;}
 
-#view-mic .exphead{background:linear-gradient(180deg,#a62432 0%,#7d1722 55%,#5c0e17 100%) !important;border-bottom:1px solid #2b060a !important;color:#fff0f2 !important;}
+#view-mic .exphead{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,rgba(0,0,0,.05) 1px 3px),linear-gradient(180deg,#b82635 0%,#8c1824 55%,#660e18 100%) !important;border:1px solid #2b060a !important;color:#fff0f2 !important;}
 #view-mic .exphead .eh-name{color:#fff0f2 !important;}
-#view-mic .exphead .eh-btn{background:rgba(0,0,0,.32) !important;color:#ffd4d9 !important;border-color:rgba(255,200,208,.45) !important;}
-#view-mic .body{background:linear-gradient(180deg,#6e1620 0%,#4e0d15 58%,#36080d 100%) !important;color:#ffecee !important;padding:10px 10px 12px !important;}
-#view-mic .mic-card,#view-mic .at-card,#view-mic .vox-box,#view-mic .vu-wrap{background:linear-gradient(180deg,rgba(32,5,9,.68),rgba(20,3,6,.82)) !important;border-color:rgba(255,140,152,.28) !important;padding:8px !important;margin-bottom:8px !important;}
-#view-mic .ctrl{gap:6px !important;}
-#view-mic .vu-meter{height:58px !important;}
+#view-mic .exphead .eh-btn{background:rgba(0,0,0,.35) !important;color:#ffd4d9 !important;border-color:rgba(255,200,208,.5) !important;}
+#view-mic .face{color:#ffecee !important;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,.06) 1px 3px),linear-gradient(180deg,#821824 0%,#5c0f18 55%,#3b080e 100%) !important;border:1px solid #260408 !important;box-shadow:inset 6px 0 0 #66121b,inset -6px 0 0 #66121b,inset 0 1px 0 rgba(255,160,170,.22),0 6px 16px rgba(0,0,0,.7) !important;padding:9px 10px 11px !important;}
+#view-mic .face .brandrow .bs,#view-mic .face label,#view-mic .face .status,#view-mic .face .kval{color:#ffc7ce !important;}
+#view-mic .face .kbox,#view-mic .face .box,#view-mic .face .panel{background:rgba(28,4,8,.48) !important;border-color:rgba(255,140,152,.3) !important;color:#ffecee !important;padding:7px !important;}
 
-/* Harmonize collapsed rack slices with the new FX Bronze and Mic Crimson finishes */
-.slot-btn[data-unit="fx"] img{filter:sepia(0.55) saturate(1.45) hue-rotate(-14deg) brightness(0.95) contrast(1.06);}
-.slot-btn[data-unit="mic"] img{filter:sepia(0.72) saturate(2.35) hue-rotate(-52deg) brightness(0.88) contrast(1.08);}
-.slot-btn[data-unit="mic"]{aspect-ratio:auto;}
-.slot-btn[data-unit="mic"] img{max-height:112px;object-fit:cover;object-position:center;}
+/* Harmonize collapsed rack art slices for FX (amber-bronze) and Mic (sleek studio red) */
+img[src*="v6-fx"]{filter:sepia(0.68) saturate(1.85) hue-rotate(-14deg) brightness(0.96) contrast(1.08) !important;}
+img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightness(0.86) contrast(1.12) !important;max-height:106px !important;object-fit:cover !important;object-position:center !important;}
 
 </style>
 </head>
