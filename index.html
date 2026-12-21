@@ -620,6 +620,15 @@ body:not(.skin-v5) .openbadge{display:none}
 
 @keyframes machVibe{0%,100%{transform:translate3d(0,0,0)}14%{transform:translate3d(-3px,1px,0)}28%{transform:translate3d(3px,-1px,0)}42%{transform:translate3d(-2.5px,-1px,0)}56%{transform:translate3d(2.5px,1px,0)}70%{transform:translate3d(-1.5px,0,0)}84%{transform:translate3d(1.5px,0,0)}}
 .acc-exp.vibing{animation:machVibe .36s linear 1}
+
+/* blue aluminum + matching chassis color on every open collapse header (.exphead) */
+#view-mpc .exphead{background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.04) 1px 3px),linear-gradient(180deg,#a6c2d9 0%,#7fa3c2 55%,#6589a8 100%)!important;color:#0c151e!important;border:1px solid #1b242e!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important}
+#view-mpc .exphead .eh-name{color:#0c151e!important;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+#view-mpc .exphead .eh-btn{background:rgba(12,21,30,.82)!important;color:#e8f2fa!important;border-color:#0c151e!important}
+#view-soul .exphead{background:linear-gradient(180deg,#643b8e 0%,#452468 60%,#2e1648 100%)!important;color:#f3ebff!important;border:1px solid #1b0b2e!important}
+#view-mixer .exphead{background:linear-gradient(180deg,#5a5c62 0%,#3c3e43 60%,#292a2e 100%)!important;color:#eef0f3!important;border:1px solid #151618!important}
+#view-fx .exphead{background:linear-gradient(180deg,#40403d 0%,#292a27 60%,#181917 100%)!important;color:#eceee8!important;border:1px solid #0e0f0e!important}
+#view-mic .exphead{background:linear-gradient(180deg,#33322d 0%,#22211e 60%,#141412 100%)!important;color:#f0ece2!important;border:1px solid #0c0c0b!important}
 </style>
 </head>
 <body class="skin-v5">
@@ -1860,6 +1869,7 @@ function servoSound(open,v){
     }
   }catch(e){}
 }
+var ANIM={an:null,buf:null,raf:0,lastRail:0};
 function ensureAnalyser(){
   if(ANIM.an||!ctx||!masterGain)return;
   ANIM.an=ctx.createAnalyser();ANIM.an.fftSize=1024;ANIM.an.smoothingTimeConstant=0.6;
