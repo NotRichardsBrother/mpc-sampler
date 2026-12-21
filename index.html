@@ -608,6 +608,9 @@ body:not(.skin-v5) .openbadge{display:none}
 .mxstereo{flex:1}
 @media (max-width:360px){.mxch{grid-template-columns:64px 1fr 34px auto}}
 @media (prefers-reduced-motion:reduce){.expander{transition-duration:.01s}.expander .face{animation-duration:.01s!important}}
+
+@keyframes machVibe{0%,100%{transform:translate3d(0,0,0)}14%{transform:translate3d(-3px,1px,0)}28%{transform:translate3d(3px,-1px,0)}42%{transform:translate3d(-2.5px,-1px,0)}56%{transform:translate3d(2.5px,1px,0)}70%{transform:translate3d(-1.5px,0,0)}84%{transform:translate3d(1.5px,0,0)}}
+.acc-exp.vibing{animation:machVibe .36s linear 1}
 </style>
 </head>
 <body class="skin-v5">
@@ -1768,31 +1771,86 @@ function buildRackExtras(){
 
 
 /* ================= animation engine: servo sound, live meters, rail pulses, shockwaves, playhead ================= */
-function servoSound(open){
-  if(!ctx||ctx.state!=="running"||!noiseBuf)return;
+function machineVibe(v,open){
+  var pats={
+    mpc:open?[35,20,55,20,35]:[25,15,20],
+    soul:open?[20,15,45]:[18,12,18],
+    fx:open?[50,25,40]:[30,20,25],
+    mic:open?[18,18,18,35]:[16,16,16],
+    mixer:open?[15,20,30]:[15,15]
+  };
+  try{if(navigator.vibrate)navigator.vibrate(pats[v]||(open?[30,20,30]:[20]));}catch(e){}
+}
+function servoSound(open,v){
+  audio();
+  machineVibe(v,open);
+  if(!ctx)return;
+  try{if(ctx.state==="suspended")ctx.resume();}catch(e){}
   try{
-    var t=ctx.currentTime+(open?0.02:0);
-    var n=ctx.createBufferSource();n.buffer=noiseBuf;
-    var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.4;
-    bp.frequency.setValueAtTime(open?2600:900,t);bp.frequency.exponentialRampToValueAtTime(open?700:2800,t+0.2);
-    var g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.045,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
-    n.connect(bp);bp.connect(g);g.connect(ctx.destination);n.start(t);n.stop(t+0.25);
-    var o=ctx.createOscillator();o.type="sawtooth";
-    o.frequency.setValueAtTime(open?180:320,t);o.frequency.exponentialRampToValueAtTime(open?340:150,t+0.3);
-    var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1400;
-    var og=ctx.createGain();og.gain.setValueAtTime(0.0001,t);og.gain.exponentialRampToValueAtTime(0.018,t+0.05);og.gain.exponentialRampToValueAtTime(0.0001,t+(open?0.4:0.3));
-    o.connect(lp);lp.connect(og);og.connect(ctx.destination);o.start(t);o.stop(t+0.42);
-    var tc=t+(open?0.5:0.3);
-    var c=ctx.createOscillator();c.type="triangle";c.frequency.setValueAtTime(190,tc);c.frequency.exponentialRampToValueAtTime(70,tc+0.06);
-    var cg=ctx.createGain();cg.gain.setValueAtTime(0.07,tc);cg.gain.exponentialRampToValueAtTime(0.0001,tc+0.07);
-    c.connect(cg);cg.connect(ctx.destination);c.start(tc);c.stop(tc+0.08);
-    var k=ctx.createBufferSource();k.buffer=noiseBuf;
-    var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=2500;
-    var kg=ctx.createGain();kg.gain.setValueAtTime(0.035,tc);kg.gain.exponentialRampToValueAtTime(0.0001,tc+0.03);
-    k.connect(hp);hp.connect(kg);kg.connect(ctx.destination);k.start(tc);k.stop(tc+0.04);
+    var t=ctx.currentTime+0.015;
+    var out=ctx.createGain();out.gain.value=0.22;out.connect(ctx.destination);
+    if(v==="mpc"){
+      // Warping alien UFO saucer beam + deep bass latch
+      var car=ctx.createOscillator(), lfo=ctx.createOscillator(), lfoG=ctx.createGain(), g=ctx.createGain();
+      car.type="sine"; lfo.type="sine";
+      car.frequency.setValueAtTime(open?260:780,t);
+      car.frequency.exponentialRampToValueAtTime(open?840:210,t+0.42);
+      lfo.frequency.setValueAtTime(open?11:18,t);
+      lfo.frequency.exponentialRampToValueAtTime(open?24:8,t+0.42);
+      lfoG.gain.setValueAtTime(open?110:90,t);
+      lfo.connect(lfoG); lfoG.connect(car.frequency);
+      g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.9,t+0.05); g.gain.exponentialRampToValueAtTime(0.001,t+0.46);
+      car.connect(g); g.connect(out); car.start(t); lfo.start(t); car.stop(t+0.48); lfo.stop(t+0.48);
+      var sub=ctx.createOscillator(), sg=ctx.createGain();
+      sub.type="triangle"; sub.frequency.setValueAtTime(open?110:150,t+0.36); sub.frequency.exponentialRampToValueAtTime(42,t+0.48);
+      sg.gain.setValueAtTime(0.001,t+0.35); sg.gain.exponentialRampToValueAtTime(0.85,t+0.37); sg.gain.exponentialRampToValueAtTime(0.001,t+0.5);
+      sub.connect(sg); sg.connect(out); sub.start(t+0.35); sub.stop(t+0.51);
+    }else if(v==="soul"){
+      // Sharp metallic knife unsheathe + purple plasma warp
+      if(noiseBuf){
+        var n=ctx.createBufferSource(); n.buffer=noiseBuf;
+        var bp=ctx.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=8;
+        bp.frequency.setValueAtTime(open?1800:5200,t); bp.frequency.exponentialRampToValueAtTime(open?6400:1400,t+0.26);
+        var ng=ctx.createGain(); ng.gain.setValueAtTime(0.001,t); ng.gain.exponentialRampToValueAtTime(0.95,t+0.03); ng.gain.exponentialRampToValueAtTime(0.001,t+0.3);
+        n.connect(bp); bp.connect(ng); ng.connect(out); n.start(t); n.stop(t+0.32);
+      }
+      var o=ctx.createOscillator(), og=ctx.createGain();
+      o.type="sawtooth"; o.frequency.setValueAtTime(open?920:1680,t); o.frequency.exponentialRampToValueAtTime(open?2450:520,t+0.28);
+      var hp=ctx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=900;
+      og.gain.setValueAtTime(0.001,t); og.gain.exponentialRampToValueAtTime(0.45,t+0.02); og.gain.exponentialRampToValueAtTime(0.001,t+0.3);
+      o.connect(hp); hp.connect(og); og.connect(out); o.start(t); o.stop(t+0.32);
+    }else if(v==="fx"){
+      // Heavy industrial transformer surge + hydraulic piston rumble
+      var o1=ctx.createOscillator(), o2=ctx.createOscillator(), lp=ctx.createBiquadFilter(), g=ctx.createGain();
+      o1.type="sawtooth"; o2.type="square";
+      o1.frequency.setValueAtTime(open?58:145,t); o1.frequency.exponentialRampToValueAtTime(open?155:52,t+0.38);
+      o2.frequency.setValueAtTime(open?61:150,t); o2.frequency.exponentialRampToValueAtTime(open?162:54,t+0.38);
+      lp.type="lowpass"; lp.Q.value=4; lp.frequency.setValueAtTime(open?300:1600,t); lp.frequency.exponentialRampToValueAtTime(open?1800:260,t+0.38);
+      g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.85,t+0.04); g.gain.exponentialRampToValueAtTime(0.001,t+0.42);
+      o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(out);
+      o1.start(t); o2.start(t); o1.stop(t+0.44); o2.stop(t+0.44);
+    }else if(v==="mic"){
+      // Cybernetic Auto-Tune vocal-synth robotic arpeggio warp
+      var notes=open?[261.6,329.6,392.0,523.2]:[523.2,392.0,329.6,261.6];
+      notes.forEach(function(freq,idx){
+        var st=t+idx*0.075, o=ctx.createOscillator(), bp=ctx.createBiquadFilter(), g=ctx.createGain();
+        o.type="sawtooth"; o.frequency.setValueAtTime(freq,st);
+        bp.type="bandpass"; bp.Q.value=5; bp.frequency.setValueAtTime(freq*2.4,st);
+        g.gain.setValueAtTime(0.001,st); g.gain.exponentialRampToValueAtTime(0.75,st+0.015); g.gain.exponentialRampToValueAtTime(0.001,st+0.11);
+        o.connect(bp); bp.connect(g); g.connect(out); o.start(st); o.stop(st+0.12);
+      });
+    }else{
+      // MIXER: Crisp spacecraft console power-up chime + relay click
+      var f1=open?520:880, f2=open?1040:440;
+      [f1,f2].forEach(function(freq,idx){
+        var st=t+idx*0.09, o=ctx.createOscillator(), g=ctx.createGain();
+        o.type="triangle"; o.frequency.setValueAtTime(freq,st); o.frequency.exponentialRampToValueAtTime(freq*(open?1.18:0.84),st+0.16);
+        g.gain.setValueAtTime(0.001,st); g.gain.exponentialRampToValueAtTime(0.7,st+0.015); g.gain.exponentialRampToValueAtTime(0.001,st+0.18);
+        o.connect(g); g.connect(out); o.start(st); o.stop(st+0.2);
+      });
+    }
   }catch(e){}
 }
-var ANIM={an:null,buf:null,raf:0,lastRail:0};
 function ensureAnalyser(){
   if(ANIM.an||!ctx||!masterGain)return;
   ANIM.an=ctx.createAnalyser();ANIM.an.fftSize=1024;ANIM.an.smoothingTimeConstant=0.6;
@@ -1926,7 +1984,8 @@ function openUnit(v,scroll){
   ensureHinge(ex);
   ex.classList.remove("unfold");void ex.offsetWidth;ex.classList.add("unfold");
   clearTimeout(ex._hingeT);ex._hingeT=setTimeout(function(){ex.classList.remove("unfold");},1250);
-  servoSound(true);
+  ex.classList.remove("vibing");void ex.offsetWidth;ex.classList.add("vibing");setTimeout(function(){ex.classList.remove("vibing");},380);
+  servoSound(true,v);
   currentView=v;
   afterOpen(v);
   if(scroll!==false)setTimeout(function(){try{ex.previousElementSibling&&0;ex.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}},520);
@@ -1935,7 +1994,7 @@ function closeUnit(v){
   var ex=$("view-"+v), un=$(UNIT_OF[v]); if(!ex||!un||!ex.classList.contains("open"))return;
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   ex.classList.remove("unfold");
-  servoSound(false);
+  servoSound(false,v);
   var fin=function(){ex.classList.remove("open","folding");un.classList.remove("acc-open");};
   if(reduced){fin();return;}
   ex.classList.add("folding");
