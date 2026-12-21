@@ -742,12 +742,7 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
 @keyframes wireFlow{from{stroke-dashoffset:24;}to{stroke-dashoffset:0;}}
 
 
-/* Fit all 5 top-bar controls cleanly inside narrow 360-412px phone screens with zero clipping */
-#mbar{gap:4px !important;padding:5px !important;flex-wrap:nowrap !important;overflow:hidden !important;}
-#mbar .mb-btn{min-width:0 !important;padding:0 6px !important;font-size:11px !important;letter-spacing:.3px !important;flex:1 1 0 !important;white-space:nowrap !important;}
-#mbBpm{flex:1.45 1 0 !important;min-width:0 !important;padding:0 2px !important;}
-#mbBpm button{min-width:24px !important;width:24px !important;padding:0 !important;}
-#mbFlip{flex:1.05 1 0 !important;padding:0 5px !important;font-size:10px !important;letter-spacing:.4px !important;}
+
 
 </style>
 </head>
@@ -765,12 +760,11 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
         <div><div id="mbBpmVal">90</div><small>BPM</small></div>
         <button id="mbBpmUp" aria-label="BPM up">+</button>
       </div>
-      <button class="mb-btn" id="mbFlip" title="Flip rack to see rear patch cables (Tab)" style="background:linear-gradient(180deg,#2a3442,#161c24);color:#8ce8ff;border-color:rgba(120,225,255,.45);padding:0 9px;font-size:11px;letter-spacing:.7px">&#8644; WIRES</button>
     </div>
 
     <!-- ======== RACK HOME ======== -->
     <div class="view show" id="view-rack" data-view="rack">
-      <div class="rackhead" style="padding:0;margin:0 0 4px;border:0;background:transparent"><img src="skins/v8-header.jpg" alt="RAW RACK STUDIOS" draggable="false" style="width:100%;display:block;border-radius:3px"></div>
+      <div class="rackhead" id="mbFlip" role="button" tabindex="0" title="Tap for Routing (Tab)" style="position:relative;padding:0;margin:0 0 4px;border:0;background:transparent;cursor:pointer"><img src="skins/v8-header.jpg" alt="RAW RACK STUDIOS" draggable="false" style="width:100%;display:block;border-radius:3px"><span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:3px 7px;border-radius:4px;background:rgba(10,14,18,.82);border:1px solid rgba(120,230,255,.5);color:#8ce8ff;font:800 9px/1 monospace;letter-spacing:1px;pointer-events:none">&#8644; ROUTING</span></div>
       
 
       <div class="unit u-gun v6unit" data-zoom="mixer" id="unit-mixer">
@@ -1082,8 +1076,8 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
     </div>
     </div>
     <div id="rackBack" aria-label="Rear Patch Bay">
-      <div class="rb-head">
-        <span>&#9889; RAW RACK STUDIOS &middot; REAR PATCH BAY</span>
+      <div class="rb-head" id="rbHeadFlip" role="button" tabindex="0" style="cursor:pointer" title="Tap to flip back to front">
+        <span>&#8644; RAW RACK STUDIOS &middot; ROUTING</span>
         <span id="rbHint" style="color:#7ce8ff">TAP 2 JACKS TO PATCH</span>
       </div>
       <div class="rb-wrap" id="rbWrap">
@@ -2910,7 +2904,6 @@ window.MPCTest={
     var btn = $("mbFlip");
     if(btn){
       btn.classList.toggle("on", flipped);
-      btn.innerHTML = flipped ? "&#8644; FRONT" : "&#8644; WIRES";
     }
     if(flipped){
       requestAnimationFrame(function(){ setTimeout(drawCables, 40); });
@@ -2919,6 +2912,7 @@ window.MPCTest={
 
   if($("mbFlip")) $("mbFlip").addEventListener("click", function(){ setFlipped(!document.body.classList.contains("rack-flipped")); });
   if($("rbFront")) $("rbFront").addEventListener("click", function(){ setFlipped(false); });
+  if($("rbHeadFlip")) $("rbHeadFlip").addEventListener("click", function(){ setFlipped(false); });
   if($("rbReset")) $("rbReset").addEventListener("click", function(){ cables = DEFAULT_CABLES.map(function(c){return Object.assign({},c);}); drawCables(); });
   if($("rbClear")) $("rbClear").addEventListener("click", function(){ cables = []; drawCables(); });
 
