@@ -1,6 +1,6 @@
 {
-  "name": "MPC Beat-Maker & Sampler",
-  "short_name": "MPC Sampler",
+  "name": "NPC-27 Beat-Maker & Sampler",
+  "short_name": "NPC-27",
   "description": "Mobile-first 16-pad beat maker and sampler with built-in synth drums, step sequencer and mic sampling.",
   "start_url": "./",
   "scope": "./",
