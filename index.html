@@ -461,6 +461,37 @@ body[class*="skin-"] .face::before{opacity:.16!important}
 #unit-mpc .uhead .npcbadge{margin-right:-2px}
 .topbar .npcbadge{margin-left:auto;margin-right:6px;background:radial-gradient(circle,#f2f2f2,#c8c8c8);border-radius:50%;padding:1px;box-shadow:0 0 0 1px #777}
 .topbar .mtitle{margin-left:0}
+
+/* ===== cybernetic hinge unfold (zoom in / fold back) ===== */
+.view.hinge3d{perspective:1100px;perspective-origin:50% 0}
+.view.hinge3d .face{transform-origin:50% 0;backface-visibility:hidden;will-change:transform}
+.view.show.hinge3d.unfold{animation:none}
+.view.hinge3d.unfold .face{animation:hingeUnfold .42s cubic-bezier(.2,1.35,.35,1) both}
+.view.hinge3d.unfold .topbar{animation:hingeFade .3s ease both}
+.view.hinge3d.fold .face{animation:hingeFold .26s cubic-bezier(.5,0,.8,.4) both;pointer-events:none}
+.view.hinge3d.fold .topbar{animation:hingeFadeOut .24s ease both}
+@keyframes hingeUnfold{0%{transform:perspective(1100px) rotateX(-55deg) scale(.92);opacity:.15;filter:brightness(1.5)}60%{opacity:1}100%{transform:perspective(1100px) rotateX(0deg) scale(1);opacity:1;filter:none}}
+@keyframes hingeFold{0%{transform:perspective(1100px) rotateX(0deg) scale(1);opacity:1}100%{transform:perspective(1100px) rotateX(-62deg) scale(.9);opacity:.1;filter:brightness(1.4)}}
+@keyframes hingeFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes hingeFadeOut{to{opacity:0}}
+.cybhinge{position:absolute;left:6%;right:6%;top:-7px;height:12px;z-index:6;pointer-events:none;border-radius:6px;
+  background:linear-gradient(180deg,#f4f5f7 0,#9a9da3 35%,#4a4d52 60%,#c9ccd1 100%);
+  box-shadow:0 2px 5px rgba(0,0,0,.7),0 0 10px rgba(80,230,255,.55),inset 0 1px 0 #fff;
+  display:flex;align-items:center;justify-content:space-between;padding:0 6px;opacity:0}
+.cybhinge .kn{width:26px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#2b2d31 0 3px,#7d8086 3px 5px);box-shadow:inset 0 0 0 1px #111}
+.cybhinge .pin{position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eaffff,#39e6ff 45%,#0a4a5a);box-shadow:0 0 9px #3ee8ff,0 0 0 2px #1c1e22}
+.cybhinge .pin.l{left:-8px}.cybhinge .pin.r{right:-8px;background:radial-gradient(circle at 35% 35%,#f6ecff,#b76bff 45%,#3a1466);box-shadow:0 0 9px #c07bff,0 0 0 2px #1c1e22}
+.cybhinge .scan{position:absolute;top:-2px;bottom:-2px;width:28%;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),rgba(90,240,255,.8),transparent);opacity:0}
+.view.unfold .cybhinge{animation:hingeAppear .9s ease both}
+.view.unfold .cybhinge .scan{animation:hingeScan .6s .18s ease-out both}
+.view.fold .cybhinge{animation:hingeAppearBack .26s ease both}
+@keyframes hingeAppear{0%{opacity:0;transform:scaleX(.2)}12%{opacity:1;transform:scaleX(1)}70%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
+@keyframes hingeAppearBack{0%{opacity:0}30%{opacity:1}100%{opacity:.6}}
+@keyframes hingeScan{0%{left:-30%;opacity:0}15%{opacity:1}100%{left:100%;opacity:0}}
+.view .seamglow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5}
+.view.unfold .seamglow{animation:seamGlow .95s ease both}
+@keyframes seamGlow{0%{box-shadow:inset 0 0 0 2px rgba(70,235,255,.9),inset 0 0 26px rgba(170,90,255,.45)}100%{box-shadow:inset 0 0 0 0 rgba(70,235,255,0),inset 0 0 0 rgba(170,90,255,0)}}
+@media (prefers-reduced-motion:reduce){.view.hinge3d .face,.view.hinge3d .topbar,.cybhinge,.cybhinge .scan{animation-duration:.01s!important}}
 </style>
 </head>
 <body>
@@ -1573,9 +1604,22 @@ function buildRackExtras(){
 /* ================= UI: views / rack zoom ================= */
 var currentView="rack";
 var VIEW_NAMES={rack:"rack",mpc:"mpc",soul:"soul",fx:"fx",mic:"mic"};
-function showView(v,isBack){
+var hingeTimer=null;
+function ensureHinge(view){
+  var face=view.querySelector(".face");if(!face)return null;
+  view.classList.add("hinge3d");
+  var hg=face.querySelector(".cybhinge");
+  if(!hg){
+    hg=document.createElement("div");hg.className="cybhinge";hg.setAttribute("aria-hidden","true");
+    hg.innerHTML='<i class="pin l"></i><i class="kn"></i><i class="kn"></i><i class="pin r"></i><i class="scan"></i>';
+    face.appendChild(hg);
+    var sg=document.createElement("div");sg.className="seamglow";sg.setAttribute("aria-hidden","true");face.appendChild(sg);
+  }
+  return face;
+}
+function applyView(v,isBack){
   if(!VIEW_NAMES[v])v="rack";
-  document.querySelectorAll(".view").forEach(function(el){el.classList.remove("show","back");});
+  document.querySelectorAll(".view").forEach(function(el){el.classList.remove("show","back","unfold","fold");});
   var el=$("view-"+v);el.classList.add("show");if(isBack)el.classList.add("back");
   currentView=v;
   try{window.scrollTo({top:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}
@@ -1583,6 +1627,27 @@ function showView(v,isBack){
   if(v==="soul")setTimeout(drawSeroWave,20);
   if(v==="rack")setTimeout(function(){drawRackSero();},20);
   if(v==="mic")renderSelection();
+}
+function showView(v,isBack){
+  if(!VIEW_NAMES[v])v="rack";
+  if(hingeTimer){clearTimeout(hingeTimer);hingeTimer=null;}
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(v==="rack"&&isBack&&currentView!=="rack"&&!reduced){
+    var closing=$("view-"+currentView);
+    ensureHinge(closing);
+    closing.classList.remove("unfold");closing.classList.add("fold");
+    currentView="rack";
+    hingeTimer=setTimeout(function(){hingeTimer=null;applyView("rack",true);},250);
+    return;
+  }
+  applyView(v,isBack);
+  if(v!=="rack"&&!isBack){
+    var opening=$("view-"+v);
+    ensureHinge(opening);
+    void opening.offsetWidth;
+    opening.classList.add("unfold");
+    setTimeout(function(){opening.classList.remove("unfold");},1000);
+  }
 }
 document.querySelectorAll("[data-zoom]").forEach(function(el){
   el.addEventListener("click",function(e){e.stopPropagation();showView(el.dataset.zoom);});
