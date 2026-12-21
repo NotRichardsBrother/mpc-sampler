@@ -548,7 +548,8 @@ body[class*="skin-"] .face::before{opacity:.16!important}
 /* ===== Annie V5 art rack units ===== */
 .v5art{display:none}
 body.skin-v5 .unit{padding:0!important;margin:0 0 0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-radius:2px;overflow:visible}
-body.skin-v5 .unit>*:not(.v5art){display:none!important}
+body.skin-v5 .unit>*:not(.v5art):not(.openbadge){display:none!important}
+body.skin-v5 .unit>.openbadge{display:block!important;position:absolute}
 body.skin-v5 .unit::before,body.skin-v5 .unit::after{display:none!important}
 body.skin-v5 .unit .v5art{display:block;width:100%;height:auto;position:relative;z-index:1;-webkit-user-drag:none;user-select:none;pointer-events:none}
 body.skin-v5 .unit{cursor:pointer;transition:filter .15s}
@@ -559,6 +560,43 @@ body.skin-v5 #main{background:transparent}
 .skinbar button{flex:1 1 28%;min-width:0;padding:0 6px;font-size:10px;white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){.view.hinge3d .face,.view.hinge3d .topbar,.cybhinge,.cybhinge *,.view .laser,.view .latchflash,.pad.shock::after,.spad.shock::after,.railpulse.go{animation-duration:.01s!important}}
+
+/* ===== in-place downward accordion rack ===== */
+.expander{display:grid!important;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.25,.8,.25,1);animation:none!important;perspective:900px;perspective-origin:50% 0}
+.expander.open{grid-template-rows:1fr}
+.expander>.expandInner{overflow:hidden;min-height:0}
+.expander .face{transform-origin:50% 0;backface-visibility:hidden}
+.expander.open.unfold .face{animation:accUnfold .62s cubic-bezier(.22,1.2,.36,1) both}
+.expander.folding .face{animation:accFold .42s cubic-bezier(.55,.05,.75,.35) both}
+@keyframes accUnfold{0%{transform:rotateX(-82deg);opacity:.15;filter:brightness(1.6)}70%{transform:rotateX(4deg);opacity:1;filter:brightness(1.05)}100%{transform:rotateX(0deg);opacity:1;filter:none}}
+@keyframes accFold{0%{transform:rotateX(0deg);opacity:1}100%{transform:rotateX(-82deg);opacity:.1;filter:brightness(1.5)}}
+.expander.open.unfold .exphead{animation:hingeFade .3s ease both}
+.unit.acc-open{display:none!important}
+.openbadge{position:absolute;top:6px;right:8px;z-index:4;font:800 9px/1 "Courier New",monospace;letter-spacing:1px;color:#e8fbff;background:rgba(8,10,14,.62);border:1px solid rgba(120,235,255,.55);border-radius:9px;padding:3px 6px;pointer-events:none;box-shadow:0 0 6px rgba(90,230,255,.35)}
+body:not(.skin-v5) .openbadge{display:none}
+.exphead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;margin:0 0 6px;padding:4px 10px;border-radius:5px;cursor:pointer;color:#e9edf0;
+  background:linear-gradient(180deg,#3d4045,#232528);border:1px solid #0b0c0d;box-shadow:0 2px 0 #0c0d0e,inset 0 1px 0 rgba(255,255,255,.18);touch-action:manipulation}
+.exphead .eh-l{display:flex;align-items:center;gap:6px}
+.exphead .eh-name{font-weight:900;font-size:13px;letter-spacing:1.4px}
+.exphead .eh-btn{font:800 10px/1 "Courier New",monospace;letter-spacing:1px;padding:5px 8px;border-radius:4px;border:1px solid rgba(120,235,255,.55);color:#dff9ff;background:rgba(0,0,0,.35)}
+.exphead .npcbadge{margin:0}
+.expander .topbar{display:none}
+.footskins{margin-top:10px;opacity:.85}
+.footskins .skinbar{margin:0}
+#view-rack .rackhead{margin-bottom:6px}
+/* mixer */
+.mxgrid{display:flex;flex-direction:column;gap:6px}
+.mxch{display:grid;grid-template-columns:78px 1fr 40px auto;align-items:center;gap:6px;padding:6px;border-radius:5px;background:rgba(0,0,0,.18);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+.mxname{font-size:10px;font-weight:900;letter-spacing:1px}
+.mxch input[type=range]{width:100%;min-width:0}
+.mxlbl{font-size:10px;text-align:right;font-family:"Courier New",monospace}
+.mxbtns{display:flex;gap:4px}
+.mxbtns .hb{min-height:30px;padding:0 6px;font-size:9px}
+.mxmute.on{background:linear-gradient(180deg,#a3271f,#6e1712)!important;color:#fff!important}
+.mxsolo.on{background:linear-gradient(180deg,#b8860b,#7a5a08)!important;color:#fff!important}
+.mxstereo{flex:1}
+@media (max-width:360px){.mxch{grid-template-columns:64px 1fr 34px auto}}
+@media (prefers-reduced-motion:reduce){.expander{transition-duration:.01s}.expander .face{animation-duration:.01s!important}}
 </style>
 </head>
 <body class="skin-v5">
@@ -579,125 +617,43 @@ body.skin-v5 #main{background:transparent}
 
     <!-- ======== RACK HOME ======== -->
     <div class="view show" id="view-rack" data-view="rack">
-      <div class="rackhead"><b>STUDIO RACK</b><span>TAP A UNIT TO ZOOM IN</span></div>
-      <div class="skinbar" id="skinbar" role="group" aria-label="Skin">
-        <button data-skin="v5" class="on">V5 Studio Rack</button>
-        <button data-skin="metal">Industrial Metal</button>
-        <button data-skin="purple">Grimy Purple</button>
-        <button data-skin="wood">Warm Wood</button>
-        <button data-skin="ufo">UFO Graffiti</button>
-      </div>
+      <div class="rackhead"><b>STUDIO RACK</b><span>TAP A MACHINE TO OPEN IT</span></div>
+      
 
-      <div class="unit u-silver" data-zoom="mpc" id="unit-mpc">
-        <img class="v5art" src="skins/v5-npc27.jpg" alt="NPC-27 drum machine" draggable="false">
+      <div class="unit u-gun v6unit" data-zoom="mixer" id="unit-mixer">
+        <img class="v5art" src="skins/v6-mixer.jpg" alt="Mixer" draggable="false">
+        <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
+      </div>
+    <div class="view expander" id="view-mixer" data-view="mixer">
+     <div class="expandInner">
+      <div class="exphead" data-collapse="mixer" role="button" tabindex="0" aria-label="Collapse MIXER"><span class="eh-l"><span class="eh-name">MIXER</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
+      <div class="face mixerface">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-        <div class="uhead"><span class="pwr"></span><svg class="npcbadge" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><defs><radialGradient id="npcg1" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d4d4d4"/><stop offset="0.7" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5e5e5e"/></radialGradient></defs><path d="M14 60c0-10 6-14 12-16-6-4-9-10-9-18C17 13 25 5 34 5c10 0 17 8 17 19 0 5-1 8-3 11l6 7-6 2c0 3-1 5-2 6 4 2 6 6 6 10z" fill="url(#npcg1)" stroke="#3a3a3a" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="40" cy="25" rx="3.2" ry="2.2" fill="#f4f4f4" stroke="#333" stroke-width="1"/><circle cx="40.5" cy="25" r="1.3" fill="#222"/><path d="M36 22h8" stroke="#333" stroke-width="1.4" stroke-linecap="round"/><path d="M47 27l6 6-6 1z" fill="#8a8a8a" stroke="#3a3a3a" stroke-width="1" stroke-linejoin="round"/><path d="M42 41h9" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"/><path d="M24 14c3-4 9-6 14-5" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="uname">NPC-27 SAMPLER</span><span class="usub">16 PADS &middot; SEQUENCER &middot; 3U</span></div>
-        <div class="mpc3u">
-          <div class="ulcd"><div id="rMpcState">READY</div><div id="rMpcBpm">BPM 90.0 &nbsp;SW 0%</div><div id="rMpcPreset">PTN: BOOM BAP</div><div id="rMpcPad">PAD 01 KICK [DRUM]</div><canvas id="rMpcWave" width="220" height="34"></canvas></div>
-          <div class="minipads" id="miniPads"></div>
+        <div class="livemeter h"><span class="lm-lbl">MASTER<b id="mxDbLbl">-inf dB</b></span><div class="ledmeter live mxstereo" id="mxMeterL"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div><div class="ledmeter live mxstereo" id="mxMeterR"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div></div>
+        <div class="mxgrid">
+          <div class="mxch" data-ch="npc"><div class="mxname">NPC-27</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="NPC-27 volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="sero"><div class="mxname">SERO SLICER</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="SERO SLICER volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="fx"><div class="mxname">FX RETURN</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="FX RETURN volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="mic"><div class="mxname">MIC</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="MIC volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
         </div>
-        <div class="racktrans">
-          <button class="rt-btn play" id="rPlay"><span class="bl"></span>&#9654; PLAY</button>
-          <button class="rt-btn rec" id="rRec"><span class="bl"></span>&#9679; REC</button>
-          <button class="rt-btn stop" id="rStop">&#9632; STOP</button>
-        </div>
-        <div class="zoomin"><button class="rackzoom" data-zoom="mpc">ZOOM IN &#10530;</button></div>
+        <div class="status" id="mxStatus">Channel faders, MUTE and SOLO. FX RETURN sets how much of the effects rack reaches the master.</div>
       </div>
-
+     </div>
+    </div>
       <div class="unit u-purple" data-zoom="soul" id="unit-soul">
-        <img class="v5art" src="skins/v5-sero.jpg" alt="Sero Slicer" draggable="false">
+        <img class="v5art" src="skins/v6-sero.jpg" alt="Sero Slicer" draggable="false">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr" style="background:#c79bff;box-shadow:0 0 7px #b57bff"></span><span class="uname">SERO SLICER</span><span class="usub">LOOP SLICER &middot; 8 SLICES &middot; 2.5U</span></div>
         <div class="seroPrev"><canvas id="rSeroWave" width="420" height="62"></canvas></div>
         <div class="miniSlices" id="rMiniSlices"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="seroMiniKnobs"><div class="fk"><div class="mk" id="rmkPitch" style="--a:0deg"></div><small>PITCH</small></div><div class="fk"><div class="mk" id="rmkFilter" style="--a:135deg"></div><small>FILTER</small></div><div class="fk"><div class="mk" id="rmkLevel" style="--a:60deg"></div><small>LEVEL</small></div></div>
         <div class="zoomin"><button class="rackzoom" data-zoom="soul">ZOOM IN &#10530;</button></div>
+        <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
       </div>
-
-      <div class="unit u-gun" data-zoom="fx" id="unit-fx">
-        <img class="v5art" src="skins/v5-fx.jpg" alt="FX &amp; Grit Rack" draggable="false">
-        <i class="handle hl"></i><i class="handle hr"></i>
-        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-        <div class="uhead"><span class="pwr red"></span><span class="uname">FX &amp; GRIT RACK</span><span class="usub">MASTER FX &middot; DIGITAL SFX &middot; 2U</span></div>
-        <div class="fxrow">
-          <div class="ledmeter" id="rMeter"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div>
-          <div class="fxknobs">
-            <div class="fk"><div class="mk" id="mkVinyl" style="--a:-135deg"></div><small>VINYL LP</small></div>
-            <div class="fk"><div class="mk" id="mkGrit" style="--a:-135deg"></div><small>RTJ GRIT</small></div>
-            <div class="fk"><div class="mk" id="mkLpf" style="--a:135deg"></div><small>FILTER</small></div>
-            <div class="fk"><div class="mk" id="mkDelay" style="--a:-135deg"></div><small>DELAY</small></div>
-          </div>
-          <div class="fxtoggles">
-            <div class="tgwrap"><div class="tg" id="tgVinyl"></div><small>LP</small></div>
-            <div class="tgwrap"><div class="tg" id="tgGrit"></div><small>GRIT</small></div>
-          </div>
-        </div>
-        <div class="zoomin"><button class="rackzoom" data-zoom="fx">ZOOM IN &#10530;</button></div>
-      </div>
-
-      <div class="unit u-black" data-zoom="mic" id="unit-mic">
-        <img class="v5art" src="skins/v5-mic.jpg" alt="Mic &amp; Auto-Tune" draggable="false">
-        <i class="ear el"></i><i class="ear er"></i>
-        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-        <div class="uhead"><span class="pwr"></span><span class="uname">MIC &amp; AUTO-TUNE</span><span class="usub">RECORD &middot; TUNE &middot; 1U</span></div>
-        <div class="microw">
-          <div class="vu"><div class="arc"></div><div class="needle" id="vuNeedle"></div><b>&minus;20</b><small>VU</small></div>
-          <div class="keyled" id="rKeyLed">KEY: C MIN<small id="rMicAt">AUTO-TUNE OFF</small></div>
-          <button class="micarm" id="rMicArm">MIC<br>ARM</button>
-        </div>
-        <div class="zoomin"><button class="rackzoom" data-zoom="mic">ZOOM IN &#10530;</button></div>
-      </div>
-      <div class="rackfoot">NPC-27 STUDIO &middot; RUNS IN YOUR BROWSER &middot; ADD TO HOME SCREEN TO INSTALL</div>
-    </div>
-
-    <!-- ======== MPC MODULE ======== -->
-    <div class="view" id="view-mpc" data-view="mpc">
-      <div class="topbar"><button class="backbtn" data-back>&#8592; BACK TO RACK</button><svg class="npcbadge" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><defs><radialGradient id="npcg2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d4d4d4"/><stop offset="0.7" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5e5e5e"/></radialGradient></defs><path d="M14 60c0-10 6-14 12-16-6-4-9-10-9-18C17 13 25 5 34 5c10 0 17 8 17 19 0 5-1 8-3 11l6 7-6 2c0 3-1 5-2 6 4 2 6 6 6 10z" fill="url(#npcg2)" stroke="#3a3a3a" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="40" cy="25" rx="3.2" ry="2.2" fill="#f4f4f4" stroke="#333" stroke-width="1"/><circle cx="40.5" cy="25" r="1.3" fill="#222"/><path d="M36 22h8" stroke="#333" stroke-width="1.4" stroke-linecap="round"/><path d="M47 27l6 6-6 1z" fill="#8a8a8a" stroke="#3a3a3a" stroke-width="1" stroke-linejoin="round"/><path d="M42 41h9" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"/><path d="M24 14c3-4 9-6 14-5" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="mtitle">NPC-27</span></div>
-      <div class="face">
-        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-        <div class="lcd compact">
-          <div class="l1"><span id="scrMode">READY</span><span><span id="scrBpm">90.0</span> BPM</span><span id="scrPreset">BOOM BAP</span></div>
-          <div class="l3"><span id="scrPad">PAD 01 KICK [DRUM]</span><span id="scrStep">STEP --</span><span id="scrSwing">SW 0%</span></div>
-          <canvas id="wave" width="96" height="34" hidden></canvas>
-        </div>
-
-        <div class="transport compactT">
-          <button class="bigbtn play" id="btnPlay"><span>&#9654; PLAY</span><span class="bl"></span></button>
-          <button class="bigbtn rec" id="btnRec"><span>&#9679; REC</span><span class="bl"></span></button>
-          <button class="hb" id="btnStop">&#9632; STOP</button>
-          <button class="hb" id="btnMetro">METRO</button>
-        </div>
-
-        <div class="padbay"><div class="pads" id="pads"></div></div>
-
-
-        <div class="presets">
-          <button class="hb small" data-preset="boombap">BOOM BAP</button>
-          <button class="hb small" data-preset="trap">TRAP</button>
-          <button class="hb small" data-preset="house">HOUSE</button>
-          <button class="hb small" data-preset="empty">EMPTY</button>
-        </div>
-
-
-        <div class="knobs">
-          <div class="knob"><label>TEMPO <b id="lblBpm">90</b></label><input type="range" id="bpm" min="60" max="180" step="1" value="90"></div>
-          <div class="knob" style="display:flex;align-items:flex-end"><button class="hb small" id="btnTap" style="width:100%">TAP TEMPO</button></div>
-          <div class="knob"><label>SWING <b id="lblSwing">0%</b></label><input type="range" id="swing" min="0" max="60" step="1" value="0"></div>
-          <div class="knob"><label>MASTER <b id="lblMaster">80%</b></label><input type="range" id="master" min="0" max="100" step="1" value="80"></div>
-        </div>
-
-
-        <div class="section">
-          <h2>16-Step Sequencer &middot; <b id="seqTitle">PAD 01 KICK</b></h2>
-          <div class="stepwrap"><div class="steps" id="steps"></div></div>
-          <div class="row2" style="margin-top:6px"><button class="hb small" id="btnClearSeq">CLEAR PAD STEPS</button><button class="hb small" id="btnOpenMic">PAD SAMPLE / AUTO-TUNE &#10530;</button></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ======== SERO SLICER MODULE ======== -->
-    <div class="view" id="view-soul" data-view="soul">
-      <div class="topbar"><button class="backbtn" data-back>&#8592; BACK TO RACK</button><span class="mtitle">Sero Slicer</span></div>
+    <div class="view expander" id="view-soul" data-view="soul">
+     <div class="expandInner">
+      
+      <div class="exphead" data-collapse="soul" role="button" tabindex="0" aria-label="Collapse SERO SLICER"><span class="eh-l"><span class="eh-name">SERO SLICER</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
       <div class="face purple" id="seroFace">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="brandrow"><span class="pwr" style="background:#c79bff;box-shadow:0 0 7px #b57bff"></span><span class="bt">SERO SLICER</span><span class="bs">LOOP SLICER<br>8 SLICES</span></div>
@@ -747,10 +703,94 @@ body.skin-v5 #main{background:transparent}
         <div class="status" id="soulStatus">Pick a public-domain loop, load an audio file, or record from the mic. Then tap slices or pads S1&ndash;S8.</div>
       </div>
     </div>
+    </div>
+      <div class="unit u-silver" data-zoom="mpc" id="unit-mpc">
+        <img class="v5art" src="skins/v6-npc27.jpg" alt="NPC-27 drum machine" draggable="false">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="uhead"><span class="pwr"></span><svg class="npcbadge" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><defs><radialGradient id="npcg1" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d4d4d4"/><stop offset="0.7" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5e5e5e"/></radialGradient></defs><path d="M14 60c0-10 6-14 12-16-6-4-9-10-9-18C17 13 25 5 34 5c10 0 17 8 17 19 0 5-1 8-3 11l6 7-6 2c0 3-1 5-2 6 4 2 6 6 6 10z" fill="url(#npcg1)" stroke="#3a3a3a" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="40" cy="25" rx="3.2" ry="2.2" fill="#f4f4f4" stroke="#333" stroke-width="1"/><circle cx="40.5" cy="25" r="1.3" fill="#222"/><path d="M36 22h8" stroke="#333" stroke-width="1.4" stroke-linecap="round"/><path d="M47 27l6 6-6 1z" fill="#8a8a8a" stroke="#3a3a3a" stroke-width="1" stroke-linejoin="round"/><path d="M42 41h9" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"/><path d="M24 14c3-4 9-6 14-5" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="uname">NPC-27 SAMPLER</span><span class="usub">16 PADS &middot; SEQUENCER &middot; 3U</span></div>
+        <div class="mpc3u">
+          <div class="ulcd"><div id="rMpcState">READY</div><div id="rMpcBpm">BPM 90.0 &nbsp;SW 0%</div><div id="rMpcPreset">PTN: BOOM BAP</div><div id="rMpcPad">PAD 01 KICK [DRUM]</div><canvas id="rMpcWave" width="220" height="34"></canvas></div>
+          <div class="minipads" id="miniPads"></div>
+        </div>
+        <div class="racktrans">
+          <button class="rt-btn play" id="rPlay"><span class="bl"></span>&#9654; PLAY</button>
+          <button class="rt-btn rec" id="rRec"><span class="bl"></span>&#9679; REC</button>
+          <button class="rt-btn stop" id="rStop">&#9632; STOP</button>
+        </div>
+        <div class="zoomin"><button class="rackzoom" data-zoom="mpc">ZOOM IN &#10530;</button></div>
+        <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
+      </div>
+    <div class="view expander" id="view-mpc" data-view="mpc">
+     <div class="expandInner">
+      
+      <div class="exphead" data-collapse="mpc" role="button" tabindex="0" aria-label="Collapse NPC-27 SAMPLER"><span class="eh-l"><svg class="npcbadge" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><defs><radialGradient id="npcg2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d4d4d4"/><stop offset="0.7" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5e5e5e"/></radialGradient></defs><path d="M14 60c0-10 6-14 12-16-6-4-9-10-9-18C17 13 25 5 34 5c10 0 17 8 17 19 0 5-1 8-3 11l6 7-6 2c0 3-1 5-2 6 4 2 6 6 6 10z" fill="url(#npcg2)" stroke="#3a3a3a" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="40" cy="25" rx="3.2" ry="2.2" fill="#f4f4f4" stroke="#333" stroke-width="1"/><circle cx="40.5" cy="25" r="1.3" fill="#222"/><path d="M36 22h8" stroke="#333" stroke-width="1.4" stroke-linecap="round"/><path d="M47 27l6 6-6 1z" fill="#8a8a8a" stroke="#3a3a3a" stroke-width="1" stroke-linejoin="round"/><path d="M42 41h9" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"/><path d="M24 14c3-4 9-6 14-5" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="eh-name">NPC-27 SAMPLER</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
+      <div class="face">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="lcd compact">
+          <div class="l1"><span id="scrMode">READY</span><span><span id="scrBpm">90.0</span> BPM</span><span id="scrPreset">BOOM BAP</span></div>
+          <div class="l3"><span id="scrPad">PAD 01 KICK [DRUM]</span><span id="scrStep">STEP --</span><span id="scrSwing">SW 0%</span></div>
+          <canvas id="wave" width="96" height="34" hidden></canvas>
+        </div>
 
-    <!-- ======== FX MODULE ======== -->
-    <div class="view" id="view-fx" data-view="fx">
-      <div class="topbar"><button class="backbtn" data-back>&#8592; BACK TO RACK</button><span class="mtitle">FX &amp; Grit Rack</span></div>
+        <div class="transport compactT">
+          <button class="bigbtn play" id="btnPlay"><span>&#9654; PLAY</span><span class="bl"></span></button>
+          <button class="bigbtn rec" id="btnRec"><span>&#9679; REC</span><span class="bl"></span></button>
+          <button class="hb" id="btnStop">&#9632; STOP</button>
+          <button class="hb" id="btnMetro">METRO</button>
+        </div>
+
+        <div class="padbay"><div class="pads" id="pads"></div></div>
+
+
+        <div class="presets">
+          <button class="hb small" data-preset="boombap">BOOM BAP</button>
+          <button class="hb small" data-preset="trap">TRAP</button>
+          <button class="hb small" data-preset="house">HOUSE</button>
+          <button class="hb small" data-preset="empty">EMPTY</button>
+        </div>
+
+
+        <div class="knobs">
+          <div class="knob"><label>TEMPO <b id="lblBpm">90</b></label><input type="range" id="bpm" min="60" max="180" step="1" value="90"></div>
+          <div class="knob" style="display:flex;align-items:flex-end"><button class="hb small" id="btnTap" style="width:100%">TAP TEMPO</button></div>
+          <div class="knob"><label>SWING <b id="lblSwing">0%</b></label><input type="range" id="swing" min="0" max="60" step="1" value="0"></div>
+          <div class="knob"><label>MASTER <b id="lblMaster">80%</b></label><input type="range" id="master" min="0" max="100" step="1" value="80"></div>
+        </div>
+
+
+        <div class="section">
+          <h2>16-Step Sequencer &middot; <b id="seqTitle">PAD 01 KICK</b></h2>
+          <div class="stepwrap"><div class="steps" id="steps"></div></div>
+          <div class="row2" style="margin-top:6px"><button class="hb small" id="btnClearSeq">CLEAR PAD STEPS</button><button class="hb small" id="btnOpenMic">PAD SAMPLE / AUTO-TUNE &#10530;</button></div>
+        </div>
+      </div>
+    </div>
+    </div>
+      <div class="unit u-gun" data-zoom="fx" id="unit-fx">
+        <img class="v5art" src="skins/v6-fx.jpg" alt="FX &amp; Grit Rack" draggable="false">
+        <i class="handle hl"></i><i class="handle hr"></i>
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="uhead"><span class="pwr red"></span><span class="uname">FX &amp; GRIT RACK</span><span class="usub">MASTER FX &middot; DIGITAL SFX &middot; 2U</span></div>
+        <div class="fxrow">
+          <div class="ledmeter" id="rMeter"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div>
+          <div class="fxknobs">
+            <div class="fk"><div class="mk" id="mkVinyl" style="--a:-135deg"></div><small>VINYL LP</small></div>
+            <div class="fk"><div class="mk" id="mkGrit" style="--a:-135deg"></div><small>RTJ GRIT</small></div>
+            <div class="fk"><div class="mk" id="mkLpf" style="--a:135deg"></div><small>FILTER</small></div>
+            <div class="fk"><div class="mk" id="mkDelay" style="--a:-135deg"></div><small>DELAY</small></div>
+          </div>
+          <div class="fxtoggles">
+            <div class="tgwrap"><div class="tg" id="tgVinyl"></div><small>LP</small></div>
+            <div class="tgwrap"><div class="tg" id="tgGrit"></div><small>GRIT</small></div>
+          </div>
+        </div>
+        <div class="zoomin"><button class="rackzoom" data-zoom="fx">ZOOM IN &#10530;</button></div>
+        <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
+      </div>
+    <div class="view expander" id="view-fx" data-view="fx">
+     <div class="expandInner">
+      
+      <div class="exphead" data-collapse="fx" role="button" tabindex="0" aria-label="Collapse FX &amp; GRIT RACK"><span class="eh-l"><span class="eh-name">FX &amp; GRIT RACK</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
       <div class="face">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="livemeter h"><span class="lm-lbl">MASTER<b id="fxDbLbl">-inf dB</b></span><div class="ledmeter live" id="fxMeterLive"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div></div>
@@ -790,10 +830,24 @@ body.skin-v5 #main{background:transparent}
         </div>
       </div>
     </div>
-
-    <!-- ======== MIC MODULE ======== -->
-    <div class="view" id="view-mic" data-view="mic">
-      <div class="topbar"><button class="backbtn" data-back>&#8592; BACK TO RACK</button><span class="mtitle">Mic &amp; Auto-Tune</span></div>
+    </div>
+      <div class="unit u-black" data-zoom="mic" id="unit-mic">
+        <img class="v5art" src="skins/v6-mic.jpg" alt="Mic &amp; Auto-Tune" draggable="false">
+        <i class="ear el"></i><i class="ear er"></i>
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="uhead"><span class="pwr"></span><span class="uname">MIC &amp; AUTO-TUNE</span><span class="usub">RECORD &middot; TUNE &middot; 1U</span></div>
+        <div class="microw">
+          <div class="vu"><div class="arc"></div><div class="needle" id="vuNeedle"></div><b>&minus;20</b><small>VU</small></div>
+          <div class="keyled" id="rKeyLed">KEY: C MIN<small id="rMicAt">AUTO-TUNE OFF</small></div>
+          <button class="micarm" id="rMicArm">MIC<br>ARM</button>
+        </div>
+        <div class="zoomin"><button class="rackzoom" data-zoom="mic">ZOOM IN &#10530;</button></div>
+        <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
+      </div>
+    <div class="view expander" id="view-mic" data-view="mic">
+     <div class="expandInner">
+      
+      <div class="exphead" data-collapse="mic" role="button" tabindex="0" aria-label="Collapse MIC &amp; AUTO-TUNE"><span class="eh-l"><span class="eh-name">MIC &amp; AUTO-TUNE</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
       <div class="face">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="brandrow"><span class="pwr"></span><span class="bt">MIC / SAMPLER</span><span class="bs">PER-PAD<br>SAMPLING</span></div>
@@ -830,6 +884,28 @@ body.skin-v5 #main{background:transparent}
         <div class="status" id="smpStatus">Select a pad, then record from mic or load an audio file.</div>
       </div>
     </div>
+    </div>
+      <div class="footskins"><div class="skinbar" id="skinbar" role="group" aria-label="Skin">
+        <button data-skin="v5" class="on">V5 Studio Rack</button>
+        <button data-skin="metal">Industrial Metal</button>
+        <button data-skin="purple">Grimy Purple</button>
+        <button data-skin="wood">Warm Wood</button>
+        <button data-skin="ufo">UFO Graffiti</button>
+      </div></div>
+      <div class="rackfoot">NPC-27 STUDIO &middot; RUNS IN YOUR BROWSER &middot; ADD TO HOME SCREEN TO INSTALL</div>
+    </div>
+
+    <!-- ======== MPC MODULE ======== -->
+    
+
+    <!-- ======== SERO SLICER MODULE ======== -->
+    
+
+    <!-- ======== FX MODULE ======== -->
+    
+
+    <!-- ======== MIC MODULE ======== -->
+    
 
   </div>
   <div class="rail right" aria-hidden="true"><i class="railpulse"></i></div>
@@ -866,6 +942,7 @@ function audio(){
     ctx=new AC();
     noiseBuf=makeNoise(ctx,2);
     busIn=ctx.createGain();
+    MX.npc=ctx.createGain();MX.mic=ctx.createGain();MX.npc.connect(busIn);MX.mic.connect(busIn);
     // grit: dry + overdrive -> hard bus comp -> makeup, plus sub punch
     var gritDry=ctx.createGain(), gritPre=ctx.createGain(), gritSh=ctx.createWaveShaper(), gritComp=ctx.createDynamicsCompressor(), gritWet=ctx.createGain(), gritSum=ctx.createGain();
     var subF=ctx.createBiquadFilter(), subSh=ctx.createWaveShaper(), subG=ctx.createGain();
@@ -880,7 +957,7 @@ function audio(){
     var vLow=ctx.createBiquadFilter(), vHigh=ctx.createBiquadFilter();
     vLow.type="lowshelf";vLow.frequency.value=180;vLow.gain.value=0;
     vHigh.type="lowpass";vHigh.frequency.value=20000;vHigh.Q.value=0.5;
-    gritSum.connect(vLow);vLow.connect(vHigh);
+    MX.fx=ctx.createGain();gritSum.connect(MX.fx);MX.fx.connect(vLow);vLow.connect(vHigh);
     // user low-pass
     var lpf=ctx.createBiquadFilter();lpf.type="lowpass";lpf.frequency.value=20000;lpf.Q.value=0.9;
     vHigh.connect(lpf);
@@ -946,7 +1023,7 @@ function noise(t,dur,peak,filterType,freq,q,out){
 }
 var openHatNodes=[];
 function chokeOpenHat(t){openHatNodes.forEach(function(n){try{n.gain.cancelScheduledValues(t);n.gain.setTargetAtTime(0.0001,t,0.015);}catch(e){}});openHatNodes=[];}
-function hatOut(track){var g=ctx.createGain();g.gain.value=1;g.connect(busIn);if(track){openHatNodes.push(g);if(openHatNodes.length>8)openHatNodes.shift();}return g;}
+function hatOut(track){var g=ctx.createGain();g.gain.value=1;g.connect(MX.npc||busIn);if(track){openHatNodes.push(g);if(openHatNodes.length>8)openHatNodes.shift();}return g;}
 function metalHat(t,dur,peak,out){
   var ratios=[2,3,4.16,5.43,6.79,8.21],mix=ctx.createGain();mix.gain.value=1;
   var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=7000;
@@ -977,12 +1054,13 @@ var synth={
   14:function(t,p){[220,261.63,329.63,392].forEach(function(f){osc("sawtooth",f*p,null,t,0.35,0.18);});},
   15:function(t,p){osc("sawtooth",200*p,2400*p,t,0.6,0.25,null,0.6);noise(t,0.6,0.2,"bandpass",1500,1);}
 };
+var playChan=null;
 function playBuf(buf,t,rate,trim,vol,hatMode){
   var s=ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;
   var g=ctx.createGain();g.gain.value=vol;
   if(hatMode==="choke"){chokeOpenHat(t);}
   if(hatMode==="open"){chokeOpenHat(t);s.connect(g);g.connect(hatOut(true));}
-  else {s.connect(g);g.connect(busIn);}
+  else {s.connect(g);g.connect(playChan||busIn);}
   var off=buf.duration*((trim||0)/100);
   s.start(t,Math.min(off,Math.max(0,buf.duration-0.01)));
   return s;
@@ -991,10 +1069,12 @@ function trigger(i,t,vel){
   audio();
   var pd=pads[i],p=Math.pow(2,pd.pitch/12);
   t=t||ctx.currentTime;
+  playChan=(pd.src&&pd.src!=="DRUM")?MX.mic:MX.npc;
   if(pd.buf){
     playBuf(pd.buf,t,p,pd.trim,pd.vol*(vel==null?1:vel),pd.src==="DRUM"?null:(i===2?"choke":i===3?"open":null));
+    playChan=null;
   }else{
-    var pg=ctx.createGain();pg.gain.value=pd.vol*(vel==null?1:vel);pg.connect(busIn);
+    var pg=ctx.createGain();pg.gain.value=pd.vol*(vel==null?1:vel);pg.connect(MX.npc);
     var saved=busIn;busIn=pg;try{synth[i](t,p);}finally{busIn=saved;}
   }
 }
@@ -1402,7 +1482,8 @@ function seroPlay(k,extraSemis,whole){
   var rate=Math.pow(2,semis/12); s.playbackRate.value=rate; SERO.lastRate=rate;
   var f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=seroFilterHz(); f.Q.value=0.8;
   var g=ctx.createGain(); g.gain.value=SERO.level/100;
-  s.connect(f); f.connect(g); g.connect(busIn);
+  if(!MX.sero){MX.sero=ctx.createGain();MX.sero.connect(busIn);applyMixer();}
+  s.connect(f); f.connect(g); g.connect(MX.sero);
   var t=ctx.currentTime, a=0, b=buf.length;
   if(!whole){var r=sliceRange(buf,k);a=r[0];b=r[1];}
   var off=a/buf.sampleRate, dur=(b-a)/buf.sampleRate;
@@ -1733,6 +1814,7 @@ function startMeterLoop(){
   if(ANIM.raf)return;
   var segsR=$("rMeter")?$("rMeter").querySelectorAll("i"):[];
   var segsF=$("fxMeterLive")?$("fxMeterLive").querySelectorAll("i"):[];
+  var segsL=$("mxMeterL")?$("mxMeterL").querySelectorAll("i"):[],segsR2=$("mxMeterR")?$("mxMeterR").querySelectorAll("i"):[];
   var needles=[$("vuNeedle"),$("vuNeedleLive")].filter(Boolean);
   var smooth=0,vu=0;
   function setSegs(segs,lit){
@@ -1749,6 +1831,8 @@ function startMeterLoop(){
     var rm=$("rMeter");if(rm&&rm.classList.contains("live")!==live)rm.classList.toggle("live",live);
     setSegs(segsR,Math.round(smooth*segsR.length));
     setSegs(segsF,Math.round(smooth*segsF.length));
+    setSegs(segsL,Math.round(smooth*segsL.length));setSegs(segsR2,Math.round(Math.max(0,smooth-0.03)*segsR2.length));
+    var ml=$("mxDbLbl");if(ml&&ml.offsetParent){var d2=m?m.db:-99;var t2=live?(d2>-60?d2.toFixed(1):"-inf")+" dB":"-inf dB";if(ml.textContent!==t2)ml.textContent=t2;}
     var ang=-42+vu*80;
     needles.forEach(function(nd){nd.style.transform="translateX(-50%) rotate("+ang.toFixed(2)+"deg)";});
     var lbl=$("fxDbLbl");if(lbl&&lbl.offsetParent){var d=m?m.db:-99;var txt=live?(d>-60?d.toFixed(1):"-inf")+" dB":"-inf dB";if(lbl.textContent!==txt)lbl.textContent=txt;}
@@ -1776,9 +1860,31 @@ function playheadTick(){
   el.style.transform="translateX("+(bl+frac*bw).toFixed(1)+"px)";
 }
 
+
+/* ===== mixer channels ===== */
+var MX={npc:null,mic:null,sero:null,fx:null,ch:{npc:{v:100,m:false,s:false},sero:{v:100,m:false,s:false},fx:{v:100,m:false,s:false},mic:{v:100,m:false,s:false}}};
+function applyMixer(){
+  if(!ctx)return;
+  var anySolo=["npc","sero","fx","mic"].some(function(k){return MX.ch[k].s;});
+  ["npc","sero","fx","mic"].forEach(function(k){
+    var c=MX.ch[k], n=MX[k]; if(!n)return;
+    var on=!c.m&&(!anySolo||c.s);
+    n.gain.setTargetAtTime(on?c.v/100:0,ctx.currentTime,0.01);
+  });
+}
+(function(){
+  document.querySelectorAll(".mxch").forEach(function(row){
+    var k=row.dataset.ch, c=MX.ch[k];
+    var vol=row.querySelector(".mxvol"), lbl=row.querySelector(".mxlbl"), mu=row.querySelector(".mxmute"), so=row.querySelector(".mxsolo");
+    vol.addEventListener("input",function(){audio();c.v=+vol.value;lbl.textContent=c.v+"%";applyMixer();});
+    mu.addEventListener("click",function(){audio();c.m=!c.m;mu.classList.toggle("on",c.m);applyMixer();});
+    so.addEventListener("click",function(){audio();c.s=!c.s;so.classList.toggle("on",c.s);applyMixer();});
+  });
+})();
+
 /* ================= UI: views / rack zoom ================= */
 var currentView="rack";
-var VIEW_NAMES={rack:"rack",mpc:"mpc",soul:"soul",fx:"fx",mic:"mic"};
+var VIEW_NAMES={rack:"rack",mpc:"mpc",soul:"soul",fx:"fx",mic:"mic",mixer:"mixer"};
 var hingeTimer=null;
 function ensureHinge(view){
   var face=view.querySelector(".face");if(!face)return null;
@@ -1794,45 +1900,46 @@ function ensureHinge(view){
   }
   return face;
 }
-function applyView(v,isBack){
-  if(!VIEW_NAMES[v])v="rack";
-  document.querySelectorAll(".view").forEach(function(el){el.classList.remove("show","back","unfold","fold");});
-  var el=$("view-"+v);el.classList.add("show");if(isBack)el.classList.add("back");
-  currentView=v;
-  try{window.scrollTo({top:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}
-  if(v==="soul"||v==="fx"){audio();}
-  if(v==="soul")setTimeout(drawSeroWave,20);
-  if(v==="rack")setTimeout(function(){drawRackSero();},20);
+var UNIT_OF={mpc:"unit-mpc",soul:"unit-soul",fx:"unit-fx",mic:"unit-mic",mixer:"unit-mixer"};
+function afterOpen(v){
+  if(v==="soul"||v==="fx"||v==="mixer"){audio();}
+  if(v==="soul")setTimeout(drawSeroWave,40);
   if(v==="mic")renderSelection();
 }
-function showView(v,isBack){
-  if(!VIEW_NAMES[v])v="rack";
-  if(hingeTimer){clearTimeout(hingeTimer);hingeTimer=null;}
+function openUnit(v,scroll){
+  var ex=$("view-"+v), un=$(UNIT_OF[v]); if(!ex||!un)return;
+  if(ex.classList.contains("open"))return;
+  clearTimeout(ex._foldT);ex.classList.remove("folding");
+  un.classList.add("acc-open");
+  ex.classList.add("open");
+  ensureHinge(ex);
+  ex.classList.remove("unfold");void ex.offsetWidth;ex.classList.add("unfold");
+  clearTimeout(ex._hingeT);ex._hingeT=setTimeout(function(){ex.classList.remove("unfold");},1250);
+  servoSound(true);
+  currentView=v;
+  afterOpen(v);
+  if(scroll!==false)setTimeout(function(){try{ex.previousElementSibling&&0;ex.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}},520);
+}
+function closeUnit(v){
+  var ex=$("view-"+v), un=$(UNIT_OF[v]); if(!ex||!un||!ex.classList.contains("open"))return;
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(v==="rack"&&isBack&&currentView!=="rack"&&!reduced){
-    var closing=$("view-"+currentView);
-    ensureHinge(closing);
-    closing.classList.remove("unfold");closing.classList.add("fold");
-    servoSound(false);
-    currentView="rack";
-    hingeTimer=setTimeout(function(){hingeTimer=null;applyView("rack",true);},360);
-    return;
-  }
-  applyView(v,isBack);
-  if(v!=="rack"&&!isBack){
-    var opening=$("view-"+v);
-    ensureHinge(opening);
-    void opening.offsetWidth;
-    opening.classList.add("unfold");
-    servoSound(true);
-    clearTimeout(opening._hingeT);
-    opening._hingeT=setTimeout(function(){opening.classList.remove("unfold");},1250);
-  }
+  ex.classList.remove("unfold");
+  servoSound(false);
+  var fin=function(){ex.classList.remove("open","folding");un.classList.remove("acc-open");};
+  if(reduced){fin();return;}
+  ex.classList.add("folding");
+  clearTimeout(ex._foldT);
+  ex._foldT=setTimeout(function(){ex.classList.remove("folding");ex.classList.remove("open");setTimeout(function(){un.classList.remove("acc-open");},480);},400);
+}
+function toggleUnit(v){var ex=$("view-"+v);if(!ex)return;if(ex.classList.contains("open"))closeUnit(v);else openUnit(v);}
+function showView(v){
+  if(v==="rack"){["mixer","soul","mpc","fx","mic"].forEach(function(k){closeUnit(k);});currentView="rack";return;}
+  openUnit(v);
 }
 document.querySelectorAll("[data-zoom]").forEach(function(el){
-  el.addEventListener("click",function(e){e.stopPropagation();showView(el.dataset.zoom);});
+  el.addEventListener("click",function(e){e.stopPropagation();toggleUnit(el.dataset.zoom);});
 });
-document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){showView("rack",true);});});
+document.querySelectorAll("[data-collapse]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();closeUnit(b.dataset.collapse);});});
 $("btnOpenMic").addEventListener("click",function(){showView("mic");});
 
 $("btnGotoPads2").addEventListener("click",function(){showView("mpc");});
