@@ -462,41 +462,108 @@ body[class*="skin-"] .face::before{opacity:.16!important}
 .topbar .npcbadge{margin-left:auto;margin-right:6px;background:radial-gradient(circle,#f2f2f2,#c8c8c8);border-radius:50%;padding:1px;box-shadow:0 0 0 1px #777}
 .topbar .mtitle{margin-left:0}
 
-/* ===== cybernetic hinge unfold (zoom in / fold back) ===== */
-.view.hinge3d{perspective:1100px;perspective-origin:50% 0}
+/* ===== cybernetic hydraulic hinge open / fold shut (v2) ===== */
+.view.hinge3d{perspective:900px;perspective-origin:50% 0}
 .view.hinge3d .face{transform-origin:50% 0;backface-visibility:hidden;will-change:transform}
 .view.show.hinge3d.unfold{animation:none}
-.view.hinge3d.unfold .face{animation:hingeUnfold .42s cubic-bezier(.2,1.35,.35,1) both}
-.view.hinge3d.unfold .topbar{animation:hingeFade .3s ease both}
-.view.hinge3d.fold .face{animation:hingeFold .26s cubic-bezier(.5,0,.8,.4) both;pointer-events:none}
-.view.hinge3d.fold .topbar{animation:hingeFadeOut .24s ease both}
-@keyframes hingeUnfold{0%{transform:perspective(1100px) rotateX(-55deg) scale(.92);opacity:.15;filter:brightness(1.5)}60%{opacity:1}100%{transform:perspective(1100px) rotateX(0deg) scale(1);opacity:1;filter:none}}
-@keyframes hingeFold{0%{transform:perspective(1100px) rotateX(0deg) scale(1);opacity:1}100%{transform:perspective(1100px) rotateX(-62deg) scale(.9);opacity:.1;filter:brightness(1.4)}}
+.view.hinge3d.unfold .face{animation:hingeUnfold .62s cubic-bezier(.22,1.25,.36,1) both}
+.view.hinge3d.unfold .topbar{animation:hingeFade .34s ease both}
+.view.hinge3d.fold .face{animation:hingeFold .36s cubic-bezier(.55,.05,.75,.35) both;pointer-events:none}
+.view.hinge3d.fold .topbar{animation:hingeFadeOut .3s ease both}
+@keyframes hingeUnfold{0%{transform:rotateX(-78deg) scale(.86);opacity:.1;filter:brightness(1.6) saturate(1.3)}55%{opacity:1}78%{transform:rotateX(5deg) scale(1.01);filter:brightness(1.08)}100%{transform:rotateX(0deg) scale(1);opacity:1;filter:none}}
+@keyframes hingeFold{0%{transform:rotateX(0deg) scale(1);opacity:1}18%{transform:rotateX(4deg) scale(1.005)}100%{transform:rotateX(-80deg) scale(.84);opacity:.05;filter:brightness(1.5)}}
 @keyframes hingeFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes hingeFadeOut{to{opacity:0}}
-.cybhinge{position:absolute;left:6%;right:6%;top:-7px;height:12px;z-index:6;pointer-events:none;border-radius:6px;
-  background:linear-gradient(180deg,#f4f5f7 0,#9a9da3 35%,#4a4d52 60%,#c9ccd1 100%);
-  box-shadow:0 2px 5px rgba(0,0,0,.7),0 0 10px rgba(80,230,255,.55),inset 0 1px 0 #fff;
-  display:flex;align-items:center;justify-content:space-between;padding:0 6px;opacity:0}
-.cybhinge .kn{width:26px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#2b2d31 0 3px,#7d8086 3px 5px);box-shadow:inset 0 0 0 1px #111}
-.cybhinge .pin{position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eaffff,#39e6ff 45%,#0a4a5a);box-shadow:0 0 9px #3ee8ff,0 0 0 2px #1c1e22}
-.cybhinge .pin.l{left:-8px}.cybhinge .pin.r{right:-8px;background:radial-gradient(circle at 35% 35%,#f6ecff,#b76bff 45%,#3a1466);box-shadow:0 0 9px #c07bff,0 0 0 2px #1c1e22}
-.cybhinge .scan{position:absolute;top:-2px;bottom:-2px;width:28%;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),rgba(90,240,255,.8),transparent);opacity:0}
-.view.unfold .cybhinge{animation:hingeAppear .9s ease both}
-.view.unfold .cybhinge .scan{animation:hingeScan .6s .18s ease-out both}
-.view.fold .cybhinge{animation:hingeAppearBack .26s ease both}
-@keyframes hingeAppear{0%{opacity:0;transform:scaleX(.2)}12%{opacity:1;transform:scaleX(1)}70%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
-@keyframes hingeAppearBack{0%{opacity:0}30%{opacity:1}100%{opacity:.6}}
-@keyframes hingeScan{0%{left:-30%;opacity:0}15%{opacity:1}100%{left:100%;opacity:0}}
-.view .seamglow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5}
-.view.unfold .seamglow{animation:seamGlow .95s ease both}
-@keyframes seamGlow{0%{box-shadow:inset 0 0 0 2px rgba(70,235,255,.9),inset 0 0 26px rgba(170,90,255,.45)}100%{box-shadow:inset 0 0 0 0 rgba(70,235,255,0),inset 0 0 0 rgba(170,90,255,0)}}
-@media (prefers-reduced-motion:reduce){.view.hinge3d .face,.view.hinge3d .topbar,.cybhinge,.cybhinge .scan{animation-duration:.01s!important}}
+.cybhinge{position:absolute;left:5%;right:5%;top:-8px;height:14px;z-index:7;pointer-events:none;border-radius:7px;
+  background:linear-gradient(180deg,#fbfcfe 0,#a7abb2 30%,#3d4046 58%,#cfd2d7 100%);
+  box-shadow:0 3px 6px rgba(0,0,0,.75),0 0 12px rgba(80,230,255,.6),inset 0 1px 0 #fff;
+  display:flex;align-items:center;justify-content:space-around;padding:0 10px;opacity:0}
+.cybhinge .kn{width:24px;height:9px;border-radius:4px;background:repeating-linear-gradient(90deg,#23252a 0 3px,#85898f 3px 5px);box-shadow:inset 0 0 0 1px #111}
+.cybhinge .pin{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eaffff,#39e6ff 45%,#0a4a5a);box-shadow:0 0 10px #3ee8ff,0 0 0 2px #1c1e22}
+.cybhinge .pin.l{left:-9px}.cybhinge .pin.r{right:-9px;background:radial-gradient(circle at 35% 35%,#f6ecff,#b76bff 45%,#3a1466);box-shadow:0 0 10px #c07bff,0 0 0 2px #1c1e22}
+.cybhinge .pis{position:absolute;top:11px;width:7px;height:34px;border-radius:3px;transform-origin:50% 0;transform:scaleY(0);
+  background:linear-gradient(90deg,#5d6167,#f1f3f6 45%,#6b6f75);box-shadow:0 0 6px rgba(90,230,255,.7),0 0 0 1px #15171a}
+.cybhinge .pis::before{content:"";position:absolute;left:-3px;top:-2px;width:13px;height:14px;border-radius:3px;background:linear-gradient(90deg,#2a2c30,#6d7177 50%,#24262a);box-shadow:0 0 0 1px #0c0d0e}
+.cybhinge .pis.l{left:17%}.cybhinge .pis.r{right:17%}
+.view .laser{position:absolute;left:0;right:0;top:0;height:3px;z-index:6;pointer-events:none;opacity:0;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(80,240,255,.95) 20%,#fff 50%,rgba(190,110,255,.95) 80%,transparent);
+  box-shadow:0 0 12px 3px rgba(80,235,255,.75),0 0 26px 6px rgba(170,90,255,.35)}
+.view .latchflash{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;opacity:0;
+  box-shadow:inset 0 0 0 2px rgba(120,245,255,.95),inset 0 0 40px rgba(120,220,255,.35),0 0 22px rgba(170,100,255,.55)}
+.view.unfold .cybhinge{animation:hingeAppear 1.15s ease both}
+.view.unfold .cybhinge .pin{animation:pinLock 1.15s ease both}
+.view.unfold .cybhinge .pis{animation:pistonOut .62s cubic-bezier(.2,.9,.3,1) both}
+.view.unfold .laser{animation:laserSweep .62s .04s linear both}
+.view.unfold .latchflash{animation:latchFlash .34s .56s ease-out both}
+.view.fold .cybhinge{animation:hingeAppearBack .36s ease both}
+.view.fold .cybhinge .pis{animation:pistonIn .36s ease both}
+.view.fold .laser{animation:laserSweepUp .34s linear both}
+@keyframes hingeAppear{0%{opacity:0;transform:scaleX(.15)}8%{opacity:1;transform:scaleX(1)}72%{opacity:1}100%{opacity:0}}
+@keyframes hingeAppearBack{0%{opacity:0}25%{opacity:1}100%{opacity:.7}}
+@keyframes pinLock{0%{filter:brightness(.6)}55%{filter:brightness(1.8)}70%{filter:brightness(1)}100%{filter:brightness(1)}}
+@keyframes pistonOut{0%{transform:scaleY(0);opacity:0}15%{opacity:1}60%{transform:scaleY(1)}100%{transform:scaleY(.55);opacity:0}}
+@keyframes pistonIn{0%{transform:scaleY(.3);opacity:.9}100%{transform:scaleY(1);opacity:.2}}
+@keyframes laserSweep{0%{top:0;opacity:0}8%{opacity:1}90%{opacity:.9}100%{top:calc(100% - 3px);opacity:0}}
+@keyframes laserSweepUp{0%{top:calc(100% - 3px);opacity:0}20%{opacity:.9}100%{top:0;opacity:0}}
+@keyframes latchFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.view .seamglow{display:none}
+
+/* ===== tactile pad / slice / key shockwaves ===== */
+.pad,.spad{transform-style:preserve-3d}
+.pad::after,.spad::after{content:"";position:absolute;inset:-3px;border-radius:12px;pointer-events:none;border:2px solid rgba(255,205,110,.95);box-shadow:0 0 14px rgba(255,180,60,.8),inset 0 0 10px rgba(255,190,80,.5);opacity:0;z-index:3}
+.spad::after{border-color:rgba(205,160,255,.95);box-shadow:0 0 14px rgba(180,110,255,.85),inset 0 0 10px rgba(190,130,255,.5)}
+.pad.shock::after,.spad.shock::after{animation:padShock .48s cubic-bezier(.15,.7,.3,1) both}
+@keyframes padShock{0%{opacity:.95;transform:scale(.82)}100%{opacity:0;transform:scale(1.38)}}
+.pad.press{animation:padPress .26s cubic-bezier(.2,.9,.3,1)}
+.spad.press{animation:padPress .26s cubic-bezier(.2,.9,.3,1)}
+@keyframes padPress{0%{transform:perspective(420px) rotateX(0) translateY(0) scale(1)}30%{transform:perspective(420px) rotateX(10deg) translateY(4px) scale(.965)}100%{transform:perspective(420px) rotateX(0) translateY(0) scale(1)}}
+.wkey,.bkey{position:relative}
+.kbd .wkey{position:relative}
+.wkey::after,.bkey::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;border:2px solid rgba(200,150,255,.95);box-shadow:0 0 12px rgba(180,110,255,.85);opacity:0}
+.wkey.shock::after,.bkey.shock::after{animation:padShock .45s cubic-bezier(.15,.7,.3,1) both}
+
+/* ===== sero playhead ===== */
+.seroPH{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1px;pointer-events:none;z-index:4;opacity:0;border-radius:2px;
+  background:linear-gradient(180deg,#fff,#9ff6ff 40%,#c79bff);box-shadow:0 0 8px 2px rgba(120,240,255,.85),0 0 18px 4px rgba(180,110,255,.45);will-change:transform;transition:opacity .12s}
+.seroPH.on{opacity:1}
+.seroPH::before{content:"";position:absolute;top:-1px;left:50%;width:9px;height:9px;margin-left:-4.5px;background:#eaffff;transform:rotate(45deg);box-shadow:0 0 8px #7ff0ff}
+
+/* ===== live meters in zoomed modules ===== */
+.livemeter{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:6px 8px;border-radius:5px;background:linear-gradient(180deg,#1b1c1f,#0e0f11);border:1px solid #050606;box-shadow:inset 0 2px 6px #000,0 1px 0 rgba(255,255,255,.12)}
+.livemeter .lm-lbl{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#9fa3a8;font-family:"Courier New",monospace}
+.livemeter .lm-lbl b{display:block;color:#7dffb0;font-size:11px;letter-spacing:.5px}
+.livemeter.h .ledmeter{flex-direction:row;width:auto;flex:1;height:18px;align-items:stretch}
+.livemeter.h .ledmeter i{flex:1;height:auto}
+.livemeter .vu{flex:0 0 120px;height:52px}
+.livemeter .vu .needle{height:48px}
+
+/* ===== signal-path rail pulses ===== */
+.railpulse{position:absolute;left:50%;top:0;width:6px;height:90px;margin-left:-3px;border-radius:3px;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(90,235,255,.95) 45%,#fff 55%,rgba(190,110,255,.9) 70%,transparent);
+  box-shadow:0 0 10px 2px rgba(90,230,255,.7);transform:translateY(-100px)}
+.railpulse.go{animation:railGo .75s cubic-bezier(.3,.1,.4,1) both}
+.rail.right .railpulse{background:linear-gradient(180deg,transparent,rgba(190,110,255,.9) 40%,#fff 50%,rgba(90,235,255,.95) 65%,transparent)}
+@keyframes railGo{0%{opacity:0;transform:translateY(-100px)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateY(var(--railH,900px))}}
+
+/* ===== Annie V5 art rack units ===== */
+.v5art{display:none}
+body.skin-v5 .unit{padding:0!important;margin:0 0 0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-radius:2px;overflow:visible}
+body.skin-v5 .unit>*:not(.v5art){display:none!important}
+body.skin-v5 .unit::before,body.skin-v5 .unit::after{display:none!important}
+body.skin-v5 .unit .v5art{display:block;width:100%;height:auto;position:relative;z-index:1;-webkit-user-drag:none;user-select:none;pointer-events:none}
+body.skin-v5 .unit{cursor:pointer;transition:filter .15s}
+body.skin-v5 .unit:hover,body.skin-v5 .unit:active{filter:drop-shadow(0 0 6px rgba(110,235,255,.85)) drop-shadow(0 0 14px rgba(180,110,255,.45))}
+body.skin-v5 #main{background:transparent}
+.skinbar button[data-skin=v5].on{outline-color:#7ff0ff}
+.skinbar{flex-wrap:wrap;overflow:visible}
+.skinbar button{flex:1 1 28%;min-width:0;padding:0 6px;font-size:10px;white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){.view.hinge3d .face,.view.hinge3d .topbar,.cybhinge,.cybhinge *,.view .laser,.view .latchflash,.pad.shock::after,.spad.shock::after,.railpulse.go{animation-duration:.01s!important}}
 </style>
 </head>
-<body>
+<body class="skin-v5">
 <div id="app">
-  <div class="rail" aria-hidden="true"></div>
+  <div class="rail" aria-hidden="true"><i class="railpulse"></i></div>
   <div id="main">
 
     <div id="mbar">
@@ -514,13 +581,15 @@ body[class*="skin-"] .face::before{opacity:.16!important}
     <div class="view show" id="view-rack" data-view="rack">
       <div class="rackhead"><b>STUDIO RACK</b><span>TAP A UNIT TO ZOOM IN</span></div>
       <div class="skinbar" id="skinbar" role="group" aria-label="Skin">
-        <button data-skin="metal" class="on">Industrial Metal</button>
+        <button data-skin="v5" class="on">V5 Studio Rack</button>
+        <button data-skin="metal">Industrial Metal</button>
         <button data-skin="purple">Grimy Purple</button>
         <button data-skin="wood">Warm Wood</button>
         <button data-skin="ufo">UFO Graffiti</button>
       </div>
 
       <div class="unit u-silver" data-zoom="mpc" id="unit-mpc">
+        <img class="v5art" src="skins/v5-npc27.jpg" alt="NPC-27 drum machine" draggable="false">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr"></span><svg class="npcbadge" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><defs><radialGradient id="npcg1" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d4d4d4"/><stop offset="0.7" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5e5e5e"/></radialGradient></defs><path d="M14 60c0-10 6-14 12-16-6-4-9-10-9-18C17 13 25 5 34 5c10 0 17 8 17 19 0 5-1 8-3 11l6 7-6 2c0 3-1 5-2 6 4 2 6 6 6 10z" fill="url(#npcg1)" stroke="#3a3a3a" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="40" cy="25" rx="3.2" ry="2.2" fill="#f4f4f4" stroke="#333" stroke-width="1"/><circle cx="40.5" cy="25" r="1.3" fill="#222"/><path d="M36 22h8" stroke="#333" stroke-width="1.4" stroke-linecap="round"/><path d="M47 27l6 6-6 1z" fill="#8a8a8a" stroke="#3a3a3a" stroke-width="1" stroke-linejoin="round"/><path d="M42 41h9" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"/><path d="M24 14c3-4 9-6 14-5" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="uname">NPC-27 SAMPLER</span><span class="usub">16 PADS &middot; SEQUENCER &middot; 3U</span></div>
         <div class="mpc3u">
@@ -536,6 +605,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
       </div>
 
       <div class="unit u-purple" data-zoom="soul" id="unit-soul">
+        <img class="v5art" src="skins/v5-sero.jpg" alt="Sero Slicer" draggable="false">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr" style="background:#c79bff;box-shadow:0 0 7px #b57bff"></span><span class="uname">SERO SLICER</span><span class="usub">LOOP SLICER &middot; 8 SLICES &middot; 2.5U</span></div>
         <div class="seroPrev"><canvas id="rSeroWave" width="420" height="62"></canvas></div>
@@ -545,6 +615,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
       </div>
 
       <div class="unit u-gun" data-zoom="fx" id="unit-fx">
+        <img class="v5art" src="skins/v5-fx.jpg" alt="FX &amp; Grit Rack" draggable="false">
         <i class="handle hl"></i><i class="handle hr"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr red"></span><span class="uname">FX &amp; GRIT RACK</span><span class="usub">MASTER FX &middot; DIGITAL SFX &middot; 2U</span></div>
@@ -565,6 +636,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
       </div>
 
       <div class="unit u-black" data-zoom="mic" id="unit-mic">
+        <img class="v5art" src="skins/v5-mic.jpg" alt="Mic &amp; Auto-Tune" draggable="false">
         <i class="ear el"></i><i class="ear er"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr"></span><span class="uname">MIC &amp; AUTO-TUNE</span><span class="usub">RECORD &middot; TUNE &middot; 1U</span></div>
@@ -642,7 +714,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
         </div>
 
         <div class="wavebox" id="seroWaveBox">
-          <canvas id="seroWave" width="680" height="300"></canvas>
+          <canvas id="seroWave" width="680" height="300"></canvas><div class="seroPH" id="seroPH" aria-hidden="true"></div>
           <div class="waveEmpty" id="seroEmpty"><div>DROP OR LOAD AUDIO FILE</div><small>or pick a loop above &middot; or REC FROM MIC</small></div>
         </div>
         <div class="seroInfo"><span id="seroName">NO SAMPLE LOADED</span><span id="seroSliceLbl">SLICE --</span></div>
@@ -681,6 +753,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
       <div class="topbar"><button class="backbtn" data-back>&#8592; BACK TO RACK</button><span class="mtitle">FX &amp; Grit Rack</span></div>
       <div class="face">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="livemeter h"><span class="lm-lbl">MASTER<b id="fxDbLbl">-inf dB</b></span><div class="ledmeter live" id="fxMeterLive"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div></div>
         <div class="brandrow"><span class="pwr red"></span><span class="bt">FX &amp; GRIT</span><span class="bs">MASTER BUS<br>EFFECTS</span></div>
 
         <div class="section">
@@ -724,6 +797,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
       <div class="face">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="brandrow"><span class="pwr"></span><span class="bt">MIC / SAMPLER</span><span class="bs">PER-PAD<br>SAMPLING</span></div>
+        <div class="livemeter"><div class="vu"><div class="arc"></div><div class="needle" id="vuNeedleLive"></div><b>&minus;20</b><small>VU</small></div><span class="lm-lbl">MASTER OUTPUT<b id="micVuLbl">SIGNAL</b></span></div>
         <div class="target" id="smpTitle">PAD 01 KICK</div>
         <div class="row2"><button class="hb" id="btnPrevPad">&#9664; PREV PAD</button><button class="hb" id="btnNextPad">NEXT PAD &#9654;</button></div>
         <div class="row2">
@@ -758,7 +832,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
     </div>
 
   </div>
-  <div class="rail" aria-hidden="true"></div>
+  <div class="rail right" aria-hidden="true"><i class="railpulse"></i></div>
 </div>
 <script>
 (function(){
@@ -1318,7 +1392,7 @@ var NSL=8;
 function seroStatus(msg,cls){soulStatus(msg,cls);}
 function sliceRange(buf,k){var n=buf.length;return [Math.floor(n*k/NSL),Math.floor(n*(k+1)/NSL)];}
 function seroFilterHz(){var l=SERO.filter/100;return l>=0.995?20000:200*Math.pow(18000/200,l);}
-function seroStopVoice(){if(SERO.src){try{SERO.src.stop();}catch(e){}SERO.src=null;}}
+function seroStopVoice(){if(SERO.src){try{SERO.src.stop();}catch(e){}SERO.src=null;}if(typeof playheadStop==="function")playheadStop();}
 function seroPlay(k,extraSemis,whole){
   audio();
   if(!SERO.buf){seroStatus("No sample yet. Choose a loop, load a file, or record from the mic.","err");return;}
@@ -1338,7 +1412,10 @@ function seroPlay(k,extraSemis,whole){
   s.start(t,off,dur+0.02);
   s.stop(t+outDur+0.05);
   SERO.src=s;
+  playheadStart(s,t,off,dur,rate,buf.duration);
   if(!whole){SERO.slice=k;highlightSlice(k,outDur);}
+  else{shock($("seroPlayLoop"));}
+  railPulse();
 }
 var sliceTimers=[];
 function highlightSlice(k,dur){
@@ -1477,7 +1554,7 @@ function buildSero(){
   for(var k=0;k<NSL;k++){(function(k){
     var el=document.createElement("div");el.className="spad";el.dataset.k=k;
     el.innerHTML='<span class="led"></span><span>S'+(k+1)+'</span>';
-    el.addEventListener("pointerdown",function(e){e.preventDefault();if(!SERO.buf){seroStatus("No sample yet. Choose a loop, load a file, or record from the mic.","err");return;}SERO.slice=k;seroPlay(k);});
+    el.addEventListener("pointerdown",function(e){e.preventDefault();shock(el);if(!SERO.buf){seroStatus("No sample yet. Choose a loop, load a file, or record from the mic.","err");return;}SERO.slice=k;seroPlay(k);});
     el.addEventListener("contextmenu",function(e){e.preventDefault();});
     sp.appendChild(el);
   })(k);}
@@ -1486,7 +1563,7 @@ function buildSero(){
   var whites=[[0,"C"],[2,"D"],[4,"E"],[5,"F"],[7,"G"],[9,"A"],[11,"B"],[12,"C"]];
   var blacks=[[1,1],[3,2],[6,4],[8,5],[10,6]];
   function keyDown(semi,el){
-    el.classList.add("down");
+    el.classList.add("down");shock(el);
     if(!SERO.buf){seroStatus("No sample yet. Choose a loop, load a file, or record from the mic.","err");return;}
     var k=SERO.slice<0?0:SERO.slice;
     seroPlay(k,semi+SERO.oct*12);
@@ -1581,11 +1658,6 @@ function buildRackExtras(){
   var needle=$("vuNeedle"), wv=$("rMpcWave"), phase=0;
   function frame(){
     var live=playing;
-    meter.classList.toggle("live",live);
-    var lvl=live?(0.45+0.45*Math.abs(Math.sin(phase*0.7))+0.1*Math.random()):0;
-    var lit=Math.round(lvl*segs.length);
-    segs.forEach(function(s,i){s.classList.toggle("on",i<lit);});
-    needle.style.transform="translateX(-50%) rotate("+(-42+(live?lvl*80:0))+"deg)";
     if(wv&&wv.offsetParent!==null){
       var g=wv.getContext("2d"),W=wv.width,H=wv.height;
       g.fillStyle="#0b1a0f";g.fillRect(0,0,W,H);
@@ -1598,7 +1670,110 @@ function buildRackExtras(){
     requestAnimationFrame(frame);
   }
   frame();
+  startMeterLoop();
   drawRackSero();
+}
+
+
+/* ================= animation engine: servo sound, live meters, rail pulses, shockwaves, playhead ================= */
+function servoSound(open){
+  if(!ctx||ctx.state!=="running"||!noiseBuf)return;
+  try{
+    var t=ctx.currentTime+(open?0.02:0);
+    var n=ctx.createBufferSource();n.buffer=noiseBuf;
+    var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.4;
+    bp.frequency.setValueAtTime(open?2600:900,t);bp.frequency.exponentialRampToValueAtTime(open?700:2800,t+0.2);
+    var g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.045,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
+    n.connect(bp);bp.connect(g);g.connect(ctx.destination);n.start(t);n.stop(t+0.25);
+    var o=ctx.createOscillator();o.type="sawtooth";
+    o.frequency.setValueAtTime(open?180:320,t);o.frequency.exponentialRampToValueAtTime(open?340:150,t+0.3);
+    var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1400;
+    var og=ctx.createGain();og.gain.setValueAtTime(0.0001,t);og.gain.exponentialRampToValueAtTime(0.018,t+0.05);og.gain.exponentialRampToValueAtTime(0.0001,t+(open?0.4:0.3));
+    o.connect(lp);lp.connect(og);og.connect(ctx.destination);o.start(t);o.stop(t+0.42);
+    var tc=t+(open?0.5:0.3);
+    var c=ctx.createOscillator();c.type="triangle";c.frequency.setValueAtTime(190,tc);c.frequency.exponentialRampToValueAtTime(70,tc+0.06);
+    var cg=ctx.createGain();cg.gain.setValueAtTime(0.07,tc);cg.gain.exponentialRampToValueAtTime(0.0001,tc+0.07);
+    c.connect(cg);cg.connect(ctx.destination);c.start(tc);c.stop(tc+0.08);
+    var k=ctx.createBufferSource();k.buffer=noiseBuf;
+    var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=2500;
+    var kg=ctx.createGain();kg.gain.setValueAtTime(0.035,tc);kg.gain.exponentialRampToValueAtTime(0.0001,tc+0.03);
+    k.connect(hp);hp.connect(kg);kg.connect(ctx.destination);k.start(tc);k.stop(tc+0.04);
+  }catch(e){}
+}
+var ANIM={an:null,buf:null,raf:0,lastRail:0};
+function ensureAnalyser(){
+  if(ANIM.an||!ctx||!masterGain)return;
+  ANIM.an=ctx.createAnalyser();ANIM.an.fftSize=1024;ANIM.an.smoothingTimeConstant=0.6;
+  masterGain.connect(ANIM.an);
+  ANIM.buf=new Float32Array(ANIM.an.fftSize);
+}
+function meterLevel(){
+  if(!ANIM.an)return null;
+  ANIM.an.getFloatTimeDomainData(ANIM.buf);
+  var s=0;for(var i=0;i<ANIM.buf.length;i++){s+=ANIM.buf[i]*ANIM.buf[i];}
+  var rms=Math.sqrt(s/ANIM.buf.length);
+  var db=20*Math.log10(rms+1e-7);
+  return {n:Math.max(0,Math.min(1,(db+48)/48)),db:db};
+}
+function shock(el){
+  if(!el)return;
+  el.classList.remove("shock","press");void el.offsetWidth;
+  el.classList.add("shock","press");
+  clearTimeout(el._shT);el._shT=setTimeout(function(){el.classList.remove("shock","press");},500);
+}
+function railPulse(){
+  var now=performance.now();if(now-ANIM.lastRail<90)return;ANIM.lastRail=now;
+  document.querySelectorAll(".railpulse").forEach(function(p,j){
+    var rail=p.parentNode;p.style.setProperty("--railH",rail.offsetHeight+"px");
+    p.classList.remove("go");void p.offsetWidth;
+    setTimeout(function(){p.classList.add("go");},j*60);
+  });
+}
+function startMeterLoop(){
+  if(ANIM.raf)return;
+  var segsR=$("rMeter")?$("rMeter").querySelectorAll("i"):[];
+  var segsF=$("fxMeterLive")?$("fxMeterLive").querySelectorAll("i"):[];
+  var needles=[$("vuNeedle"),$("vuNeedleLive")].filter(Boolean);
+  var smooth=0,vu=0;
+  function setSegs(segs,lit){
+    for(var i=0;i<segs.length;i++){var on=i<lit;if(segs[i]._on!==on){segs[i].classList.toggle("on",on);segs[i]._on=on;}}
+  }
+  function tick(){
+    ANIM.raf=requestAnimationFrame(tick);
+    if(document.hidden)return;
+    ensureAnalyser();
+    var m=meterLevel();var target=m?m.n:0;
+    smooth=target>smooth?target:smooth+(target-smooth)*0.18;
+    vu=vu+(target-vu)*(target>vu?0.35:0.08);
+    var live=smooth>0.02;
+    var rm=$("rMeter");if(rm&&rm.classList.contains("live")!==live)rm.classList.toggle("live",live);
+    setSegs(segsR,Math.round(smooth*segsR.length));
+    setSegs(segsF,Math.round(smooth*segsF.length));
+    var ang=-42+vu*80;
+    needles.forEach(function(nd){nd.style.transform="translateX(-50%) rotate("+ang.toFixed(2)+"deg)";});
+    var lbl=$("fxDbLbl");if(lbl&&lbl.offsetParent){var d=m?m.db:-99;var txt=live?(d>-60?d.toFixed(1):"-inf")+" dB":"-inf dB";if(lbl.textContent!==txt)lbl.textContent=txt;}
+    playheadTick();
+  }
+  tick();
+}
+var PH={active:false,t0:0,off:0,dur:0,rate:1,total:1,src:null};
+function playheadStart(src,t0,off,dur,rate,total){
+  PH.active=true;PH.src=src;PH.t0=t0;PH.off=off;PH.dur=dur;PH.rate=rate;PH.total=total;
+  var el=$("seroPH");if(el)el.classList.add("on");
+  src.addEventListener("ended",function(){if(PH.src===src)playheadStop();});
+}
+function playheadStop(){
+  PH.active=false;PH.src=null;
+  var el=$("seroPH");if(el)el.classList.remove("on");
+}
+function playheadTick(){
+  if(!PH.active||!ctx)return;
+  var el=$("seroPH");if(!el)return;
+  var pos=PH.off+(ctx.currentTime-PH.t0)*PH.rate;
+  if(pos>=PH.off+PH.dur+0.01){playheadStop();return;}
+  var frac=Math.max(0,Math.min(1,pos/PH.total));
+  var cv=$("seroWave"),bl=cv.offsetLeft,bw=cv.clientWidth;
+  el.style.transform="translateX("+(bl+frac*bw).toFixed(1)+"px)";
 }
 
 /* ================= UI: views / rack zoom ================= */
@@ -1611,8 +1786,10 @@ function ensureHinge(view){
   var hg=face.querySelector(".cybhinge");
   if(!hg){
     hg=document.createElement("div");hg.className="cybhinge";hg.setAttribute("aria-hidden","true");
-    hg.innerHTML='<i class="pin l"></i><i class="kn"></i><i class="kn"></i><i class="pin r"></i><i class="scan"></i>';
+    hg.innerHTML='<i class="pis l"></i><i class="pin l"></i><i class="kn"></i><i class="kn"></i><i class="kn"></i><i class="pin r"></i><i class="pis r"></i>';
     face.appendChild(hg);
+    var ls=document.createElement("div");ls.className="laser";ls.setAttribute("aria-hidden","true");face.appendChild(ls);
+    var lf=document.createElement("div");lf.className="latchflash";lf.setAttribute("aria-hidden","true");face.appendChild(lf);
     var sg=document.createElement("div");sg.className="seamglow";sg.setAttribute("aria-hidden","true");face.appendChild(sg);
   }
   return face;
@@ -1636,8 +1813,9 @@ function showView(v,isBack){
     var closing=$("view-"+currentView);
     ensureHinge(closing);
     closing.classList.remove("unfold");closing.classList.add("fold");
+    servoSound(false);
     currentView="rack";
-    hingeTimer=setTimeout(function(){hingeTimer=null;applyView("rack",true);},250);
+    hingeTimer=setTimeout(function(){hingeTimer=null;applyView("rack",true);},360);
     return;
   }
   applyView(v,isBack);
@@ -1646,7 +1824,9 @@ function showView(v,isBack){
     ensureHinge(opening);
     void opening.offsetWidth;
     opening.classList.add("unfold");
-    setTimeout(function(){opening.classList.remove("unfold");},1000);
+    servoSound(true);
+    clearTimeout(opening._hingeT);
+    opening._hingeT=setTimeout(function(){opening.classList.remove("unfold");},1250);
   }
 }
 document.querySelectorAll("[data-zoom]").forEach(function(el){
@@ -1699,7 +1879,8 @@ function onPad(i){
   renderSelection();renderSteps();
 }
 function flashPad(i){
-  var el=padEls[i];if(el){el.classList.add("hit");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("hit");},120);}
+  var el=padEls[i];shock(el);railPulse();
+  if(el){el.classList.add("hit");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("hit");},120);}
   var m=miniEls[i];if(m){m.classList.add("on");clearTimeout(m._t);m._t=setTimeout(function(){m.classList.remove("on");},120);}
   pulseWave(i);
 }
@@ -1879,6 +2060,7 @@ $("btnMicRec").addEventListener("click",function(){
   status("Requesting microphone permission...");
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
     micStream=stream;chunks=[];
+    try{audio();ensureAnalyser();if(ANIM.an){var ms=ctx.createMediaStreamSource(stream);ms.connect(ANIM.an);stream.getTracks().forEach(function(t){t.addEventListener("ended",function(){try{ms.disconnect();}catch(e){}});});}}catch(e){}
     try{mediaRec=new MediaRecorder(stream);}catch(e){status("Could not start the recorder: "+e.message,"err");stream.getTracks().forEach(function(t){t.stop();});return;}
     mediaRec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
     mediaRec.onstop=function(){
@@ -1934,14 +2116,15 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&ctx
 
 /* skin switcher */
 (function(){
-  var KEY="seroSkin";
+  var KEY="seroSkinV5";
   function apply(k){
-    ["metal","purple","wood","ufo"].forEach(function(x){document.body.classList.toggle("skin-"+x,x===k);});
+    ["v5","metal","purple","wood","ufo"].forEach(function(x){document.body.classList.toggle("skin-"+x,x===k);});
     document.querySelectorAll("#skinbar button").forEach(function(b){b.classList.toggle("on",b.dataset.skin===k);});
     try{localStorage.setItem(KEY,k);}catch(e){}
   }
   document.querySelectorAll("#skinbar button").forEach(function(b){b.addEventListener("click",function(){apply(b.dataset.skin);});});
-  var saved="metal"; try{saved=localStorage.getItem(KEY)||"metal";}catch(e){}
+  var saved="v5"; try{saved=localStorage.getItem(KEY)||"v5";}catch(e){}
+    if(["v5","metal","purple","wood","ufo"].indexOf(saved)<0)saved="v5";
   apply(saved);
 })();
 function syncSeroMiniKnobs(){
