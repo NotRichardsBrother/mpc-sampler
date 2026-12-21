@@ -741,6 +741,14 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
 .cable-glow{fill:none;stroke-linecap:round;stroke-dasharray:6 18;animation:wireFlow 1.4s linear infinite;}
 @keyframes wireFlow{from{stroke-dashoffset:24;}to{stroke-dashoffset:0;}}
 
+
+/* Fit all 5 top-bar controls cleanly inside narrow 360-412px phone screens with zero clipping */
+#mbar{gap:4px !important;padding:5px !important;flex-wrap:nowrap !important;overflow:hidden !important;}
+#mbar .mb-btn{min-width:0 !important;padding:0 6px !important;font-size:11px !important;letter-spacing:.3px !important;flex:1 1 0 !important;white-space:nowrap !important;}
+#mbBpm{flex:1.45 1 0 !important;min-width:0 !important;padding:0 2px !important;}
+#mbBpm button{min-width:24px !important;width:24px !important;padding:0 !important;}
+#mbFlip{flex:1.05 1 0 !important;padding:0 5px !important;font-size:10px !important;letter-spacing:.4px !important;}
+
 </style>
 </head>
 <body class="skin-v5">
