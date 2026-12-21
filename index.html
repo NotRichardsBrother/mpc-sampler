@@ -692,6 +692,18 @@ body:not(.skin-v5) .openbadge{display:none}
 /* Sleek Crimson Red Mic & Auto-Tune collapsed slice */
 img[src*="v7-mic"]{max-height:104px !important;width:100% !important;object-fit:cover !important;object-position:center !important;display:block !important;}
 
+
+/* Photorealistic SSL-style white brushed aluminum expanded Mixer console */
+#view-mixer .face .mxgrid{gap:8px !important;}
+#view-mixer .face .mxch{background:linear-gradient(180deg,#eef1f5 0%,#dde2e8 55%,#cfd6df 100%) !important;border:1px solid #8c95a1 !important;border-radius:6px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 4px rgba(0,0,0,.14),0 3px 8px rgba(0,0,0,.22) !important;padding:10px 8px !important;}
+#view-mixer .face .mxname{font:900 10px/1 "Courier New",monospace !important;letter-spacing:1.2px !important;color:#141a21 !important;padding-bottom:6px !important;border-bottom:1px solid rgba(0,0,0,.14) !important;margin-bottom:8px !important;text-shadow:0 1px 0 rgba(255,255,255,.8) !important;}
+#view-mixer .face input.mxvol{-webkit-appearance:none;appearance:none;height:10px !important;border-radius:5px !important;background:linear-gradient(180deg,#1a1e24,#333a44) !important;box-shadow:inset 0 2px 4px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.8) !important;outline:none !important;}
+#view-mixer .face input.mxvol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:28px;border-radius:3px;background:linear-gradient(180deg,#ffffff 0%,#d0d6de 45%,#9aa3ae 50%,#d8dde4 100%);border:1px solid #3c444f;box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 1px 0 #fff;cursor:pointer;}
+#view-mixer .face .mxlbl{font:800 11px/1 "Courier New",monospace !important;color:#1a222b !important;background:#e4e9ef;padding:3px 6px;border-radius:3px;border:1px solid #adb6c2;box-shadow:inset 0 1px 2px rgba(0,0,0,.15);}
+#view-mixer .face .mxbtns .hb{background:linear-gradient(180deg,#f5f7fa,#cfd6df) !important;color:#1c232b !important;border:1px solid #7f8996 !important;box-shadow:0 2px 3px rgba(0,0,0,.25),inset 0 1px 0 #fff !important;font-weight:900 !important;}
+#view-mixer .face .mxbtns .mxmute.on{background:linear-gradient(180deg,#ff5252,#c61d1d) !important;color:#fff !important;border-color:#7a0b0b !important;box-shadow:0 0 10px rgba(255,60,60,.65) !important;}
+#view-mixer .face .mxbtns .mxsolo.on{background:linear-gradient(180deg,#ffd54f,#e69b00) !important;color:#1a1000 !important;border-color:#8a5a00 !important;box-shadow:0 0 10px rgba(255,195,40,.65) !important;}
+
 </style>
 </head>
 <body class="skin-v5">
@@ -716,7 +728,7 @@ img[src*="v7-mic"]{max-height:104px !important;width:100% !important;object-fit:
       
 
       <div class="unit u-gun v6unit" data-zoom="mixer" id="unit-mixer">
-        <img class="v5art" src="skins/v7-mixer.jpg" alt="Mixer" draggable="false">
+        <img class="v5art" src="skins/v7-mixer.jpg?v=2" alt="Mixer" draggable="false">
         <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
       </div>
     <div class="view expander" id="view-mixer" data-view="mixer">
