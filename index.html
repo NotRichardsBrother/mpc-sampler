@@ -649,6 +649,37 @@ body:not(.skin-v5) .openbadge{display:none}
 img[src*="v6-fx"]{filter:sepia(0.68) saturate(1.85) hue-rotate(-14deg) brightness(0.96) contrast(1.08) !important;}
 img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightness(0.86) contrast(1.12) !important;max-height:106px !important;object-fit:cover !important;object-position:center !important;}
 
+
+/* Sero Slicer 25% skinnier when collapsed */
+#unit-soul{min-height:0 !important;padding:0 !important;overflow:hidden !important;}
+#unit-soul img.v5art{width:100% !important;height:96px !important;object-fit:cover !important;object-position:center !important;display:block !important;}
+
+/* 6th Machine: SUB-808 Bass & 808 Synth (Anodized Studio Emerald Green) */
+#unit-bass{min-height:84px;padding:12px 18px;border-radius:5px;border:1px solid #092418;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.05) 1px 3px),linear-gradient(180deg,#1f6646 0%,#144530 55%,#0c2b1d 100%);
+  box-shadow:inset 0 1px 0 rgba(120,255,190,.28),0 4px 12px rgba(0,0,0,.65);color:#e6fff3;cursor:pointer;position:relative;}
+#unit-bass .bassbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:6px 10px;border-radius:4px;background:rgba(4,16,10,.68);border:1px solid rgba(92,255,176,.28);}
+#unit-bass .basswave{flex:1;height:18px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(92,255,176,.18) 0 2px,transparent 2px 6px),linear-gradient(90deg,#18a868,#5cffb0,#18a868);opacity:.85;box-shadow:0 0 10px rgba(92,255,176,.35);}
+#unit-bass .basstag{font:800 10px/1 "Courier New",monospace;letter-spacing:1.2px;color:#7dffbe;}
+#view-bass .exphead{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,rgba(0,0,0,.05) 1px 3px),linear-gradient(180deg,#257852 0%,#175238 55%,#0e3624 100%) !important;border:1px solid #071f14 !important;color:#e8fff4 !important;}
+#view-bass .exphead .eh-name{color:#e8fff4 !important;}
+#view-bass .exphead .eh-btn{background:rgba(0,0,0,.38) !important;color:#8affc5 !important;border-color:rgba(138,255,197,.5) !important;}
+#view-bass .face{color:#e8fff4 !important;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,.06) 1px 3px),linear-gradient(180deg,#1a593d 0%,#113d29 55%,#092418 100%) !important;border:1px solid #061a11 !important;box-shadow:inset 6px 0 0 #13452e,inset -6px 0 0 #13452e,inset 0 1px 0 rgba(120,255,190,.22),0 6px 16px rgba(0,0,0,.7) !important;}
+#view-bass .face .brandrow .bs,#view-bass .face label,#view-bass .face .status,#view-bass .face .kval{color:#9effcf !important;}
+#view-bass .face .kbox,#view-bass .face .box,#view-bass .face .panel{background:rgba(5,20,13,.52) !important;border-color:rgba(92,255,176,.28) !important;color:#e8fff4 !important;}
+.bass-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;}
+.bass-mbtn{padding:8px 4px;border-radius:5px;border:1px solid rgba(92,255,176,.35);background:rgba(5,22,14,.7);color:#b8ffdc;font:800 10px/1.1 "Courier New",monospace;letter-spacing:.6px;cursor:pointer;}
+.bass-mbtn.on{background:linear-gradient(180deg,#48e89b,#1ea866);color:#041a0f;border-color:#a3ffd2;box-shadow:0 0 10px rgba(72,232,155,.45);}
+.bass-keys{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:8px 0;}
+.bkey{height:58px;border-radius:4px;border:1px solid rgba(92,255,176,.32);background:linear-gradient(180deg,#e9fff4,#c4ebd8);color:#082417;font:800 9px/1 "Courier New",monospace;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;cursor:pointer;user-select:none;touch-action:manipulation;}
+.bkey.blk{background:linear-gradient(180deg,#1a2e25,#0a1711);color:#7dffbe;border-color:rgba(92,255,176,.45);height:48px;}
+.bkey.hit,.bkey:active{background:linear-gradient(180deg,#5cffb0,#1fb870) !important;color:#041a0f !important;transform:translateY(1px);}
+.bass-knobs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0;}
+.bass-seq{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:6px;}
+.bstep{padding:7px 2px;border-radius:4px;border:1px solid rgba(92,255,176,.28);background:rgba(4,18,11,.72);color:#70bfa0;font:800 10px/1 "Courier New",monospace;cursor:pointer;text-align:center;}
+.bstep.on{background:linear-gradient(180deg,#39d98c,#178f54);color:#031a0e;border-color:#9effcf;}
+.bstep.cur{box-shadow:0 0 0 2px #fff,0 0 10px #5cffb0;}
+
 </style>
 </head>
 <body class="skin-v5">
@@ -817,6 +848,49 @@ img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightnes
         </div>
       </div>
     </div>
+    </div>
+      <div class="unit" data-zoom="bass" id="unit-bass">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="uhead"><span class="pwr" style="background:#5cffb0;box-shadow:0 0 8px #5cffb0"></span><span class="uname">SUB-808 BASS</span><span class="usub">ANALOG 808 &amp; BASS SYNTH &middot; 1.5U</span></div>
+        <div class="bassbar"><span class="basstag">808 SUB &middot; GLIDE &middot; 16-STEP</span><div class="basswave"></div><span class="basstag">OCT 1</span></div>
+        <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
+      </div>
+    <div class="view expander" id="view-bass" data-view="bass">
+     <div class="expandInner">
+      <div class="exphead" data-collapse="bass" role="button" tabindex="0" aria-label="Collapse SUB-808 BASS"><span class="eh-l"><span class="eh-name">SUB-808 BASS SYNTH</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
+      <div class="face" id="bassFace">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="brandrow"><span class="pwr" style="background:#5cffb0;box-shadow:0 0 8px #5cffb0"></span><span class="bt">SUB-808 BASS</span><span class="bs">808 &amp; BASS<br>ANALOG SYNTH</span></div>
+        <div class="bass-modes" id="bassModes">
+          <button class="bass-mbtn on" data-bmode="808">808 SUB</button>
+          <button class="bass-mbtn" data-bmode="boombap">BOOM-BAP</button>
+          <button class="bass-mbtn" data-bmode="reese">REESE</button>
+          <button class="bass-mbtn" data-bmode="finger">FINGER</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin:6px 0">
+          <div style="display:flex;gap:5px">
+            <button class="bass-mbtn on" id="bOct1" style="padding:6px 10px">OCT 1 (SUB)</button>
+            <button class="bass-mbtn" id="bOct2" style="padding:6px 10px">OCT 2 (BASS)</button>
+          </div>
+          <div style="display:flex;gap:5px">
+            <button class="bass-mbtn" id="bPatLoad" style="padding:6px 10px">808 GROOVE</button>
+            <button class="bass-mbtn" id="bPatClr" style="padding:6px 10px">CLEAR</button>
+          </div>
+        </div>
+        <div class="bass-keys" id="bassKeys"></div>
+        <div class="bass-knobs">
+          <div class="kbox"><label>GLIDE <span class="kval" id="bGlideVal">35ms</span></label><input type="range" id="bGlide" min="0" max="250" value="35"></div>
+          <div class="kbox"><label>DRIVE <span class="kval" id="bDriveVal">45%</span></label><input type="range" id="bDrive" min="0" max="100" value="45"></div>
+          <div class="kbox"><label>DECAY <span class="kval" id="bDecayVal">0.95s</span></label><input type="range" id="bDecay" min="15" max="220" value="95"></div>
+          <div class="kbox"><label>TONE (LPF) <span class="kval" id="bToneVal">900Hz</span></label><input type="range" id="bTone" min="120" max="4200" value="900"></div>
+        </div>
+        <div class="kbox" style="margin-bottom:8px"><label>SUB LEVEL <span class="kval" id="bLvlVal">85%</span></label><input type="range" id="bLvl" min="0" max="130" value="85"></div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;font:800 10px/1 monospace;color:#9effcf"><span>16-STEP BASS SEQUENCER (SYNCED TO NPC-27)</span><span id="bNoteLbl">NOTE: C1</span></div>
+          <div class="bass-seq" id="bassSeq"></div>
+        </div>
+      </div>
+     </div>
     </div>
       <div class="unit u-gun" data-zoom="fx" id="unit-fx">
         <img class="v5art" src="skins/v6-fx.jpg" alt="FX &amp; Grit Rack" draggable="false">
@@ -1256,6 +1330,7 @@ function scheduleStep(step,t){
   if(step%2===1){when=t+(swing/100)*st;}
   for(var i=0;i<NP;i++){if(pads[i].steps[step]){trigger(i,when);uiHit(i,when);}}
   if(metro&&step%4===0)click(t,step===0);
+  if(window.bassStep)window.bassStep(step,when);
   queue.push({step:step,time:when});hist.push({step:step,time:when});if(hist.length>40)hist.shift();
 }
 function scheduler(){
@@ -1269,7 +1344,7 @@ var raf=null, shownStep=-1;
 function draw(){
   var now=ctx.currentTime, s=-1;
   while(queue.length&&queue[0].time<=now){s=queue.shift().step;}
-  if(s>=0&&s!==shownStep){shownStep=s;renderPlayhead(s);}
+  if(s>=0&&s!==shownStep){shownStep=s;renderPlayhead(s);if(window.bassPlayhead)window.bassPlayhead(s);}
   if(playing)raf=requestAnimationFrame(draw);
 }
 function play(){
@@ -2448,6 +2523,136 @@ window.MPCTest={
   selectPad:function(i){selected=i;renderSelection();}
 };
 })();
+
+// === SUB-808 BASS & 808 SYNTH ENGINE ===
+(function(){
+  var NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B","C+"];
+  var ISBLK=[0,1,0,1,0,0,1,0,1,0,1,0,0];
+  var bMode="808", bOct=1, bSelSemi=0, lastFreq=null;
+  var bSteps=new Array(16).fill(-1);
+  bSteps[0]=0; bSteps[6]=0; bSteps[10]=7; bSteps[14]=10;
+
+  function midiHz(semi){
+    var m = (bOct===1?24:36) + semi;
+    return 440 * Math.pow(2, (m-69)/12);
+  }
+  function noteName(semi){
+    var oct = bOct + (semi>=12?1:0);
+    return NAMES[semi%12] + oct;
+  }
+
+  function playBass(semi, when){
+    audio();
+    if(!ctx)return;
+    try{if(ctx.state==="suspended")ctx.resume();}catch(e){}
+    var t = when || ctx.currentTime;
+    var hz = midiHz(semi);
+    var glide = (+$("bGlide").value)/1000;
+    var drive = (+$("bDrive").value)/100;
+    var dec = (+$("bDecay").value)/100;
+    var lpfHz = +$("bTone").value;
+    var lvl = (+$("bLvl").value)/100;
+
+    var out = warmOut(1.1 + drive*2.4, lpfHz);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.95*lvl, t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+dec);
+    g.connect(out);
+
+    var o1 = ctx.createOscillator();
+    o1.type = (bMode==="reese")?"sawtooth":(bMode==="boombap"||bMode==="finger")?"triangle":"sine";
+    if(glide>0.005 && lastFreq){
+      o1.frequency.setValueAtTime(lastFreq, t);
+      o1.frequency.exponentialRampToValueAtTime(hz, t+glide);
+    } else if(bMode==="808"){
+      o1.frequency.setValueAtTime(hz*2.6, t);
+      o1.frequency.exponentialRampToValueAtTime(hz, t+0.048);
+    } else {
+      o1.frequency.setValueAtTime(hz, t);
+    }
+    o1.connect(g);
+    o1.start(t); o1.stop(t+dec+0.04);
+
+    if(bMode==="reese" || bMode==="boombap"){
+      var o2 = ctx.createOscillator();
+      o2.type = bMode==="reese"?"sawtooth":"sine";
+      o2.frequency.setValueAtTime(hz*(bMode==="reese"?1.008:2.0), t);
+      var g2 = ctx.createGain();
+      g2.gain.setValueAtTime(bMode==="reese"?0.45*lvl:0.22*lvl, t);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t+dec*0.85);
+      o2.connect(g2); g2.connect(out);
+      o2.start(t); o2.stop(t+dec+0.04);
+    }
+    if(bMode==="finger"){
+      noise(t, 0.018, 0.25*lvl, "bandpass", 1100, 1.5, out);
+    }
+    lastFreq = hz;
+  }
+
+  var keysEl = $("bassKeys");
+  if(keysEl){
+    NAMES.forEach(function(nm, i){
+      var b = document.createElement("button");
+      b.className = "bkey" + (ISBLK[i]?" blk":"");
+      b.textContent = nm.replace("+","");
+      b.setAttribute("data-semi", i);
+      var hit = function(e){
+        e.preventDefault();
+        bSelSemi = i;
+        if($("bNoteLbl")) $("bNoteLbl").textContent = "NOTE: " + noteName(i);
+        b.classList.add("hit"); setTimeout(function(){b.classList.remove("hit");}, 130);
+        playBass(i);
+      };
+      b.addEventListener("pointerdown", hit);
+      keysEl.appendChild(b);
+    });
+  }
+
+  var seqEl = $("bassSeq");
+  function renderBassSeq(){
+    if(!seqEl)return;
+    seqEl.innerHTML="";
+    for(var i=0;i<16;i++){
+      (function(st){
+        var bt = document.createElement("button");
+        bt.className = "bstep" + (bSteps[st]>=0?" on":"");
+        bt.id = "bstep-"+st;
+        bt.textContent = bSteps[st]>=0 ? noteName(bSteps[st]) : (st+1);
+        bt.addEventListener("click", function(){
+          bSteps[st] = (bSteps[st]>=0) ? -1 : bSelSemi;
+          renderBassSeq();
+          if(bSteps[st]>=0) playBass(bSteps[st]);
+        });
+        seqEl.appendChild(bt);
+      })(i);
+    }
+  }
+  renderBassSeq();
+
+  document.querySelectorAll("#bassModes .bass-mbtn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      bMode = btn.getAttribute("data-bmode");
+      document.querySelectorAll("#bassModes .bass-mbtn").forEach(function(x){x.classList.toggle("on", x===btn);});
+      playBass(bSelSemi);
+    });
+  });
+  if($("bOct1")) $("bOct1").addEventListener("click", function(){bOct=1;$("bOct1").classList.add("on");$("bOct2").classList.remove("on");renderBassSeq();playBass(bSelSemi);});
+  if($("bOct2")) $("bOct2").addEventListener("click", function(){bOct=2;$("bOct2").classList.add("on");$("bOct1").classList.remove("on");renderBassSeq();playBass(bSelSemi);});
+  if($("bPatLoad")) $("bPatLoad").addEventListener("click", function(){bSteps=[0,-1,-1,-1,-1,-1,0,-1,-1,-1,7,-1,-1,-1,10,-1];renderBassSeq();});
+  if($("bPatClr")) $("bPatClr").addEventListener("click", function(){bSteps=new Array(16).fill(-1);renderBassSeq();});
+
+  var binds=[["bGlide","bGlideVal",function(v){return v+"ms";}],["bDrive","bDriveVal",function(v){return v+"%";}],["bDecay","bDecayVal",function(v){return (v/100).toFixed(2)+"s";}],["bTone","bToneVal",function(v){return v+"Hz";}],["bLvl","bLvlVal",function(v){return v+"%";}]];
+  binds.forEach(function(x){var el=$(x[0]),lb=$(x[1]);if(el&&lb)el.addEventListener("input",function(){lb.textContent=x[2](el.value);});});
+
+  window.bassStep = function(step, when){
+    if(bSteps[step]>=0) playBass(bSteps[step], when);
+  };
+  window.bassPlayhead = function(step){
+    for(var i=0;i<16;i++){var el=$("bstep-"+i);if(el)el.classList.toggle("cur", i===step);}
+  };
+})();
+
 </script>
 </body>
 </html>
