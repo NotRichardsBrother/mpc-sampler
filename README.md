@@ -9,7 +9,7 @@ A standalone, mobile-first beat maker and sampler that runs entirely in the brow
 The app opens on a vertical studio hardware rack with metal rails and mounting screws. Tap any unit (or its ZOOM IN button) to zoom into it, and use **BACK TO RACK** to return. A master transport bar (Play, Rec, Stop, BPM) stays visible in every view, so the beat keeps playing while you move between modules.
 
 1. **MPC-2026 Sampler** - brushed aluminum faceplate, backlit green LCD (transport state, BPM, swing, preset, selected pad and its source, step and waveform indicator), big PLAY (green LED) and REC (red LED, live overdub) buttons, Stop, Metronome, Tempo 60-180, Tap Tempo, Swing 0-60%, Master volume, Boom Bap / Trap / House / Empty presets, 16 matte rubber pads in classic bottom-up order, and a 16-step sequencer for the selected pad.
-2. **SEROS** - 12 original soul chops rendered with OfflineAudioContext:
+2. **Seros Sampler** - 12 original soul chops rendered with OfflineAudioContext:
    - Chipmunk Soul: Sunday Choir Chop, Chi-Town Soul Stab, High-Pitch Vocal Flip, Gold Brass Hit
    - Dusty Detroit Neo-Soul: Donuts Rhodes 9th, Detroit Dusty Loop, Slum Vibe Wurli, Late Night Soul Hum
    - Dusty Jazz-Soul: Lootpack Jazz Flute, Beat Konducta Horn, Crate Upright Pluck, Oxnard Psych Chord
