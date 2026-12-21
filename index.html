@@ -748,6 +748,30 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
 
 
 
+
+/* === MASTER LIVE SEQUENCER (under Mixer) === */
+#masterSeq{background:linear-gradient(180deg,#1a1d22,#101216);border:1px solid #2b313a;border-radius:6px;padding:7px 8px;margin:2px 0 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 8px rgba(0,0,0,.5);}
+.mseq-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
+.mseq-title{font:900 10px/1 "Courier New",monospace;letter-spacing:1.4px;color:#d6e0ec;display:flex;align-items:center;gap:6px;}
+.mseq-rec{display:inline-block;padding:2px 5px;border-radius:3px;font:800 8px/1 "Courier New",monospace;letter-spacing:1px;background:#262930;color:#7c8594;border:1px solid #353a44;}
+.mseq-rec.on{background:#a3271f;color:#fff;border-color:#ff6a5e;box-shadow:0 0 8px rgba(255,80,70,.65);animation:blink .8s infinite;}
+.mseq-acts{display:flex;gap:4px;}
+.mseq-btn{padding:3px 6px;border-radius:4px;border:1px solid #363d48;background:#20252d;color:#b8c4d4;font:800 8px/1 "Courier New",monospace;letter-spacing:.6px;cursor:pointer;}
+.mseq-btn:active{background:#343c48;color:#fff;}
+.mseq-lane{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:5px;margin-bottom:4px;}
+.mseq-lane:last-child{margin-bottom:0;}
+.mseq-lbl{font:900 8.5px/1.05 "Courier New",monospace;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;}
+.mseq-lbl.sero{color:#e08cff;}
+.mseq-lbl.npc{color:#86c5ff;}
+.mseq-lbl.b808{color:#5cffb0;}
+.mseq-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;}
+.mseq-c{height:22px;border-radius:3px;border:1px solid #262c35;background:#171b21;color:#606a78;font:800 7.5px/1 "Courier New",monospace;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;user-select:none;touch-action:manipulation;}
+.mseq-c:nth-child(4n+1){border-left-color:#3a4350;}
+.mseq-c.sero.on{background:linear-gradient(180deg,#d86bff,#8e2ec4);color:#fff;border-color:#f0b8ff;box-shadow:0 0 6px rgba(216,107,255,.5);}
+.mseq-c.npc.on{background:linear-gradient(180deg,#5aa8f0,#2466a8);color:#fff;border-color:#a6d4ff;box-shadow:0 0 5px rgba(90,168,240,.45);}
+.mseq-c.b808.on{background:linear-gradient(180deg,#3ce896,#158f55);color:#031c10;border-color:#8cffc8;box-shadow:0 0 6px rgba(60,232,150,.5);}
+.mseq-c.now{outline:1.5px solid #ffd866;outline-offset:-1px;filter:brightness(1.25);}
+
 </style>
 </head>
 <body class="skin-v5">
@@ -791,6 +815,19 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
       </div>
      </div>
     </div>
+      <div id="masterSeq" aria-label="Master Live Sequencer">
+        <div class="mseq-hd">
+          <div class="mseq-title">SEQUENCER <span class="mseq-rec" id="mseqRecBadge">REC</span></div>
+          <div class="mseq-acts">
+            <button class="mseq-btn" id="mseqClrSero" type="button">CLR SERO</button>
+            <button class="mseq-btn" id="mseqClr808" type="button">CLR 808</button>
+            <button class="mseq-btn" id="mseqClrAll" type="button">CLR ALL</button>
+          </div>
+        </div>
+        <div class="mseq-lane"><span class="mseq-lbl sero">SERO</span><div class="mseq-grid" id="mseqSero"></div></div>
+        <div class="mseq-lane"><span class="mseq-lbl npc">NPC-27</span><div class="mseq-grid" id="mseqNpc"></div></div>
+        <div class="mseq-lane"><span class="mseq-lbl b808">808s</span><div class="mseq-grid" id="mseq808"></div></div>
+      </div>
       <div class="unit u-purple" data-zoom="soul" id="unit-soul">
         <img class="v5art" src="skins/v8-sero.jpg" alt="Sero Slicer" draggable="false">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
@@ -1486,6 +1523,7 @@ function scheduleStep(step,t){
   for(var i=0;i<NP;i++){if(pads[i].steps[step]){trigger(i,when);uiHit(i,when);}}
   if(metro&&step%4===0)click(t,step===0);
   if(window.bassStep)window.bassStep(step,when);
+  if(window.mseqStep)window.mseqStep(step,when);
   queue.push({step:step,time:when});hist.push({step:step,time:when});if(hist.length>40)hist.shift();
 }
 function scheduler(){
@@ -1499,7 +1537,7 @@ var raf=null, shownStep=-1;
 function draw(){
   var now=ctx.currentTime, s=-1;
   while(queue.length&&queue[0].time<=now){s=queue.shift().step;}
-  if(s>=0&&s!==shownStep){shownStep=s;renderPlayhead(s);if(window.bassPlayhead)window.bassPlayhead(s);}
+  if(s>=0&&s!==shownStep){shownStep=s;renderPlayhead(s);if(window.bassPlayhead)window.bassPlayhead(s);if(window.mseqPlayhead)window.mseqPlayhead(s);}
   if(playing)raf=requestAnimationFrame(draw);
 }
 function play(){
@@ -1840,7 +1878,7 @@ function seroStatus(msg,cls){soulStatus(msg,cls);}
 function sliceRange(buf,k){var n=buf.length;return [Math.floor(n*k/NSL),Math.floor(n*(k+1)/NSL)];}
 function seroFilterHz(){var l=SERO.filter/100;return l>=0.995?20000:200*Math.pow(18000/200,l);}
 function seroStopVoice(){if(SERO.src){try{SERO.src.stop();}catch(e){}SERO.src=null;}if(typeof playheadStop==="function")playheadStop();}
-function seroPlay(k,extraSemis,whole){
+function seroPlay(k,extraSemis,whole,whenArg){
   audio();
   if(!SERO.buf){seroStatus("No sample yet. Choose a loop, load a file, or record from the mic.","err");return;}
   seroStopVoice();
@@ -1851,7 +1889,7 @@ function seroPlay(k,extraSemis,whole){
   var g=ctx.createGain(); g.gain.value=SERO.level/100;
   if(!MX.sero){MX.sero=ctx.createGain();MX.sero.connect(busIn);applyMixer();}
   s.connect(f); f.connect(g); g.connect(MX.sero);
-  var t=ctx.currentTime, a=0, b=buf.length;
+  var t=whenArg||ctx.currentTime, a=0, b=buf.length;
   if(!whole){var r=sliceRange(buf,k);a=r[0];b=r[1];}
   var off=a/buf.sampleRate, dur=(b-a)/buf.sampleRate;
   var outDur=dur/rate;
@@ -1864,6 +1902,7 @@ function seroPlay(k,extraSemis,whole){
   if(!whole){SERO.slice=k;highlightSlice(k,outDur);}
   else{shock($("seroPlayLoop"));}
   railPulse();
+  if(!whenArg && !whole && recording && playing && window.mseqRecordSero){window.mseqRecordSero(k, extraSemis||0);}
 }
 var sliceTimers=[];
 function highlightSlice(k,dur){
@@ -2407,7 +2446,7 @@ function onPad(i){
     var idx=best?best.step:0;
     pads[i].steps[idx]=true;
   }
-  renderSelection();renderSteps();
+  renderSelection();renderSteps();if(window.mseqRender)window.mseqRender();
 }
 function flashPad(i){
   var el=padEls[i];shock(el);railPulse();
@@ -2455,7 +2494,7 @@ function renderPlayhead(s){for(var k=0;k<STEPS;k++)stepEls[k].classList.toggle("
 function transportText(){return playing?(recording?"PLAYING + REC":"PLAYING"):(recording?"REC ARMED":"READY");}
 function updateTransport(){
   $("btnPlay").classList.toggle("on",playing);$("btnRec").classList.toggle("on",recording);
-  $("mbPlay").classList.toggle("on",playing);$("mbRec").classList.toggle("on",recording);
+  $("mbPlay").classList.toggle("on",playing);$("mbRec").classList.toggle("on",recording);if($("mseqRecBadge"))$("mseqRecBadge").classList.toggle("on",recording);
   $("scrMode").textContent=transportText();$("rMpcState").textContent=transportText();
 }
 function syncTempoUI(){
@@ -2764,6 +2803,7 @@ window.MPCTest={
         if($("bNoteLbl")) $("bNoteLbl").textContent = "NOTE: " + noteName(i);
         b.classList.add("hit"); setTimeout(function(){b.classList.remove("hit");}, 130);
         playBass(i);
+        if(recording && playing && window.mseqNearestStep){bSteps[window.mseqNearestStep()]=i;renderBassSeq();if(window.mseqRender)window.mseqRender();}
       };
       b.addEventListener("pointerdown", hit);
       keysEl.appendChild(b);
@@ -2782,7 +2822,7 @@ window.MPCTest={
         bt.textContent = bSteps[st]>=0 ? noteName(bSteps[st]) : (st+1);
         bt.addEventListener("click", function(){
           bSteps[st] = (bSteps[st]>=0) ? -1 : bSelSemi;
-          renderBassSeq();
+          renderBassSeq();if(window.mseqRender)window.mseqRender();
           if(bSteps[st]>=0) playBass(bSteps[st]);
         });
         seqEl.appendChild(bt);
@@ -2810,6 +2850,7 @@ window.MPCTest={
   window.bassStep = function(step, when){
     if(bSteps[step]>=0) playBass(bSteps[step], when);
   };
+  window.__bassAPI = {steps:bSteps, noteName:noteName, getSel:function(){return bSelSemi;}, render:renderBassSeq, play:playBass};
   window.bassPlayhead = function(step){
     for(var i=0;i<16;i++){var el=$("bstep-"+i);if(el)el.classList.toggle("cur", i===step);}
   };
@@ -2959,6 +3000,116 @@ window.MPCTest={
     }
   });
   window.addEventListener("resize", function(){ if(document.body.classList.contains("rack-flipped")) drawCables(); });
+})();
+
+
+/* === MASTER LIVE SEQUENCER CONTROLLER === */
+(function(){
+  var seroSteps = new Array(16).fill(null);
+  function nearestStep(){
+    if(!ctx) return curStep % 16;
+    var now = ctx.currentTime, best = null, bd = Infinity;
+    for(var i=0;i<hist.length;i++){
+      var d = Math.abs(hist[i].time - now);
+      if(d < bd){ bd = d; best = hist[i]; }
+    }
+    return best ? best.step : (curStep % 16);
+  }
+  window.mseqNearestStep = nearestStep;
+
+  window.mseqRecordSero = function(k, extra){
+    var idx = nearestStep();
+    seroSteps[idx] = {k: k, extra: extra || 0};
+    renderMasterSeq();
+  };
+
+  window.mseqStep = function(step, when){
+    var ev = seroSteps[step];
+    if(ev && typeof seroPlay === "function" && SERO && SERO.buf){
+      seroPlay(ev.k, ev.extra || 0, false, when);
+    }
+  };
+
+  function renderMasterSeq(){
+    var sEl = $("mseqSero"), nEl = $("mseqNpc"), bEl = $("mseq808");
+    if(!sEl || !nEl || !bEl) return;
+    sEl.innerHTML = ""; nEl.innerHTML = ""; bEl.innerHTML = "";
+    var bApi = window.__bassAPI;
+    for(var i=0;i<16;i++){
+      (function(st){
+        var sc = document.createElement("button");
+        var ev = seroSteps[st];
+        sc.type = "button";
+        sc.className = "mseq-c sero" + (ev ? " on" : "");
+        sc.id = "ms-s-" + st;
+        sc.textContent = ev ? ("S" + (ev.k + 1)) : "";
+        sc.addEventListener("click", function(){
+          if(seroSteps[st]){ seroSteps[st] = null; }
+          else {
+            var k = (SERO && typeof SERO.slice === "number") ? SERO.slice : 0;
+            seroSteps[st] = {k: k, extra: 0};
+            if(SERO && SERO.buf) seroPlay(k, 0, false);
+          }
+          renderMasterSeq();
+        });
+        sEl.appendChild(sc);
+
+        var anyDrum = false;
+        for(var p=0;p<NP;p++){ if(pads[p] && pads[p].steps[st]){ anyDrum = true; break; } }
+        var nc = document.createElement("button");
+        nc.type = "button";
+        nc.className = "mseq-c npc" + (anyDrum ? " on" : "");
+        nc.id = "ms-n-" + st;
+        nc.textContent = anyDrum ? (pads[selected].steps[st] ? "•" : "·") : "";
+        nc.addEventListener("click", function(){
+          pads[selected].steps[st] = !pads[selected].steps[st];
+          renderSteps();
+          renderMasterSeq();
+        });
+        nEl.appendChild(nc);
+
+        var bv = bApi ? bApi.steps[st] : -1;
+        var bc = document.createElement("button");
+        bc.type = "button";
+        bc.className = "mseq-c b808" + (bv >= 0 ? " on" : "");
+        bc.id = "ms-b-" + st;
+        bc.textContent = (bv >= 0 && bApi) ? bApi.noteName(bv).replace(/[0-9]/g,"") : "";
+        bc.addEventListener("click", function(){
+          if(!bApi) return;
+          bApi.steps[st] = (bApi.steps[st] >= 0) ? -1 : bApi.getSel();
+          bApi.render();
+          if(bApi.steps[st] >= 0) bApi.play(bApi.steps[st]);
+          renderMasterSeq();
+        });
+        bEl.appendChild(bc);
+      })(i);
+    }
+  }
+  window.mseqRender = renderMasterSeq;
+
+  window.mseqPlayhead = function(s){
+    document.querySelectorAll("#masterSeq .mseq-c.now").forEach(function(el){ el.classList.remove("now"); });
+    ["ms-s-","ms-n-","ms-b-"].forEach(function(pre){
+      var el = $(pre + s);
+      if(el) el.classList.add("now");
+    });
+  };
+
+  if($("mseqClrSero")) $("mseqClrSero").addEventListener("click", function(){
+    seroSteps.fill(null); renderMasterSeq();
+  });
+  if($("mseqClr808")) $("mseqClr808").addEventListener("click", function(){
+    if(window.__bassAPI){ window.__bassAPI.steps.fill(-1); window.__bassAPI.render(); }
+    renderMasterSeq();
+  });
+  if($("mseqClrAll")) $("mseqClrAll").addEventListener("click", function(){
+    seroSteps.fill(null);
+    for(var p=0;p<NP;p++) pads[p].steps.fill(false);
+    if(window.__bassAPI){ window.__bassAPI.steps.fill(-1); window.__bassAPI.render(); }
+    renderSteps(); renderMasterSeq();
+  });
+
+  renderMasterSeq();
 })();
 
 </script>
