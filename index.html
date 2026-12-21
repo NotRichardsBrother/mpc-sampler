@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1b1c1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>NPC-27 Studio Rack · Beat-Maker &amp; Sampler</title>
+<title>NPC-27 Raw Rack Studios · Beat-Maker &amp; Sampler</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -646,8 +646,6 @@ body:not(.skin-v5) .openbadge{display:none}
 #view-mic .face .kbox,#view-mic .face .box,#view-mic .face .panel{background:rgba(28,4,8,.48) !important;border-color:rgba(255,140,152,.3) !important;color:#ffecee !important;padding:7px !important;}
 
 /* Harmonize collapsed rack art slices for FX (amber-bronze) and Mic (sleek studio red) */
-img[src*="v6-fx"]{filter:sepia(0.68) saturate(1.85) hue-rotate(-14deg) brightness(0.96) contrast(1.08) !important;}
-img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightness(0.86) contrast(1.12) !important;max-height:106px !important;object-fit:cover !important;object-position:center !important;}
 
 
 /* Sero Slicer 25% skinnier when collapsed */
@@ -680,6 +678,19 @@ img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightnes
 .bstep.on{background:linear-gradient(180deg,#39d98c,#178f54);color:#031a0e;border-color:#9effcf;}
 .bstep.cur{box-shadow:0 0 0 2px #fff,0 0 10px #5cffb0;}
 
+
+/* White Brushed Aluminum Mixer (expanded + header) */
+#view-mixer .exphead{background:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,rgba(0,0,0,.04) 1px 3px),linear-gradient(180deg,#f7f9fc 0%,#e2e7ee 55%,#cdd4de 100%) !important;border:1px solid #8a94a0 !important;color:#11161c !important;box-shadow:inset 0 1px 0 #fff !important;}
+#view-mixer .exphead .eh-name{color:#11161c !important;text-shadow:0 1px 0 rgba(255,255,255,.7) !important;}
+#view-mixer .exphead .eh-btn{background:rgba(17,22,28,.85) !important;color:#f5f8fb !important;border-color:#11161c !important;}
+#view-mixer .face{color:#141a21 !important;background:repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 1px,rgba(0,0,0,.035) 1px 3px),linear-gradient(180deg,#f4f6f9 0%,#e3e7ed 55%,#cfd5de 100%) !important;border:1px solid #8a94a0 !important;box-shadow:inset 6px 0 0 #d5dbe3,inset -6px 0 0 #d5dbe3,inset 0 1px 0 #fff,0 6px 16px rgba(0,0,0,.45) !important;}
+#view-mixer .face .brandrow .bt,#view-mixer .face .mxname,#view-mixer .face .mxlbl,#view-mixer .face label{color:#141a21 !important;}
+#view-mixer .face .brandrow .bs,#view-mixer .face .status{color:#3c4652 !important;}
+#view-mixer .face .mxch,#view-mixer .face .panel{background:rgba(255,255,255,.68) !important;border-color:#adb6c2 !important;color:#141a21 !important;}
+
+/* Sleek Crimson Red Mic & Auto-Tune collapsed slice */
+img[src*="v7-mic"]{max-height:104px !important;width:100% !important;object-fit:cover !important;object-position:center !important;display:block !important;}
+
 </style>
 </head>
 <body class="skin-v5">
@@ -700,11 +711,11 @@ img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightnes
 
     <!-- ======== RACK HOME ======== -->
     <div class="view show" id="view-rack" data-view="rack">
-      <div class="rackhead"><b>STUDIO RACK</b><span>TAP A MACHINE TO OPEN IT</span></div>
+      <div class="rackhead"><b>RAW RACK STUDIOS</b><span>TAP A MACHINE TO OPEN IT</span></div>
       
 
       <div class="unit u-gun v6unit" data-zoom="mixer" id="unit-mixer">
-        <img class="v5art" src="skins/v6-mixer.jpg" alt="Mixer" draggable="false">
+        <img class="v5art" src="skins/v7-mixer.jpg" alt="Mixer" draggable="false">
         <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
       </div>
     <div class="view expander" id="view-mixer" data-view="mixer">
@@ -851,21 +862,23 @@ img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightnes
     </div>
       <div class="unit" data-zoom="bass" id="unit-bass">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-        <div class="uhead"><span class="pwr" style="background:#5cffb0;box-shadow:0 0 8px #5cffb0"></span><span class="uname">SUB-808 BASS</span><span class="usub">ANALOG 808 &amp; BASS SYNTH &middot; 1.5U</span></div>
+        <div class="uhead"><span class="pwr" style="background:#5cffb0;box-shadow:0 0 8px #5cffb0"></span><span class="uname">808s</span><span class="usub">808s &amp; MULTI-BASS SYNTH &middot; 1.5U</span></div>
         <div class="bassbar"><span class="basstag">808 SUB &middot; GLIDE &middot; 16-STEP</span><div class="basswave"></div><span class="basstag">OCT 1</span></div>
         <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
       </div>
     <div class="view expander" id="view-bass" data-view="bass">
      <div class="expandInner">
-      <div class="exphead" data-collapse="bass" role="button" tabindex="0" aria-label="Collapse SUB-808 BASS"><span class="eh-l"><span class="eh-name">SUB-808 BASS SYNTH</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
+      <div class="exphead" data-collapse="bass" role="button" tabindex="0" aria-label="Collapse 808s"><span class="eh-l"><span class="eh-name">808s &middot; BASS SYNTH</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
       <div class="face" id="bassFace">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-        <div class="brandrow"><span class="pwr" style="background:#5cffb0;box-shadow:0 0 8px #5cffb0"></span><span class="bt">SUB-808 BASS</span><span class="bs">808 &amp; BASS<br>ANALOG SYNTH</span></div>
-        <div class="bass-modes" id="bassModes">
+        <div class="brandrow"><span class="pwr" style="background:#5cffb0;box-shadow:0 0 8px #5cffb0"></span><span class="bt">808s</span><span class="bs">808s &amp;<br>MULTI-BASS</span></div>
+        <div class="bass-modes" id="bassModes" style="grid-template-columns:repeat(3,1fr)">
           <button class="bass-mbtn on" data-bmode="808">808 SUB</button>
           <button class="bass-mbtn" data-bmode="boombap">BOOM-BAP</button>
           <button class="bass-mbtn" data-bmode="reese">REESE</button>
           <button class="bass-mbtn" data-bmode="finger">FINGER</button>
+          <button class="bass-mbtn" data-bmode="upright">UPRIGHT</button>
+          <button class="bass-mbtn" data-bmode="acid">ACID 303</button>
         </div>
         <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin:6px 0">
           <div style="display:flex;gap:5px">
@@ -893,7 +906,7 @@ img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightnes
      </div>
     </div>
       <div class="unit u-gun" data-zoom="fx" id="unit-fx">
-        <img class="v5art" src="skins/v6-fx.jpg" alt="FX &amp; Grit Rack" draggable="false">
+        <img class="v5art" src="skins/v7-fx.jpg" alt="FX &amp; Grit Rack" draggable="false">
         <i class="handle hl"></i><i class="handle hr"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr red"></span><span class="uname">FX &amp; GRIT RACK</span><span class="usub">MASTER FX &middot; DIGITAL SFX &middot; 2U</span></div>
@@ -958,7 +971,7 @@ img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightnes
     </div>
     </div>
       <div class="unit u-black" data-zoom="mic" id="unit-mic">
-        <img class="v5art" src="skins/v6-mic.jpg" alt="Mic &amp; Auto-Tune" draggable="false">
+        <img class="v5art" src="skins/v7-mic.jpg" alt="Mic &amp; Auto-Tune" draggable="false">
         <i class="ear el"></i><i class="ear er"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr"></span><span class="uname">MIC &amp; AUTO-TUNE</span><span class="usub">RECORD &middot; TUNE &middot; 1U</span></div>
@@ -1012,7 +1025,7 @@ img[src*="v6-mic"]{filter:sepia(0.85) saturate(3.2) hue-rotate(-52deg) brightnes
     </div>
     </div>
       <div class="footskins"><div class="skinbar" id="skinbar" role="group" aria-label="Skin">
-        <button data-skin="v5" class="on">V5 Studio Rack</button>
+        <button data-skin="v5" class="on">V5 Raw Rack Studios</button>
         <button data-skin="metal">Industrial Metal</button>
         <button data-skin="purple">Grimy Purple</button>
         <button data-skin="wood">Warm Wood</button>
@@ -2524,7 +2537,7 @@ window.MPCTest={
 };
 })();
 
-// === SUB-808 BASS & 808 SYNTH ENGINE ===
+// === 808s & 808 SYNTH ENGINE ===
 (function(){
   var NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B","C+"];
   var ISBLK=[0,1,0,1,0,0,1,0,1,0,1,0,0];
@@ -2561,7 +2574,7 @@ window.MPCTest={
     g.connect(out);
 
     var o1 = ctx.createOscillator();
-    o1.type = (bMode==="reese")?"sawtooth":(bMode==="boombap"||bMode==="finger")?"triangle":"sine";
+    o1.type = (bMode==="reese"||bMode==="acid")?"sawtooth":(bMode==="boombap"||bMode==="finger"||bMode==="upright")?"triangle":"sine";
     if(glide>0.005 && lastFreq){
       o1.frequency.setValueAtTime(lastFreq, t);
       o1.frequency.exponentialRampToValueAtTime(hz, t+glide);
@@ -2584,8 +2597,14 @@ window.MPCTest={
       o2.connect(g2); g2.connect(out);
       o2.start(t); o2.stop(t+dec+0.04);
     }
-    if(bMode==="finger"){
-      noise(t, 0.018, 0.25*lvl, "bandpass", 1100, 1.5, out);
+    if(bMode==="finger"||bMode==="upright"){
+      noise(t, bMode==="upright"?0.028:0.018, 0.28*lvl, "bandpass", bMode==="upright"?650:1100, 1.4, out);
+    }
+    if(bMode==="acid"){
+      var af=ctx.createBiquadFilter();af.type="lowpass";af.Q.value=9;
+      af.frequency.setValueAtTime(Math.min(3600,lpfHz*3.2),t);
+      af.frequency.exponentialRampToValueAtTime(Math.max(180,lpfHz*0.5),t+Math.min(0.28,dec));
+      o1.disconnect();o1.connect(af);af.connect(g);
     }
     lastFreq = hz;
   }
