@@ -2317,9 +2317,9 @@ function ensureHinge(view){
   }
   return face;
 }
-var UNIT_OF={mpc:"unit-mpc",soul:"unit-soul",fx:"unit-fx",mic:"unit-mic",mixer:"unit-mixer"};
+var UNIT_OF={mpc:"unit-mpc",soul:"unit-soul",bass:"unit-bass",fx:"unit-fx",mic:"unit-mic",mixer:"unit-mixer"};
 function afterOpen(v){
-  if(v==="soul"||v==="fx"||v==="mixer"){audio();}
+  if(v==="soul"||v==="bass"||v==="fx"||v==="mixer"){audio();}
   if(v==="soul")setTimeout(drawSeroWave,40);
   if(v==="mic")renderSelection();
 }
@@ -2351,7 +2351,7 @@ function closeUnit(v){
 }
 function toggleUnit(v){var ex=$("view-"+v);if(!ex)return;if(ex.classList.contains("open"))closeUnit(v);else openUnit(v);}
 function showView(v){
-  if(v==="rack"){["mixer","soul","mpc","fx","mic"].forEach(function(k){closeUnit(k);});currentView="rack";return;}
+  if(v==="rack"){["mixer","soul","mpc","bass","fx","mic"].forEach(function(k){closeUnit(k);});currentView="rack";return;}
   openUnit(v);
 }
 document.querySelectorAll("[data-zoom]").forEach(function(el){
