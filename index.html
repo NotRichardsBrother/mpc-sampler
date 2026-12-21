@@ -1064,27 +1064,112 @@ function metalHat(t,dur,peak,out){
   ratios.forEach(function(r){var o=ctx.createOscillator();o.type="square";o.frequency.value=40*r*5.5;o.connect(mix);o.start(t);o.stop(t+dur+0.05);});
   noise(t,dur,peak*0.5,"highpass",8000,0,out);
 }
+var _satCurve=null;
+function warmOut(drive,lpfHz){
+  if(!_satCurve){
+    _satCurve=new Float32Array(1024);
+    for(var i=0;i<1024;i++){var x=i*2/1024-1;_satCurve[i]=Math.tanh(x*2.2);}
+  }
+  var sh=ctx.createWaveShaper();sh.curve=_satCurve;sh.oversample="2x";
+  var pre=ctx.createGain();pre.gain.value=drive||1.4;
+  var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=lpfHz||9500;
+  pre.connect(sh);sh.connect(lp);lp.connect(busIn);
+  return pre;
+}
+function warmHat(t,dur,peak,out,f1,f2,f3){
+  // Realistic acoustic bronze hi-hat: multi-band filtered noise (zero buzzing square waves!)
+  var dst=out||busIn;
+  var n=ctx.createBufferSource();n.buffer=noiseBuf;
+  var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=f1||5200;
+  var bp=ctx.createBiquadFilter();bp.type="peaking";bp.frequency.value=f2||8200;bp.Q.value=1.4;bp.gain.value=5;
+  var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=f3||12800;
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(peak,t+0.003);
+  g.gain.exponentialRampToValueAtTime(peak*0.28,t+dur*0.35);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  n.connect(hp);hp.connect(bp);bp.connect(lp);lp.connect(g);g.connect(dst);
+  n.start(t);n.stop(t+dur+0.04);
+}
+function warmCrash(t,dur,peak,fLo,fMid,fHi,trash){
+  var dst=warmOut(trash?2.1:1.35,fHi||11800);
+  var n=ctx.createBufferSource();n.buffer=noiseBuf;
+  var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=fLo||2600;
+  var pk1=ctx.createBiquadFilter();pk1.type="peaking";pk1.frequency.value=fMid||4800;pk1.Q.value=1.8;pk1.gain.value=trash?8:4.5;
+  var pk2=ctx.createBiquadFilter();pk2.type="peaking";pk2.frequency.value=(fMid||4800)*1.65;pk2.Q.value=2.0;pk2.gain.value=3.5;
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(peak,t+0.008);
+  g.gain.exponentialRampToValueAtTime(peak*0.42,t+dur*0.28);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  n.connect(hp);hp.connect(pk1);pk1.connect(pk2);pk2.connect(g);g.connect(dst);
+  n.start(t);n.stop(t+dur+0.06);
+  // Subtle bronze bell shimmer overtone
+  var b=ctx.createOscillator(),bg=ctx.createGain();
+  b.type="triangle";b.frequency.setValueAtTime((fMid||4800)*0.32,t);
+  bg.gain.setValueAtTime(0.0001,t);bg.gain.linearRampToValueAtTime(peak*0.14,t+0.006);bg.gain.exponentialRampToValueAtTime(0.0001,t+Math.min(0.32,dur*0.4));
+  b.connect(bg);bg.connect(dst);b.start(t);b.stop(t+0.35);
+}
 var synth={
-  // Column 1 (Pads 1,5,9,13 -> 0,4,8,12): 4 distinct Kicks
-  0:function(t,p){osc("sine",165*p,46*p,t,0.42,1.15,null,0.11);noise(t,0.018,0.32,"lowpass",3200);},
-  4:function(t,p){osc("sine",92*p,34*p,t,0.78,1.2,null,0.22);osc("triangle",62*p,34*p,t,0.5,0.25,null,0.18);},
-  8:function(t,p){osc("triangle",128*p,48*p,t,0.32,1.0,null,0.08);noise(t,0.035,0.28,"bandpass",950*p,1.5);},
-  12:function(t,p){osc("sine",210*p,42*p,t,0.36,1.15,null,0.06);noise(t,0.01,0.45,"highpass",2200);},
-  // Column 2 (Pads 2,6,10,14 -> 1,5,9,13): 4 distinct Hi-Hats
-  1:function(t,p){chokeOpenHat(t);metalHat(t,0.05,0.38,hatOut(false));},
-  5:function(t,p){chokeOpenHat(t);metalHat(t,0.48,0.34,hatOut(true));},
-  9:function(t,p){chokeOpenHat(t);metalHat(t,0.08,0.32,hatOut(false));noise(t,0.04,0.28,"bandpass",5200*p,2.2);},
-  13:function(t,p){chokeOpenHat(t);metalHat(t,0.28,0.26,hatOut(true));noise(t,0.22,0.32,"highpass",6800*p);},
-  // Column 3 (Pads 3,7,11,15 -> 2,6,10,14): 4 distinct Snares
-  2:function(t,p){osc("triangle",480*p,290*p,t,0.055,0.82);noise(t,0.05,0.5,"bandpass",2800*p,2.5);},
-  6:function(t,p){osc("sine",255*p,155*p,t,0.12,0.6);noise(t,0.13,0.82,"highpass",2600);},
-  10:function(t,p){osc("triangle",200*p,130*p,t,0.11,0.42);for(var i=0;i<3;i++)noise(t+i*0.011,0.022,0.62,"bandpass",1350*p,1.3);noise(t+0.032,0.22,0.75,"highpass",1800);},
-  14:function(t,p){osc("triangle",185*p,110*p,t,0.19,0.68);noise(t,0.22,0.85,"highpass",1400);},
-  // Column 4 (Pads 4,8,12,16 -> 3,7,11,15): 4 distinct Crashes
-  3:function(t,p){metalHat(t,1.15,0.36,busIn);noise(t,1.1,0.52,"highpass",4800*p);},
-  7:function(t,p){metalHat(t,1.25,0.32,busIn);noise(t,1.2,0.48,"bandpass",3100*p,0.9);},
-  11:function(t,p){metalHat(t,0.42,0.38,busIn);noise(t,0.38,0.55,"highpass",6200*p);},
-  15:function(t,p){metalHat(t,0.9,0.4,busIn);noise(t,0.85,0.58,"bandpass",4200*p,1.6);osc("square",540*p,320*p,t,0.14,0.16);}
+  // Column 1 (Pads 1,5,9,13 -> 0,4,8,12): 4 Warm Boom-Bap Kicks
+  0:function(t,p){
+    var w=warmOut(1.9,4200);
+    osc("sine",138*p,48*p,t,0.34,1.25,w,0.065);
+    osc("triangle",92*p,42*p,t,0.16,0.45,w,0.05);
+    noise(t,0.022,0.42,"bandpass",900*p,1.1,w);
+  },
+  4:function(t,p){
+    var w=warmOut(1.75,2600);
+    osc("sine",95*p,36*p,t,0.72,1.25,w,0.14);
+    osc("triangle",56*p,36*p,t,0.42,0.32,w,0.16);
+    noise(t,0.015,0.28,"lowpass",1100*p,0,w);
+  },
+  8:function(t,p){
+    var w=warmOut(2.2,2400);
+    osc("sine",112*p,52*p,t,0.26,1.15,w,0.055);
+    noise(t,0.045,0.45,"bandpass",620*p,1.2,w);
+  },
+  12:function(t,p){
+    var w=warmOut(1.8,5600);
+    osc("sine",175*p,44*p,t,0.3,1.2,w,0.045);
+    noise(t,0.014,0.48,"bandpass",2100*p,1.4,w);
+  },
+  // Column 2 (Pads 2,6,10,14 -> 1,5,9,13): 4 Acoustic Vinyl Hi-Hats
+  1:function(t,p){chokeOpenHat(t);warmHat(t,0.065,0.48,hatOut(false),5600*p,8600*p,12200);},
+  5:function(t,p){chokeOpenHat(t);warmHat(t,0.44,0.44,hatOut(true),4600*p,7800*p,11800);},
+  9:function(t,p){chokeOpenHat(t);warmHat(t,0.09,0.4,hatOut(false),3800*p,6200*p,9800);},
+  13:function(t,p){chokeOpenHat(t);warmHat(t,0.26,0.38,hatOut(true),4200*p,7200*p,10200);},
+  // Column 3 (Pads 3,7,11,15 -> 2,6,10,14): Rim Shot + 3 Warm Boom-Bap Snares
+  2:function(t,p){
+    var w=warmOut(1.8,5400);
+    osc("triangle",430*p,290*p,t,0.042,0.85,w,0.018);
+    osc("sine",1280*p,860*p,t,0.025,0.35,w,0.01);
+    noise(t,0.032,0.52,"bandpass",2100*p,2.0,w);
+  },
+  6:function(t,p){
+    var w=warmOut(1.85,7800);
+    osc("triangle",215*p,138*p,t,0.11,0.72,w,0.03);
+    noise(t,0.14,0.85,"bandpass",2400*p,0.9,w);
+    noise(t,0.07,0.45,"highpass",4200*p,0,w);
+  },
+  10:function(t,p){
+    var w=warmOut(2.0,6800);
+    osc("triangle",185*p,120*p,t,0.1,0.45,w,0.025);
+    [0,0.011,0.023,0.034].forEach(function(d){noise(t+d,0.028,0.58,"bandpass",1350*p,1.1,w);});
+    noise(t+0.032,0.2,0.72,"bandpass",1950*p,0.8,w);
+  },
+  14:function(t,p){
+    var w=warmOut(2.25,6400);
+    osc("triangle",172*p,108*p,t,0.17,0.88,w,0.04);
+    osc("sine",310*p,195*p,t,0.08,0.35,w,0.025);
+    noise(t,0.22,0.92,"bandpass",1750*p,0.75,w);
+    noise(t+0.008,0.26,0.38,"lowpass",3600*p,0,w);
+  },
+  // Column 4 (Pads 4,8,12,16 -> 3,7,11,15): 4 Acoustic Bronze Crashes
+  3:function(t,p){warmCrash(t,1.25,0.55,3000*p,5400*p,12200,false);},
+  7:function(t,p){warmCrash(t,1.35,0.52,1900*p,3400*p,8600,false);},
+  11:function(t,p){warmCrash(t,0.48,0.55,3800*p,6800*p,12800,false);},
+  15:function(t,p){warmCrash(t,0.95,0.58,2100*p,4100*p,9800,true);}
 };
 var playChan=null;
 function playBuf(buf,t,rate,trim,vol,hatMode){
