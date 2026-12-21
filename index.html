@@ -704,6 +704,43 @@ img[src*="v7-mic"]{max-height:104px !important;width:100% !important;object-fit:
 #view-mixer .face .mxbtns .mxmute.on{background:linear-gradient(180deg,#ff5252,#c61d1d) !important;color:#fff !important;border-color:#7a0b0b !important;box-shadow:0 0 10px rgba(255,60,60,.65) !important;}
 #view-mixer .face .mxbtns .mxsolo.on{background:linear-gradient(180deg,#ffd54f,#e69b00) !important;color:#1a1000 !important;border-color:#8a5a00 !important;box-shadow:0 0 10px rgba(255,195,40,.65) !important;}
 
+
+/* === 3D RACK FLIP & REAR PATCH BAY === */
+#main{perspective:1400px;}
+#view-rack,#rackBack{transition:transform .46s cubic-bezier(.4,.0,.2,1),opacity .26s ease;transform-style:preserve-3d;backface-visibility:hidden;}
+body.rack-flipped #view-rack{display:none !important;}
+#rackBack{display:none;position:relative;padding:4px 0 18px;}
+body.rack-flipped #rackBack{display:block !important;animation:rackFlipIn .44s cubic-bezier(.22,.85,.32,1) both;}
+@keyframes rackFlipIn{0%{transform:rotateY(-90deg) scale(.96);opacity:.2;}100%{transform:rotateY(0deg) scale(1);opacity:1;}}
+body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.32,1) both;}
+#mbFlip.on{background:linear-gradient(180deg,#1a7c99,#0e4e63) !important;color:#fff !important;border-color:#9cf0ff !important;box-shadow:0 0 10px rgba(100,230,255,.5);}
+.rb-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;margin-bottom:6px;border-radius:4px;background:linear-gradient(180deg,#25282e,#14161a);border:1px solid #3c424c;color:#c9d4e0;font:800 11px/1 "Courier New",monospace;letter-spacing:1.2px;}
+.rb-wrap{position:relative;}
+#cableSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10;overflow:visible;}
+.rb-unit{position:relative;margin-bottom:6px;padding:10px 12px 12px;border-radius:4px;border:1px solid #1b1e23;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),linear-gradient(180deg,#23262b 0%,#16181c 60%,#101215 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 10px rgba(0,0,0,.6);color:#cfd6df;}
+.rb-unit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:3px 0 0 3px;background:var(--accent,#6e7885);}
+.rb-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.08);}
+.rb-title{font:900 11px/1 "Courier New",monospace;letter-spacing:1.2px;color:#eef3f8;}
+.rb-serial{font:700 9px/1 "Courier New",monospace;color:#788494;letter-spacing:.8px;}
+.rb-vents{display:flex;gap:3px;opacity:.45;}
+.rb-vents i{width:14px;height:4px;border-radius:2px;background:#07080a;border-bottom:1px solid rgba(255,255,255,.15);}
+.rb-jacks{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
+.rb-grp{display:flex;gap:10px;align-items:center;}
+.jack{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;position:relative;z-index:12;user-select:none;}
+.jack-hole{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#050607 0 42%,#6c7582 44% 66%,#cfd7e2 68% 82%,#2b3038 85% 100%);box-shadow:0 2px 5px rgba(0,0,0,.85),inset 0 1px 2px rgba(0,0,0,.9);transition:transform .12s,box-shadow .12s;}
+.jack.xlr .jack-hole{width:30px;height:30px;background:radial-gradient(circle at 38% 42%,#090b0d 0 12%,transparent 13%),radial-gradient(circle at 62% 42%,#090b0d 0 12%,transparent 13%),radial-gradient(circle at 50% 64%,#090b0d 0 12%,transparent 13%),radial-gradient(circle at 50% 50%,#1d2126 0 68%,#8f99a6 70% 86%,#23272e 88% 100%);}
+.jack.sel .jack-hole{box-shadow:0 0 0 3px #fff,0 0 14px #5ce8ff;transform:scale(1.14);}
+.jack.wired .jack-hole{box-shadow:0 0 0 2px var(--wire,#5ce8ff),0 2px 6px rgba(0,0,0,.9);}
+.jack span{font:800 8px/1.1 "Courier New",monospace;color:#9aa6b4;letter-spacing:.5px;text-align:center;}
+.jack.out span{color:#ffd280;}
+.jack.cv span{color:#ffe66d;}
+.rb-bar{display:flex;gap:8px;justify-content:center;margin-top:10px;}
+.rb-btn{padding:8px 14px;border-radius:5px;border:1px solid rgba(140,220,255,.35);background:linear-gradient(180deg,#262d36,#15191f);color:#dce8f5;font:800 10px/1 "Courier New",monospace;letter-spacing:1px;cursor:pointer;}
+.rb-btn:active{transform:translateY(1px);}
+.cable-path{fill:none;stroke-linecap:round;filter:drop-shadow(0 4px 4px rgba(0,0,0,.72));}
+.cable-glow{fill:none;stroke-linecap:round;stroke-dasharray:6 18;animation:wireFlow 1.4s linear infinite;}
+@keyframes wireFlow{from{stroke-dashoffset:24;}to{stroke-dashoffset:0;}}
+
 </style>
 </head>
 <body class="skin-v5">
@@ -720,6 +757,7 @@ img[src*="v7-mic"]{max-height:104px !important;width:100% !important;object-fit:
         <div><div id="mbBpmVal">90</div><small>BPM</small></div>
         <button id="mbBpmUp" aria-label="BPM up">+</button>
       </div>
+      <button class="mb-btn" id="mbFlip" title="Flip rack to see rear patch cables (Tab)" style="background:linear-gradient(180deg,#2a3442,#161c24);color:#8ce8ff;border-color:rgba(120,225,255,.45);padding:0 9px;font-size:11px;letter-spacing:.7px">&#8644; WIRES</button>
     </div>
 
     <!-- ======== RACK HOME ======== -->
@@ -1034,6 +1072,93 @@ img[src*="v7-mic"]{max-height:104px !important;width:100% !important;object-fit:
         <div class="status" id="smpStatus">Select a pad, then record from mic or load an audio file.</div>
       </div>
     </div>
+    </div>
+    <div id="rackBack" aria-label="Rear Patch Bay">
+      <div class="rb-head">
+        <span>&#9889; RAW RACK STUDIOS &middot; REAR PATCH BAY</span>
+        <span id="rbHint" style="color:#7ce8ff">TAP 2 JACKS TO PATCH</span>
+      </div>
+      <div class="rb-wrap" id="rbWrap">
+        <svg id="cableSvg"></svg>
+
+        <div class="rb-unit" style="--accent:#e6ebf2">
+          <div class="rb-top"><span class="rb-title">1. MIXER &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i><i></i></div><span class="rb-serial">MAIN BUS &middot; 4-CH</span></div>
+          <div class="rb-jacks">
+            <div class="rb-grp">
+              <div class="jack in" data-jack="mix-ch1"><div class="jack-hole"></div><span>CH 1 IN<br>(NPC)</span></div>
+              <div class="jack in" data-jack="mix-ch2"><div class="jack-hole"></div><span>CH 2 IN<br>(SERO)</span></div>
+              <div class="jack in" data-jack="mix-ch3"><div class="jack-hole"></div><span>CH 3 IN<br>(808s)</span></div>
+              <div class="jack in" data-jack="mix-ch4"><div class="jack-hole"></div><span>CH 4 IN<br>(MIC)</span></div>
+            </div>
+            <div class="rb-grp">
+              <div class="jack in" data-jack="mix-fx"><div class="jack-hole"></div><span>FX RET<br>IN</span></div>
+              <div class="jack out" data-jack="mix-main"><div class="jack-hole"></div><span>MASTER<br>OUT</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rb-unit" style="--accent:#9d5cff">
+          <div class="rb-top"><span class="rb-title">2. SERO SLICER &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i></div><span class="rb-serial">LOOP SLICER</span></div>
+          <div class="rb-jacks">
+            <div class="rb-grp">
+              <div class="jack out" data-jack="sero-out"><div class="jack-hole"></div><span>AUDIO<br>OUT L/R</span></div>
+              <div class="jack cv" data-jack="sero-cv"><div class="jack-hole"></div><span>SLICE<br>GATE CV</span></div>
+            </div>
+            <div class="rb-grp">
+              <div class="jack in" data-jack="sero-rec"><div class="jack-hole"></div><span>SAMPLE<br>IN</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rb-unit" style="--accent:#72a8d8">
+          <div class="rb-top"><span class="rb-title">3. NPC-27 SAMPLER &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i><i></i></div><span class="rb-serial">SN: TD-0027</span></div>
+          <div class="rb-jacks">
+            <div class="rb-grp">
+              <div class="jack out" data-jack="npc-out"><div class="jack-hole"></div><span>MAIN<br>OUT L/R</span></div>
+              <div class="jack out" data-jack="npc-direct"><div class="jack-hole"></div><span>DRY<br>DIRECT</span></div>
+            </div>
+            <div class="rb-grp">
+              <div class="jack cv" data-jack="npc-clk"><div class="jack-hole"></div><span>CLOCK<br>SYNC OUT</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rb-unit" style="--accent:#2ad484">
+          <div class="rb-top"><span class="rb-title">4. 808s MULTI-BASS &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i></div><span class="rb-serial">SUB SYNTH</span></div>
+          <div class="rb-jacks">
+            <div class="rb-grp">
+              <div class="jack out" data-jack="bass-out"><div class="jack-hole"></div><span>SUB 808<br>OUT</span></div>
+              <div class="jack in cv" data-jack="bass-clk"><div class="jack-hole"></div><span>CLOCK<br>SYNC IN</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rb-unit" style="--accent:#7b8490">
+          <div class="rb-top"><span class="rb-title">5. FX &amp; GRIT RACK &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i><i></i></div><span class="rb-serial">ANALOG GRIT</span></div>
+          <div class="rb-jacks">
+            <div class="rb-grp">
+              <div class="jack in" data-jack="fx-in"><div class="jack-hole"></div><span>AUDIO<br>IN L/R</span></div>
+              <div class="jack out" data-jack="fx-out"><div class="jack-hole"></div><span>WET FX<br>OUT L/R</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rb-unit" style="--accent:#d62b3d">
+          <div class="rb-top"><span class="rb-title">6. MIC &amp; AUTO-TUNE &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i></div><span class="rb-serial">48V PREAMP</span></div>
+          <div class="rb-jacks">
+            <div class="rb-grp">
+              <div class="jack xlr in" data-jack="mic-xlr"><div class="jack-hole"></div><span>XLR MIC<br>IN 48V</span></div>
+              <div class="jack out" data-jack="mic-out"><div class="jack-hole"></div><span>PREAMP<br>OUT</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rb-bar">
+        <button class="rb-btn" id="rbReset">RESET WIRES</button>
+        <button class="rb-btn" id="rbClear">UNPLUG ALL</button>
+        <button class="rb-btn" id="rbFront" style="border-color:#8ce8ff;color:#8ce8ff">&#8644; FLIP TO FRONT</button>
+      </div>
     </div>
       <div class="footskins"><div class="skinbar" id="skinbar" role="group" aria-label="Skin">
         <button data-skin="v5" class="on">V6 Raw Rack</button>
@@ -2681,6 +2806,152 @@ window.MPCTest={
   window.bassPlayhead = function(step){
     for(var i=0;i<16;i++){var el=$("bstep-"+i);if(el)el.classList.toggle("cur", i===step);}
   };
+})();
+
+
+// === 3D RACK FLIP & INTERACTIVE PATCH CABLES ===
+(function(){
+  var DEFAULT_CABLES = [
+    {from:"npc-out",  to:"fx-in",   color:"#38d9ff"},
+    {from:"fx-out",   to:"mix-fx",  color:"#ffaa33"},
+    {from:"sero-out", to:"mix-ch2", color:"#c27dff"},
+    {from:"bass-out", to:"mix-ch3", color:"#39e894"},
+    {from:"mic-out",  to:"mix-ch4", color:"#ff4757"},
+    {from:"npc-clk",  to:"bass-clk",color:"#ffe45e"}
+  ];
+  var cables = DEFAULT_CABLES.map(function(c){return Object.assign({},c);});
+  var selJack = null;
+  var COLORS = ["#38d9ff","#ffaa33","#c27dff","#39e894","#ff4757","#ffe45e","#ff7eb6"];
+
+  function flipSound(toBack){
+    audio();
+    if(!ctx)return;
+    try{if(ctx.state==="suspended")ctx.resume();}catch(e){}
+    try{
+      if(navigator.vibrate) navigator.vibrate(toBack?[18,35,28]:[25,30,15]);
+      var t = ctx.currentTime + 0.01;
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(toBack?220:130, t);
+      o.frequency.exponentialRampToValueAtTime(toBack?95:260, t+0.24);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.18, t+0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, t+0.28);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t+0.3);
+      noise(t+0.12, 0.06, 0.12, "bandpass", 900, 1.5, ctx.destination);
+    }catch(e){}
+  }
+
+  function drawCables(){
+    var svg = $("cableSvg"), wrap = $("rbWrap");
+    if(!svg || !wrap) return;
+    var wr = wrap.getBoundingClientRect();
+    if(!wr.width) return;
+    svg.setAttribute("viewBox", "0 0 " + wr.width + " " + wr.height);
+    svg.innerHTML = "";
+    document.querySelectorAll(".jack").forEach(function(j){
+      j.classList.remove("wired");
+      j.style.removeProperty("--wire");
+    });
+    cables.forEach(function(c, idx){
+      var a = document.querySelector('.jack[data-jack="'+c.from+'"] .jack-hole');
+      var b = document.querySelector('.jack[data-jack="'+c.to+'"] .jack-hole');
+      if(!a || !b) return;
+      a.parentElement.classList.add("wired"); a.parentElement.style.setProperty("--wire", c.color);
+      b.parentElement.classList.add("wired"); b.parentElement.style.setProperty("--wire", c.color);
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      var x1 = ra.left + ra.width/2 - wr.left, y1 = ra.top + ra.height/2 - wr.top;
+      var x2 = rb.left + rb.width/2 - wr.left, y2 = rb.top + rb.height/2 - wr.top;
+      var dist = Math.hypot(x2-x1, y2-y1);
+      var sag = Math.min(115, 34 + dist * 0.24 + (idx % 3) * 14);
+      var cx = (x1 + x2)/2 + ((idx%2===0)?18:-18);
+      var cy = Math.max(y1, y2) + sag;
+      var d = "M "+x1.toFixed(1)+" "+y1.toFixed(1)+" Q "+cx.toFixed(1)+" "+cy.toFixed(1)+" "+x2.toFixed(1)+" "+y2.toFixed(1);
+
+      var ns = "http://www.w3.org/2000/svg";
+      var p1 = document.createElementNS(ns, "path");
+      p1.setAttribute("d", d); p1.setAttribute("class", "cable-path");
+      p1.setAttribute("stroke", c.color); p1.setAttribute("stroke-width", "5.5");
+      svg.appendChild(p1);
+
+      var p2 = document.createElementNS(ns, "path");
+      p2.setAttribute("d", d); p2.setAttribute("class", "cable-glow");
+      p2.setAttribute("stroke", "#ffffff"); p2.setAttribute("stroke-width", "2"); p2.setAttribute("opacity", "0.7");
+      svg.appendChild(p2);
+
+      // Plug brass tips
+      [[x1,y1],[x2,y2]].forEach(function(pt){
+        var dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", pt[0]); dot.setAttribute("cy", pt[1]); dot.setAttribute("r", "5.5");
+        dot.setAttribute("fill", c.color); dot.setAttribute("stroke", "#0a0c0e"); dot.setAttribute("stroke-width", "2");
+        svg.appendChild(dot);
+      });
+    });
+  }
+
+  function setFlipped(flipped){
+    var was = document.body.classList.contains("rack-flipped");
+    if(flipped === was) return;
+    flipSound(flipped);
+    document.body.classList.toggle("rack-flipped", flipped);
+    if(!flipped){
+      document.body.classList.add("rack-unflipping");
+      setTimeout(function(){document.body.classList.remove("rack-unflipping");}, 460);
+    }
+    var btn = $("mbFlip");
+    if(btn){
+      btn.classList.toggle("on", flipped);
+      btn.innerHTML = flipped ? "&#8644; FRONT" : "&#8644; WIRES";
+    }
+    if(flipped){
+      requestAnimationFrame(function(){ setTimeout(drawCables, 40); });
+    }
+  }
+
+  if($("mbFlip")) $("mbFlip").addEventListener("click", function(){ setFlipped(!document.body.classList.contains("rack-flipped")); });
+  if($("rbFront")) $("rbFront").addEventListener("click", function(){ setFlipped(false); });
+  if($("rbReset")) $("rbReset").addEventListener("click", function(){ cables = DEFAULT_CABLES.map(function(c){return Object.assign({},c);}); drawCables(); });
+  if($("rbClear")) $("rbClear").addEventListener("click", function(){ cables = []; drawCables(); });
+
+  // Interactive jack-to-jack patching
+  document.querySelectorAll(".jack").forEach(function(j){
+    j.addEventListener("click", function(){
+      var id = j.getAttribute("data-jack");
+      if(!selJack){
+        selJack = id;
+        j.classList.add("sel");
+        if($("rbHint")) $("rbHint").textContent = "PATCHING FROM " + id.toUpperCase() + "...";
+      } else if(selJack === id){
+        j.classList.remove("sel");
+        selJack = null;
+        if($("rbHint")) $("rbHint").textContent = "TAP 2 JACKS TO PATCH";
+      } else {
+        var prev = document.querySelector('.jack[data-jack="'+selJack+'"]');
+        if(prev) prev.classList.remove("sel");
+        // Toggle cable if already exists, else add new cable
+        var exists = cables.findIndex(function(c){return (c.from===selJack&&c.to===id)||(c.from===id&&c.to===selJack);});
+        if(exists >= 0){
+          cables.splice(exists, 1);
+          if($("rbHint")) $("rbHint").textContent = "UNPLUGGED CABLE";
+        } else {
+          cables.push({from:selJack, to:id, color:COLORS[cables.length % COLORS.length]});
+          if($("rbHint")) $("rbHint").textContent = "PATCHED " + selJack.toUpperCase() + " -> " + id.toUpperCase();
+        }
+        selJack = null;
+        drawCables();
+      }
+    });
+  });
+
+  // Classic Tab key flips rack around!
+  window.addEventListener("keydown", function(e){
+    if(e.key === "Tab" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
+      e.preventDefault();
+      setFlipped(!document.body.classList.contains("rack-flipped"));
+    }
+  });
+  window.addEventListener("resize", function(){ if(document.body.classList.contains("rack-flipped")) drawCables(); });
 })();
 
 </script>
