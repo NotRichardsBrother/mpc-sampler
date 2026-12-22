@@ -34,9 +34,13 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none;curso
 #main{flex:1 1 auto;min-width:0;padding:calc(6px + env(safe-area-inset-top)) 6px 12px}
 
 /* master transport bar */
-body{padding-bottom:88px !important;}
-#mbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);z-index:95;display:flex;align-items:center;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));margin:0;border-radius:12px 12px 0 0;
-  background:linear-gradient(180deg,#2e3136,#181a1e);border-top:2px solid #484d56;border-left:1px solid #0d0e0f;border-right:1px solid #0d0e0f;box-shadow:0 -6px 22px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.16)}
+body{padding-bottom:92px !important;}
+#app{padding-bottom:92px !important;}
+#mbar{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;max-width:520px;margin:0 auto !important;z-index:9999 !important;display:flex;align-items:center;gap:5px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));border-radius:12px 12px 0 0;
+  background:linear-gradient(180deg,#2e3136,#16181c);border-top:2px solid #525864;border-left:1px solid #0d0e0f;border-right:1px solid #0d0e0f;box-shadow:0 -8px 24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.18)}
+#mbar .mb-btn{min-width:0 !important;padding:0 9px !important;font-size:12px !important;flex:1 1 auto;}
+#mbar #mbStop{flex:0 0 38px !important;padding:0 !important;}
+#mbar #mbPause.on{color:#fff7d6;background:linear-gradient(180deg,#8a6d1f,#594510);border-color:#ffd866;}
 #mbar .mb-btn{min-height:44px;min-width:52px;border-radius:6px;border:1px solid #0b0c0d;font-weight:800;font-size:13px;letter-spacing:.5px;color:#d9d9d4;
   background:linear-gradient(180deg,#55575b,#333538);box-shadow:0 3px 0 #141517,inset 0 1px 0 rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;gap:5px;padding:0 8px}
 #mbar .mb-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #141517}
@@ -795,16 +799,7 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
   <div class="rail" aria-hidden="true"><i class="railpulse"></i></div>
   <div id="main">
 
-    <div id="mbar">
-      <button class="mb-btn" id="mbPlay"><span class="leddot"></span>PLAY</button>
-      <button class="mb-btn" id="mbRec"><span class="leddot"></span>REC</button>
-      <button class="mb-btn" id="mbStop">&#9632; STOP</button>
-      <div id="mbBpm">
-        <button id="mbBpmDn" aria-label="BPM down">&minus;</button>
-        <div><div id="mbBpmVal">90</div><small>BPM</small></div>
-        <button id="mbBpmUp" aria-label="BPM up">+</button>
-      </div>
-    </div>
+
 
     <!-- ======== RACK HOME ======== -->
     <div class="view show" id="view-rack" data-view="rack">
@@ -2523,7 +2518,7 @@ function renderPlayhead(s){for(var k=0;k<STEPS;k++)stepEls[k].classList.toggle("
 function transportText(){return playing?(recording?"PLAYING + REC":"PLAYING"):(recording?"REC ARMED":"READY");}
 function updateTransport(){
   $("btnPlay").classList.toggle("on",playing);$("btnRec").classList.toggle("on",recording);
-  $("mbPlay").classList.toggle("on",playing);$("mbPlay").innerHTML='<i class="leddot"></i>'+(playing?"PAUSE":"PLAY");$("mbRec").classList.toggle("on",recording);if($("mseqRecBadge"))$("mseqRecBadge").classList.toggle("on",recording);
+  $("mbPlay").classList.toggle("on",playing);if($("mbPause"))$("mbPause").classList.toggle("on",!playing&&curStep>0);$("mbRec").classList.toggle("on",recording);if($("mseqRecBadge"))$("mseqRecBadge").classList.toggle("on",recording);
   $("scrMode").textContent=transportText();$("rMpcState").textContent=transportText();
 }
 function syncTempoUI(){
@@ -2542,6 +2537,7 @@ $("btnPlay").addEventListener("click",togglePlay);
 $("mbPlay").addEventListener("click",togglePlay);
 $("btnStop").addEventListener("click",stop);
 $("mbStop").addEventListener("click",stop);
+if($("mbPause"))$("mbPause").addEventListener("click",function(){if(playing){playing=false;clearInterval(timer);timer=null;cancelAnimationFrame(raf);updateTransport();}});
 $("btnRec").addEventListener("click",toggleRec);
 $("mbRec").addEventListener("click",toggleRec);
 function setBpm(v){bpm=Math.min(180,Math.max(60,Math.round(v)));syncTempoUI();applyFx();}
@@ -3280,5 +3276,17 @@ window.MPCTest={
 
 })();
 </script>
+
+<div id="mbar" role="toolbar" aria-label="Transport Controls">
+  <button class="mb-btn" id="mbPlay" type="button"><span class="leddot"></span>PLAY</button>
+  <button class="mb-btn" id="mbPause" type="button">&#10074;&#10074; PAUSE</button>
+  <button class="mb-btn" id="mbRec" type="button"><span class="leddot"></span>REC</button>
+  <button class="mb-btn" id="mbStop" type="button">&#9632;</button>
+  <div id="mbBpm">
+    <button id="mbBpmDn" type="button" aria-label="BPM down">&minus;</button>
+    <div><div id="mbBpmVal">90</div><small>BPM</small></div>
+    <button id="mbBpmUp" type="button" aria-label="BPM up">+</button>
+  </div>
+</div>
 </body>
 </html>
