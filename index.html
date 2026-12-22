@@ -992,7 +992,7 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
         <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin:6px 0">
           <div style="display:flex;gap:5px">
             <button class="bass-mbtn on" id="bOct1" style="padding:6px 10px">OCT 1 (SUB)</button>
-            <button class="bass-mbtn" id="bOct2" style="padding:6px 10px">OCT 2 (BASS)</button>
+            <button class="bass-mbtn" id="bOct2" class="on" style="padding:6px 10px">OCT 2 (BASS)</button>
           </div>
           <div style="display:flex;gap:5px">
             <button class="bass-mbtn" id="bPatLoad" style="padding:6px 10px">808 GROOVE</button>
@@ -2745,13 +2745,12 @@ window.MPCTest={
   sero:function(){return {name:SERO.name,loaded:!!SERO.buf,dur:SERO.buf?+SERO.buf.duration.toFixed(2):0,slice:SERO.slice,mode:SERO.mode,oct:SERO.oct,lastRate:SERO.lastRate};},
   selectPad:function(i){selected=i;renderSelection();}
 };
-})();
 
 // === 808s & 808 SYNTH ENGINE ===
 (function(){
   var NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B","C+","C#+","D+","D#+"];
   var ISBLK=[0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1];
-  var bMode="808", bOct=1, bSelSemi=0, lastFreq=null;
+  var bMode="808", bOct=2, bSelSemi=0, lastFreq=null;
   var bSteps=new Array(16).fill(-1);
   bSteps[0]=0; bSteps[6]=0; bSteps[10]=7; bSteps[14]=10;
 
@@ -2797,7 +2796,7 @@ window.MPCTest={
     o1.connect(g);
     o1.start(t); o1.stop(t+dec+0.04);
 
-    if(bMode==="reese" || bMode==="boombap"){
+    if(bMode==="808" || bMode==="reese" || bMode==="boombap"){
       var o2 = ctx.createOscillator();
       o2.type = bMode==="reese"?"sawtooth":"sine";
       o2.frequency.setValueAtTime(hz*(bMode==="reese"?1.008:2.0), t);
@@ -3278,6 +3277,8 @@ window.MPCTest={
   });
 })();
 
+
+})();
 </script>
 </body>
 </html>
