@@ -4051,7 +4051,13 @@ $("btnVinyl").addEventListener("click",function(){audio();fxState.vinyl=fxState.
 $("btnGrit").addEventListener("click",function(){audio();fxState.grit=fxState.grit>0?0:65;applyFx();renderFxUI();});
 $("btnReverb").addEventListener("click",function(){audio();fxState.reverb=fxState.reverb>0?0:45;applyFx();renderFxUI();});
 $("btnCrackle").addEventListener("click",function(){audio();fxState.crackleOn=!fxState.crackleOn;applyFx();renderFxUI();});
-$("btnFxReset").addEventListener("click",function(){fxState.vinyl=0;fxState.grit=0;fxState.reverb=0;fxState.revSize=45;fxState.lpf=100;fxState.crush=0;fxState.pixelate=0;fxState.sidechain=0;fxState.wobble=0;fxState.phaser=0;fxState.revSwell=0;fxState.delay=0;fxState.fb=35;fxState.crackleOn=false;fxState.crackle=40;applyFx();renderFxUI();});
+function resetFxDefaults(){
+  fxState.vinyl=0;fxState.grit=0;fxState.reverb=0;fxState.revSize=45;fxState.lpf=100;fxState.crush=0;fxState.pixelate=0;fxState.sidechain=0;fxState.wobble=0;fxState.phaser=0;fxState.revSwell=0;fxState.delay=0;fxState.fb=35;fxState.crackleOn=false;fxState.crackle=40;
+  fxHoldMode=false;fxActuated=false;fxRoute="all";
+  applyFxRouting();applyFx();renderFxUI();
+  if(window.syncRearFxCable) window.syncRearFxCable(fxRoute);
+}
+$("btnFxReset").addEventListener("click",resetFxDefaults);
 document.querySelectorAll("#fxRouteBtns .fx-rbtn").forEach(function(btn){
   btn.addEventListener("click",function(){
     audio();
@@ -5256,8 +5262,9 @@ window.MPCTest={
     };
   }
 
-  function applyRackSetup(data){
+  function applyRackSetup(data, opts){
     if(!data || typeof data !== "object") return false;
+    var skipFx = !!(opts && opts.skipFx);
     var barApi = window.__mseqBarAPI, bApi = window.__bassAPI, fApi = window.__fxvAPI;
     if(typeof data.bpm === "number") bpm = Math.min(180, Math.max(60, Math.round(data.bpm)));
     if(typeof data.swing === "number") swing = Math.min(60, Math.max(0, Math.round(data.swing)));
@@ -5270,7 +5277,7 @@ window.MPCTest={
         if(typeof sp.vol === "number") pads[i].vol = sp.vol;
         if(typeof sp.pitch === "number") pads[i].pitch = sp.pitch;
         if(typeof sp.trim === "number") pads[i].trim = sp.trim;
-        pads[i].atOn = !!sp.atOn;
+        pads[i].atOn = skipFx ? false : !!sp.atOn;
         pads[i].steps = new Array(MAX_STEPS).fill(false);
         if(Array.isArray(sp.steps)){
           for(var s=0;s<sp.steps.length && s<MAX_STEPS;s++) pads[i].steps[s] = !!sp.steps[s];
@@ -5346,13 +5353,20 @@ window.MPCTest={
       applyMixer();
     }
 
-    if(data.fx){
+    if(skipFx){
+      if(data.fx && data.fx.state && data.fx.state.master !== undefined){
+        fxState.master = data.fx.state.master;
+      }
+      resetFxDefaults();
+    } else if(data.fx){
       if(data.fx.state){
         Object.keys(fxState).forEach(function(k){ if(data.fx.state[k] !== undefined) fxState[k] = data.fx.state[k]; });
       }
       if(data.fx.route) fxRoute = data.fx.route;
       if(typeof data.fx.holdMode === "boolean") fxHoldMode = data.fx.holdMode;
-      renderFxUI(); applyFx();
+      fxActuated = false;
+      applyFxRouting(); renderFxUI(); applyFx();
+      if(window.syncRearFxCable) window.syncRearFxCable(fxRoute);
     }
 
     if(nameInput && data.name) nameInput.value = data.name;
@@ -5667,9 +5681,10 @@ window.MPCTest={
       var last = localStorage.getItem(LS_LAST);
       if(last){
         var found = getSavedList().find(function(x){ return x.name === last; });
-        if(found) applyRackSetup(found);
+        if(found) applyRackSetup(found, { skipFx: true });
       }
     }catch(e){}
+    resetFxDefaults();
   }
 
   window.__saveRackAPI = { capture: captureRackSetup, apply: applyRackSetup, getSavedList: getSavedList };
