@@ -36,7 +36,7 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none;curso
 /* master transport bar */
 body{padding-bottom:92px !important;}
 #app{padding-bottom:92px !important;}
-#mbar{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;max-width:520px;margin:0 auto !important;z-index:9999 !important;display:flex;align-items:center;gap:5px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));border-radius:12px 12px 0 0;
+#mbar{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;transform:translateZ(0);-webkit-transform:translateZ(0);max-width:520px;margin:0 auto !important;z-index:9999 !important;display:flex;align-items:center;gap:5px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));border-radius:12px 12px 0 0;
   background:linear-gradient(180deg,#2e3136,#16181c);border-top:2px solid #525864;border-left:1px solid #0d0e0f;border-right:1px solid #0d0e0f;box-shadow:0 -8px 24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.18)}
 #mbar .mb-btn{min-width:0 !important;padding:0 9px !important;font-size:12px !important;flex:1 1 auto;}
 #mbar #mbStop{flex:0 0 38px !important;padding:0 !important;}
@@ -1252,6 +1252,18 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
   </div>
   <div class="rail right" aria-hidden="true"><i class="railpulse"></i></div>
 </div>
+<div id="mbar" role="toolbar" aria-label="Transport Controls">
+  <button class="mb-btn" id="mbPlay" type="button"><span class="leddot"></span>PLAY</button>
+  <button class="mb-btn" id="mbPause" type="button">&#10074;&#10074; PAUSE</button>
+  <button class="mb-btn" id="mbRec" type="button"><span class="leddot"></span>REC</button>
+  <button class="mb-btn" id="mbStop" type="button">&#9632;</button>
+  <div id="mbBpm">
+    <button id="mbBpmDn" type="button" aria-label="BPM down">&minus;</button>
+    <div><div id="mbBpmVal">90</div><small>BPM</small></div>
+    <button id="mbBpmUp" type="button" aria-label="BPM up">+</button>
+  </div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -1259,7 +1271,7 @@ var NAMES=["Punch Kick","Closed Hat","Rim Shot","Bright Crash","808 Sub Kick","O
 var NP=16, STEPS=16;
 function mkPads(){var a=[];for(var i=0;i<NP;i++){a.push({buf:null,raw:null,tuned:null,atOn:false,name:null,src:"DRUM",vol:1,pitch:0,trim:0,steps:new Array(STEPS).fill(false)});}return a;}
 var pads=mkPads();
-var selected=0, bpm=90, swing=0, metro=false, playing=false, recording=false;
+var selected=0, bpm=90, swing=0, metro=false, playing=false, recording=false, paused=false;
 var presetName="BOOM BAP";
 var hist=[];
 function $(id){return document.getElementById(id);}
@@ -1566,12 +1578,12 @@ function draw(){
 }
 function play(){
   audio();if(playing)return;
-  stopStandaloneMetro();playing=true;curStep=0;hist=[];nextTime=ctx.currentTime+0.06;queue=[];shownStep=-1;
+  stopStandaloneMetro();playing=true;if(!paused){curStep=0;shownStep=-1;}paused=false;hist=[];nextTime=ctx.currentTime+0.06;queue=[];
   scheduler();timer=setInterval(scheduler,TICK);raf=requestAnimationFrame(draw);
   updateTransport();
 }
 function stop(){
-  playing=false;recording=false;
+  playing=false;recording=false;paused=false;curStep=0;
   if(metro)setTimeout(startStandaloneMetro,0);
   if(timer){clearInterval(timer);timer=null;}
   if(raf)cancelAnimationFrame(raf);
@@ -2518,7 +2530,7 @@ function renderPlayhead(s){for(var k=0;k<STEPS;k++)stepEls[k].classList.toggle("
 function transportText(){return playing?(recording?"PLAYING + REC":"PLAYING"):(recording?"REC ARMED":"READY");}
 function updateTransport(){
   $("btnPlay").classList.toggle("on",playing);$("btnRec").classList.toggle("on",recording);
-  $("mbPlay").classList.toggle("on",playing);if($("mbPause"))$("mbPause").classList.toggle("on",!playing&&curStep>0);$("mbRec").classList.toggle("on",recording);if($("mseqRecBadge"))$("mseqRecBadge").classList.toggle("on",recording);
+  $("mbPlay").classList.toggle("on",playing);if($("mbPause"))$("mbPause").classList.toggle("on",paused);$("mbRec").classList.toggle("on",recording);if($("mseqRecBadge"))$("mseqRecBadge").classList.toggle("on",recording);
   $("scrMode").textContent=transportText();$("rMpcState").textContent=transportText();
 }
 function syncTempoUI(){
@@ -2537,7 +2549,7 @@ $("btnPlay").addEventListener("click",togglePlay);
 $("mbPlay").addEventListener("click",togglePlay);
 $("btnStop").addEventListener("click",stop);
 $("mbStop").addEventListener("click",stop);
-if($("mbPause"))$("mbPause").addEventListener("click",function(){if(playing){playing=false;clearInterval(timer);timer=null;cancelAnimationFrame(raf);updateTransport();}});
+if($("mbPause"))$("mbPause").addEventListener("click",function(){if(playing){playing=false;paused=true;if(timer){clearInterval(timer);timer=null;}if(raf)cancelAnimationFrame(raf);updateTransport();}else if(paused){play();}});
 $("btnRec").addEventListener("click",toggleRec);
 $("mbRec").addEventListener("click",toggleRec);
 function setBpm(v){bpm=Math.min(180,Math.max(60,Math.round(v)));syncTempoUI();applyFx();}
@@ -3277,16 +3289,5 @@ window.MPCTest={
 })();
 </script>
 
-<div id="mbar" role="toolbar" aria-label="Transport Controls">
-  <button class="mb-btn" id="mbPlay" type="button"><span class="leddot"></span>PLAY</button>
-  <button class="mb-btn" id="mbPause" type="button">&#10074;&#10074; PAUSE</button>
-  <button class="mb-btn" id="mbRec" type="button"><span class="leddot"></span>REC</button>
-  <button class="mb-btn" id="mbStop" type="button">&#9632;</button>
-  <div id="mbBpm">
-    <button id="mbBpmDn" type="button" aria-label="BPM down">&minus;</button>
-    <div><div id="mbBpmVal">90</div><small>BPM</small></div>
-    <button id="mbBpmUp" type="button" aria-label="BPM up">+</button>
-  </div>
-</div>
 </body>
 </html>
