@@ -754,7 +754,17 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
 
 
 
-/* === MASTER LIVE SEQUENCER (under Mixer) === */
+/* === PER-MACHINE SEQUENCER DRAWERS inside the Mixer === */
+#view-mixer .mxch .mxname.mxseq{cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:3px;touch-action:manipulation;}
+.mxseqpill{display:inline-block;padding:2px 4px;border-radius:3px;font:800 7px/1 "Courier New",monospace;letter-spacing:.6px;background:#20252d;color:#b8c4d4;border:1px solid #363d48;}
+#view-mixer .mxch.seqon{outline:2px solid #ffd866;outline-offset:-1px;}
+#view-mixer .mxch.seqon .mxseqpill{background:#ffd866;color:#1a1200;border-color:#8a6d1f;}
+#mxSeqHint{font:800 9px/1.3 "Courier New",monospace;letter-spacing:.4px;text-align:center;margin:8px 0 2px;opacity:.85;}
+#view-mixer #masterSeq{display:none;margin:8px 0 6px;}
+#view-mixer #masterSeq.open{display:block;}
+#masterSeq .mseq-lane{display:none;}
+#masterSeq[data-lane="sero"] .mseq-lane[data-lane="sero"],#masterSeq[data-lane="npc"] .mseq-lane[data-lane="npc"],#masterSeq[data-lane="808"] .mseq-lane[data-lane="808"],#masterSeq[data-lane="mic"] .mseq-lane[data-lane="mic"],#masterSeq[data-lane="mic"] .mseq-lane[data-lane="fxv"]{display:grid;}
+#masterSeq .mseq-btn[hidden]{display:none;}
 #masterSeq{background:linear-gradient(180deg,#1a1d22,#101216);border:1px solid #2b313a;border-radius:6px;padding:7px 8px;margin:2px 0 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 8px rgba(0,0,0,.5);}
 .mseq-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .mseq-title{font:900 10px/1 "Courier New",monospace;letter-spacing:1.4px;color:#d6e0ec;display:flex;align-items:center;gap:6px;}
@@ -824,6 +834,36 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
   box-shadow:0 1px 2px rgba(0,0,0,.85);
 }
 @media (max-width:360px){.rail .rscrew{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;}}
+
+/* Unit-anchored rail screws (replace floating rail placement) */
+#mbFlip,#unit-mixer,#unit-soul,#unit-mpc,#unit-bass,#unit-fx,#unit-mic,.expander,#rbHeadFlip,#rackBack .rb-unit{position:relative;}
+#unit-soul,#unit-bass{overflow:visible !important;}
+#unit-soul img.v5art,#unit-bass img.v5art{border-radius:2px;}
+.rscrew.anch{position:absolute;width:13px;height:13px;border-radius:50%;pointer-events:none;z-index:6;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2735%25%27 cy=%2732%25%27 r=%2768%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23f8fafe%27/%3E%3Cstop offset=%2728%25%27 stop-color=%27%23c9ced4%27/%3E%3Cstop offset=%2765%25%27 stop-color=%27%23777d85%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%232e3237%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711.2%27 fill=%27%23101215%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279.8%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%278.4%27 fill=%27none%27 stroke=%27rgba(255,255,255,.35)%27 stroke-width=%27.7%27/%3E%3Cpath d=%27M10.4 6.4h3.2v4h4v3.2h-4v4h-3.2v-4h-4v-3.2h4z%27 fill=%27%2316181b%27 stroke=%27rgba(255,255,255,.22)%27 stroke-width=%27.5%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M11 7h2v4h4v2h-4v4h-2v-4h-4v-2h4z%27 fill=%27%230a0b0d%27/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:0 1px 2px rgba(0,0,0,.85);}
+.rscrew.anch.l{left:-21.5px;}
+.rscrew.anch.r{right:-21.5px;}
+.rscrew.anch.t{top:2.5px;}
+.rscrew.anch.b{bottom:2.5px;}
+body.skin-v5 .unit>.rscrew.anch{display:block!important;}
+#rbHeadFlip>.rscrew.anch.l,#rackBack .rb-unit>.rscrew.anch.l{left:-22.5px;}
+#rbHeadFlip>.rscrew.anch.r,#rackBack .rb-unit>.rscrew.anch.r{right:-22.5px;}
+#rbHeadFlip>.rscrew.anch.t,#rackBack .rb-unit>.rscrew.anch.t{top:1.5px;}
+#rbHeadFlip>.rscrew.anch.b,#rackBack .rb-unit>.rscrew.anch.b{bottom:1.5px;}
+@media (max-width:360px){#rbHeadFlip>.rscrew.anch.l,#rackBack .rb-unit>.rscrew.anch.l{left:-19.5px;}#rbHeadFlip>.rscrew.anch.r,#rackBack .rb-unit>.rscrew.anch.r{right:-19.5px;}#rbHeadFlip>.rscrew.anch.t,#rackBack .rb-unit>.rscrew.anch.t{top:2.5px;}#rbHeadFlip>.rscrew.anch.b,#rackBack .rb-unit>.rscrew.anch.b{bottom:2.5px;}}
+.unit.acc-open>.rscrew.anch{display:none!important;}
+@media (max-width:360px){.rscrew.anch{width:11px;height:11px;}.rscrew.anch.l{left:-18.5px;}.rscrew.anch.r{right:-18.5px;}.rscrew.anch.t{top:3.5px;}.rscrew.anch.b{bottom:3.5px;}}
+/* Pad hit glow: GREEN for NPC-27, Sero Slicer, FX and Mic pads; PURPLE for 808S */
+.pad.hit{background:linear-gradient(155deg,#2f6a3f,#234a2d);
+  box-shadow:0 2px 0 #0c0d0e,inset 0 2px 5px rgba(0,0,0,.5),0 0 18px rgba(57,255,106,.7);}
+.pad.hit .led{background:#7dff9f;box-shadow:0 0 10px #39ff6a,0 0 3px #fff;}
+.minipads i.on,.mpc3u .minipads i.on{background:linear-gradient(160deg,#7dff9f,#39ff6a);box-shadow:0 0 6px #39ff6a;}
+.mpc3u .minipads i.on::after{background:#d8ffe3;box-shadow:0 0 6px #39ff6a;}
+.spad.hit{background:linear-gradient(155deg,#2f6a3f,#234a2d);box-shadow:0 2px 0 #0a0a0c,inset 0 2px 5px rgba(0,0,0,.5),0 0 18px rgba(57,255,106,.7);}
+.spad.hit .led{background:#7dff9f;box-shadow:0 0 10px #39ff6a,0 0 3px #fff;}
+#bassKeys .bkey.hit,#bassKeys .bkey:active{background:linear-gradient(180deg,#b84dff,#6d22b8) !important;color:#fff !important;box-shadow:0 0 14px rgba(184,77,255,.72),0 1px 0 #1a0b2e !important;}
+#bassKeys .bkey.hit small,#bassKeys .bkey:active small{color:#fff !important;}
+.mpad.fxp.hit,.mpad.fxp:active{background:linear-gradient(180deg,#39ff6a,#16a83e);color:#021a08;box-shadow:0 0 14px rgba(57,255,106,.7),0 1px 0 #0d0f13;}
+.mpad.micp.hit,.mpad.micp:active{background:linear-gradient(180deg,#39ff6a,#16a83e);color:#021a08;box-shadow:0 0 14px rgba(57,255,106,.7),0 1px 0 #0d0f13;}
 </style>
 </head>
 <body class="skin-v5">
@@ -839,39 +879,45 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
       
 
       <div class="unit u-gun v6unit" data-zoom="mixer" id="unit-mixer">
-        <img class="v5art" src="skins/v8-mixer.jpg" alt="Mixer" draggable="false">
+        <img class="v5art" src="skins/v8-mixquencer.jpg" alt="Mixquencer" draggable="false">
         <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
       </div>
     <div class="view expander" id="view-mixer" data-view="mixer">
      <div class="expandInner">
-      <div class="exphead" data-collapse="mixer" role="button" tabindex="0" aria-label="Collapse MIXER"><span class="eh-l"><span class="eh-name">MIXER</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
+      <div class="exphead" data-collapse="mixer" role="button" tabindex="0" aria-label="Collapse MIXQUENCER"><span class="eh-l"><span class="eh-name">MIXQUENCER</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
       <div class="face mixerface">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="livemeter h"><span class="lm-lbl">MASTER<b id="mxDbLbl">-inf dB</b></span><div class="ledmeter live mxstereo" id="mxMeterL"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div><div class="ledmeter live mxstereo" id="mxMeterR"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div></div>
         <div class="mxgrid">
-          <div class="mxch" data-ch="npc"><div class="mxname">NPC-27</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="NPC-27 volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
-          <div class="mxch" data-ch="sero"><div class="mxname">SERO SLICER</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="SERO SLICER volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="npc"><div class="mxname mxseq" data-seq="npc" role="button" tabindex="0" aria-label="NPC-27 sequencer">NPC-27 <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="NPC-27 volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="sero"><div class="mxname mxseq" data-seq="sero" role="button" tabindex="0" aria-label="SERO SLICER sequencer">SERO SLICER <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="SERO SLICER volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="808"><div class="mxname mxseq" data-seq="808" role="button" tabindex="0" aria-label="808S sequencer">808S <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="808S volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
           <div class="mxch" data-ch="fx"><div class="mxname">FX RETURN</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="FX RETURN volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
-          <div class="mxch" data-ch="mic"><div class="mxname">MIC</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="MIC volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="mic"><div class="mxname mxseq" data-seq="mic" role="button" tabindex="0" aria-label="MIC sequencer">MIC <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="MIC volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+        </div>
+        <div class="status" id="mxSeqHint">Tap NPC-27, Sero Slicer, 808S, or Mic for its sequencer</div>
+        <div id="masterSeq" aria-label="Machine Sequencer">
+          <div class="mseq-hd">
+            <div class="mseq-title"><span id="mseqLaneName">SEQUENCER</span> <span class="mseq-rec" id="mseqRecBadge">REC</span></div>
+            <div class="mseq-acts">
+              <button class="mseq-btn" id="mseqClrNpc" type="button" hidden>CLR NPC</button>
+              <button class="mseq-btn" id="mseqClrSero" type="button" hidden>CLR SERO</button>
+              <button class="mseq-btn" id="mseqClr808" type="button" hidden>CLR 808</button>
+              <button class="mseq-btn" id="mseqClrFxv" type="button" hidden>CLR MIC</button>
+              <button class="mseq-btn" id="mseqClrAll" type="button">CLR ALL</button>
+              <button class="mseq-btn" id="mseqClose" type="button" aria-label="Close sequencer">&#9652; CLOSE</button>
+            </div>
+          </div>
+          <div class="mseq-lane" data-lane="sero"><span class="mseq-lbl sero">SERO</span><div class="mseq-grid" id="mseqSero"></div></div>
+          <div class="mseq-lane" data-lane="npc"><span class="mseq-lbl npc">NPC-27</span><div class="mseq-grid" id="mseqNpc"></div></div>
+          <div class="mseq-lane" data-lane="808"><span class="mseq-lbl b808">808s</span><div class="mseq-grid" id="mseq808"></div></div>
+          <div class="mseq-lane" data-lane="mic"><span class="mseq-lbl fxv">MIC</span><div class="mseq-grid" id="mseqMic"></div></div>
+          <div class="mseq-lane" data-lane="fxv"><span class="mseq-lbl fxv">FX</span><div class="mseq-grid" id="mseqFxv"></div></div>
         </div>
         <div class="status" id="mxStatus">Channel faders, MUTE and SOLO. FX RETURN sets how much of the effects rack reaches the master.</div>
       </div>
      </div>
     </div>
-      <div id="masterSeq" aria-label="Master Live Sequencer">
-        <div class="mseq-hd">
-          <div class="mseq-title">SEQUENCER <span class="mseq-rec" id="mseqRecBadge">REC</span></div>
-          <div class="mseq-acts">
-            <button class="mseq-btn" id="mseqClrSero" type="button">CLR SERO</button>
-            <button class="mseq-btn" id="mseqClr808" type="button">CLR 808</button>
-            <button class="mseq-btn" id="mseqClrAll" type="button">CLR ALL</button>
-          </div>
-        </div>
-        <div class="mseq-lane"><span class="mseq-lbl sero">SERO</span><div class="mseq-grid" id="mseqSero"></div></div>
-        <div class="mseq-lane"><span class="mseq-lbl npc">NPC-27</span><div class="mseq-grid" id="mseqNpc"></div></div>
-        <div class="mseq-lane"><span class="mseq-lbl b808">808s</span><div class="mseq-grid" id="mseq808"></div></div>
-        <div class="mseq-lane"><span class="mseq-lbl fxv">FX/VOX</span><div class="mseq-grid" id="mseqFxv"></div></div>
-      </div>
       <div class="unit u-purple" data-zoom="soul" id="unit-soul">
         <img class="v5art" src="skins/v8-sero.jpg" alt="Sero Slicer" draggable="false">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
@@ -1181,7 +1227,7 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
         <svg id="cableSvg"></svg>
 
         <div class="rb-unit" style="--accent:#e6ebf2">
-          <div class="rb-top"><span class="rb-title">1. MIXER &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i><i></i></div><span class="rb-serial">MAIN BUS &middot; 4-CH</span></div>
+          <div class="rb-top"><span class="rb-title">1. MIXQUENCER &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i><i></i></div><span class="rb-serial">MAIN BUS &middot; 4-CH</span></div>
           <div class="rb-jacks">
             <div class="rb-grp">
               <div class="jack in" data-jack="mix-ch1"><div class="jack-hole"></div><span>CH 1 IN<br>(NPC)</span></div>
@@ -1328,6 +1374,7 @@ function audio(){
     noiseBuf=makeNoise(ctx,2);
     busIn=ctx.createGain();
     MX.npc=ctx.createGain();MX.mic=ctx.createGain();MX.npc.connect(busIn);MX.mic.connect(busIn);
+    MX["808"]=ctx.createGain();MX["808"].connect(busIn);
     // grit: dry + overdrive -> hard bus comp -> makeup, plus sub punch
     var gritDry=ctx.createGain(), gritPre=ctx.createGain(), gritSh=ctx.createWaveShaper(), gritComp=ctx.createDynamicsCompressor(), gritWet=ctx.createGain(), gritSum=ctx.createGain();
     var subF=ctx.createBiquadFilter(), subSh=ctx.createWaveShaper(), subG=ctx.createGain();
@@ -1561,6 +1608,7 @@ function click(t,accent){
   ng.gain.setValueAtTime(peak*0.5,t); ng.gain.exponentialRampToValueAtTime(0.0001,t+0.006);
   o.connect(g); g.connect(out); n.connect(hp); hp.connect(ng); ng.connect(out);
   o.start(t); o.stop(t+0.06); n.start(t); n.stop(t+0.01);
+  return [o,n];
 }
 var metroTimer=null, metroNext=0, metroBeat=0;
 function standaloneMetroTick(){
@@ -1608,19 +1656,75 @@ function draw(){
   if(playing)raf=requestAnimationFrame(draw);
 }
 function play(){
-  audio();if(playing)return;
+  audio();if(countingIn&&!countInFinishing)cancelCountIn();
+  if(playing)return;
   stopStandaloneMetro();playing=true;if(!paused){curStep=0;shownStep=-1;}paused=false;hist=[];nextTime=ctx.currentTime+0.06;queue=[];
   scheduler();timer=setInterval(scheduler,TICK);raf=requestAnimationFrame(draw);
   updateTransport();
 }
 function stop(){
+  if(countingIn)cancelCountIn();
+  var wasRec=recording;
   playing=false;recording=false;paused=false;curStep=0;
+  if(wasRec)metroRestoreAfterRec();
   if(metro)setTimeout(startStandaloneMetro,0);
   if(timer){clearInterval(timer);timer=null;}
   if(raf)cancelAnimationFrame(raf);
   queue=[];shownStep=-1;renderPlayhead(-1);updateTransport();
 }
-function toggleRec(){audio();recording=!recording;if(recording&&!playing)play();else updateTransport();}
+/* REC count-in + auto metronome while recording */
+var metroBeforeRec=null, countingIn=false, countInTimer=null, countInUiTimers=[], countInNodes=[], countInFinishing=false;
+function setMetroUI(){var b=$("btnMetro");if(b){b.classList.toggle("on",metro);b.classList.toggle("active",metro);}}
+function metroOnForRec(){if(metroBeforeRec===null)metroBeforeRec=metro;metro=true;setMetroUI();}
+function metroRestoreAfterRec(){if(metroBeforeRec!==null){metro=metroBeforeRec;metroBeforeRec=null;}setMetroUI();}
+function setRecCountLabel(n){
+  var mb=$("mbRec");
+  if(mb){ if(n==null){ mb.innerHTML='<span class="leddot"></span>REC'; } else { mb.innerHTML='<span class="leddot"></span><span style="display:inline-block;width:3ch;text-align:center">'+n+'</span>'; mb.classList.add("on"); } }
+  [$("btnRec"),$("rRec")].forEach(function(b){ if(!b)return; if(b._recHtml==null)b._recHtml=b.innerHTML; if(n==null)b.innerHTML=b._recHtml; else { b.innerHTML='<span style="display:inline-block;min-width:3ch;text-align:center">'+n+'</span>'; b.classList.add("on"); } });
+}
+function cancelCountIn(){
+  if(!countingIn)return;
+  countingIn=false;
+  if(countInTimer){clearTimeout(countInTimer);countInTimer=null;}
+  countInUiTimers.forEach(clearTimeout);countInUiTimers=[];
+  countInNodes.forEach(function(nd){try{nd.stop(0);}catch(e){}});
+  countInNodes=[];
+  recording=false;
+  metroRestoreAfterRec();
+  setRecCountLabel(null);
+  updateTransport();
+  if(metro&&!playing)startStandaloneMetro();
+}
+function startCountIn(){
+  stopStandaloneMetro();
+  metroOnForRec();
+  countingIn=true;
+  countInNodes=[];countInUiTimers=[];
+  var beatDur=60/bpm, start=ctx.currentTime+0.08;
+  for(var i=0;i<4;i++){
+    var nds=click(start+i*beatDur,i===0);
+    if(nds)countInNodes=countInNodes.concat(nds);
+    (function(k){countInUiTimers.push(setTimeout(function(){if(countingIn)setRecCountLabel(k+1);},Math.max(0,(start+k*beatDur-ctx.currentTime)*1000)));})(i);
+  }
+  updateTransport();
+  countInTimer=setTimeout(function(){
+    countInTimer=null;
+    if(!countingIn)return;
+    countingIn=false;countInUiTimers=[];countInNodes=[];
+    recording=true;
+    setRecCountLabel(null);
+    countInFinishing=true;
+    try{ paused=false; play(); } finally { countInFinishing=false; }
+    updateTransport();
+  },Math.max(0,(start+4*beatDur-ctx.currentTime)*1000));
+}
+function toggleRec(){
+  audio();
+  if(countingIn){cancelCountIn();return;}
+  if(recording){recording=false;metroRestoreAfterRec();updateTransport();return;}
+  if(playing){recording=true;metroOnForRec();updateTransport();return;}
+  startCountIn();
+}
 
 /* ================= presets ================= */
 function S(str){return str.replace(/[^x.]/g,"").split("").map(function(c){return c==="x";});}
@@ -2391,11 +2495,11 @@ function playheadTick(){
 
 
 /* ===== mixer channels ===== */
-var MX={npc:null,mic:null,sero:null,fx:null,ch:{npc:{v:100,m:false,s:false},sero:{v:100,m:false,s:false},fx:{v:100,m:false,s:false},mic:{v:100,m:false,s:false}}};
+var MX={npc:null,mic:null,sero:null,fx:null,"808":null,ch:{npc:{v:100,m:false,s:false},sero:{v:100,m:false,s:false},"808":{v:100,m:false,s:false},fx:{v:100,m:false,s:false},mic:{v:100,m:false,s:false}}};
 function applyMixer(){
   if(!ctx)return;
-  var anySolo=["npc","sero","fx","mic"].some(function(k){return MX.ch[k].s;});
-  ["npc","sero","fx","mic"].forEach(function(k){
+  var anySolo=["npc","sero","808","fx","mic"].some(function(k){return MX.ch[k].s;});
+  ["npc","sero","808","fx","mic"].forEach(function(k){
     var c=MX.ch[k], n=MX[k]; if(!n)return;
     var on=!c.m&&(!anySolo||c.s);
     n.gain.setTargetAtTime(on?c.v/100:0,ctx.currentTime,0.01);
@@ -2580,7 +2684,7 @@ $("btnPlay").addEventListener("click",togglePlay);
 $("mbPlay").addEventListener("click",togglePlay);
 $("btnStop").addEventListener("click",stop);
 $("mbStop").addEventListener("click",stop);
-if($("mbPause"))$("mbPause").addEventListener("click",function(){if(playing){playing=false;paused=true;if(timer){clearInterval(timer);timer=null;}if(raf)cancelAnimationFrame(raf);updateTransport();}else if(paused){play();}});
+if($("mbPause"))$("mbPause").addEventListener("click",function(){if(countingIn){cancelCountIn();return;}if(playing){playing=false;paused=true;if(timer){clearInterval(timer);timer=null;}if(raf)cancelAnimationFrame(raf);updateTransport();}else if(paused){play();}});
 $("btnRec").addEventListener("click",toggleRec);
 $("mbRec").addEventListener("click",toggleRec);
 function setBpm(v){bpm=Math.min(180,Math.max(60,Math.round(v)));syncTempoUI();applyFx();}
@@ -2589,6 +2693,7 @@ $("mbBpmDn").addEventListener("click",function(){setBpm(bpm-1);});
 $("btnMetro").addEventListener("click",function(){
   audio();
   metro=!metro;
+  metroBeforeRec=null;
   this.classList.toggle("on",metro); this.classList.toggle("active",metro);
   if(metro){
     if(playing){click(ctx.currentTime+0.01,true);}
@@ -2818,6 +2923,7 @@ window.MPCTest={
     var lvl = (+$("bLvl").value)/100;
 
     var out = warmOut(1.1 + drive*2.4, lpfHz);
+    if(MX["808"]){ try{ out.disconnect(busIn); }catch(e){} out.connect(MX["808"]); }
     var g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.linearRampToValueAtTime(0.95*lvl, t+0.008);
@@ -3287,11 +3393,12 @@ window.MPCTest={
         c.type = "button";
         c.className = "mseq-c fxv" + (ev ? " on" : "");
         c.id = "ms-f-" + st;
-        c.textContent = ev ? (ev.t==="fx" ? ("F"+(ev.i+1)) : ("V"+(ev.i+1))) : "";
+        c.textContent = (ev && ev.t==="fx") ? ("F"+(ev.i+1)) : "";
+        if(ev && ev.t!=="fx") c.className = "mseq-c fxv";
         c.addEventListener("click", function(){
-          if(fxvSteps[st]){ fxvSteps[st] = null; }
+          if(fxvSteps[st] && fxvSteps[st].t==="fx"){ fxvSteps[st] = null; }
           else { fxvSteps[st] = {t:"fx", i:0}; playFxPad(0); }
-          renderFxvLane();
+          renderFxvLane(); renderMicLane();
         });
         el.appendChild(c);
       })(i);
@@ -3317,6 +3424,78 @@ window.MPCTest={
   if($("mseqClrAll")) $("mseqClrAll").addEventListener("click", function(){
     fxvSteps.fill(null); renderFxvLane();
   });
+  window.__fxvAPI={steps:fxvSteps, render:renderFxvLane, playMic:playMicPad, playFx:playFxPad};
+})();
+
+/* === MIXER CHANNEL SEQUENCER DRAWERS === */
+(function(){
+  var box=document.getElementById("masterSeq");
+  if(!box) return;
+  var NAMES={npc:"NPC-27",sero:"SERO SLICER","808":"808S",mic:"MIC"};
+  var CLR={npc:"mseqClrNpc",sero:"mseqClrSero","808":"mseqClr808",mic:"mseqClrFxv"};
+  var active=null, touched=false;
+  var FXV=window.__fxvAPI;
+  var MIC_SEMIS=[-3,0,4,7];
+
+  function renderMicLane(){
+    var el=document.getElementById("mseqMic");
+    if(!el) return;
+    el.innerHTML="";
+    for(var i=0;i<16;i++){
+      (function(st){
+        var ev=FXV.steps[st];
+        var isMic=!!(ev&&ev.t==="mic");
+        var c=document.createElement("button");
+        c.type="button";
+        c.className="mseq-c fxv"+(isMic?" on":"");
+        c.id="ms-m-"+st;
+        c.textContent=isMic?("V"+(ev.i+1)):(ev?("F"+(ev.i+1)):"");
+        c.addEventListener("click", function(){
+          if(isMic){ FXV.steps[st]=null; }
+          else { FXV.steps[st]={t:"mic", i:1}; FXV.playMic(1); }
+          renderMicLane(); FXV.render();
+        });
+        el.appendChild(c);
+      })(i);
+    }
+  }
+  renderMicLane();
+  var prevPH=window.mseqPlayhead;
+  window.mseqPlayhead=function(s){
+    if(prevPH) prevPH(s);
+    var el=document.getElementById("ms-m-"+s);
+    if(el) el.classList.add("now");
+  };
+  var clrMic=document.getElementById("mseqClrFxv");
+  if(clrMic) clrMic.addEventListener("click", function(){
+    for(var q=0;q<16;q++){ if(FXV.steps[q]&&FXV.steps[q].t==="mic") FXV.steps[q]=null; }
+    renderMicLane(); FXV.render();
+  });
+  var clrNpc=document.getElementById("mseqClrNpc");
+  if(clrNpc) clrNpc.addEventListener("click", function(){ for(var p=0;p<NP;p++) pads[p].steps.fill(false); renderSteps(); if(window.mseqRender) window.mseqRender(); });
+  var clrAll=document.getElementById("mseqClrAll");
+  if(clrAll) clrAll.addEventListener("click", function(){ renderMicLane(); });
+
+  function show(lane){
+    active=lane;
+    var hint=document.getElementById("mxSeqHint");
+    if(lane){ touched=true; box.classList.add("open"); box.setAttribute("data-lane",lane); }
+    else { box.classList.remove("open"); box.removeAttribute("data-lane"); }
+    if(hint) hint.style.display=touched?"none":"";
+    document.querySelectorAll("#view-mixer .mxch").forEach(function(r){ r.classList.toggle("seqon", !!lane && r.dataset.ch===lane); });
+    var nm=document.getElementById("mseqLaneName");
+    if(nm) nm.textContent=lane?(NAMES[lane]+" SEQUENCER"):"SEQUENCER";
+    Object.keys(CLR).forEach(function(k){ var b=document.getElementById(CLR[k]); if(b) b.hidden=(k!==lane); });
+    if(window.mseqRender) window.mseqRender();
+    renderMicLane();
+  }
+  document.querySelectorAll("#view-mixer .mxname.mxseq").forEach(function(n){
+    function go(e){ e.preventDefault(); e.stopPropagation(); var k=n.getAttribute("data-seq"); show(active===k?null:k); }
+    n.addEventListener("click", go);
+    n.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" ") go(e); });
+  });
+  var cb=document.getElementById("mseqClose");
+  if(cb) cb.addEventListener("click", function(e){ e.stopPropagation(); show(null); });
 })();
 
 
@@ -3325,46 +3504,23 @@ window.MPCTest={
 
 <script>
 (function(){
+  var SELS=["#mbFlip","#unit-mixer","#view-mixer","#unit-soul","#view-soul","#unit-mpc","#view-mpc","#unit-bass","#view-bass","#unit-fx","#view-fx","#unit-mic","#view-mic","#rbHeadFlip","#rackBack .rb-unit"];
+  function addScrews(el){
+    if(el.querySelector(":scope > .rscrew.anch")) return;
+    ["t l","t r","b l","b r"].forEach(function(c){
+      var sc=document.createElement("span");
+      sc.className="rscrew anch "+c;
+      sc.setAttribute("aria-hidden","true");
+      el.appendChild(sc);
+    });
+  }
   function placeRailScrews(){
-    var rails=document.querySelectorAll("#app > .rail");
-    if(rails.length<2) return;
-    var rRect=rails[0].getBoundingClientRect();
-    var isBack=document.body.classList.contains("rack-flipped");
-    var sels=isBack ? ["#rbHeadFlip", "#rackBack .rb-unit"] : ["#mbFlip","#unit-mixer","#masterSeq","#unit-soul","#unit-mpc","#unit-bass","#unit-fx","#unit-mic"];
-    var ys=[];
-    sels.forEach(function(sel){
-      document.querySelectorAll(sel).forEach(function(el){
-        var er=el.getBoundingClientRect();
-        if(er.height<20) return;
-        var topY=Math.round(er.top-rRect.top+9);
-        var botY=Math.round(er.bottom-rRect.top-9);
-        ys.push(topY);
-        if(botY-topY>28) ys.push(botY);
-      });
-    });
-    rails.forEach(function(rail){
-      rail.querySelectorAll(".rscrew").forEach(function(n){n.remove();});
-      ys.forEach(function(y){
-        var sc=document.createElement("i");
-        sc.className="rscrew";
-        sc.style.top=y+"px";
-        rail.appendChild(sc);
-      });
-    });
+    SELS.forEach(function(sel){ document.querySelectorAll(sel).forEach(addScrews); });
+    document.querySelectorAll("#app > .rail > .rscrew").forEach(function(n){ n.remove(); });
   }
   window.placeRailScrews=placeRailScrews;
-  var _t=null;
-  function sched(){clearTimeout(_t);_t=setTimeout(placeRailScrews,30);}
   placeRailScrews();
-  window.addEventListener("load",sched);
-  window.addEventListener("resize",sched);
-  document.addEventListener("click",function(){setTimeout(placeRailScrews,10);setTimeout(placeRailScrews,120);setTimeout(placeRailScrews,520);});
-  var rb=document.getElementById("rackBack");
-  if(rb) rb.addEventListener("animationend", placeRailScrews);
-  if(window.ResizeObserver){
-    var m=document.getElementById("main");
-    if(m) new ResizeObserver(sched).observe(m);
-  }
+  window.addEventListener("load",placeRailScrews);
 })();
 </script>
 
