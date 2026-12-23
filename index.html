@@ -810,6 +810,11 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
   background-image:radial-gradient(circle at 50% 50%,#07080a 0 3.0px,#1a1c1f 3.2px 3.7px,#5f646b 3.9px 4.3px,rgba(255,255,255,.32) 4.5px 5.0px,transparent 5.2px)!important;
   background-size:18px 24px!important;background-position:0 6px!important;background-repeat:repeat-y!important;}
 @media (max-width:360px){.rail{flex-basis:14px!important}.rail::before{background-size:14px 20px!important;}}
+/* 808 drum pad full-width 4x4 fix (do not inherit piano black-key width:8.2%!) */
+#bassKeys{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;}
+#bassKeys .bkey{position:relative!important;top:auto!important;left:auto!important;width:100%!important;height:62px!important;min-width:0!important;box-sizing:border-box!important;padding:7px 8px!important;}
+#bassKeys .bkey span{font-size:15px!important;line-height:1.1!important;}
+#bassKeys .bkey small{font-size:9px!important;}
 /* Brushed-steel rack-mount Phillips screws aligned to every unit */
 .rail{overflow:visible!important;}
 .rail .rscrew{
@@ -1028,10 +1033,9 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
           <div class="kbox"><label>DECAY <span class="kval" id="bDecayVal">0.95s</span></label><input type="range" id="bDecay" min="15" max="220" value="95"></div>
           <div class="kbox"><label>TONE (LPF) <span class="kval" id="bToneVal">900Hz</span></label><input type="range" id="bTone" min="120" max="4200" value="900"></div>
         </div>
-        <div class="kbox" style="margin-bottom:8px"><label>SUB LEVEL <span class="kval" id="bLvlVal">85%</span></label><input type="range" id="bLvl" min="0" max="130" value="85"></div>
-        <div class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;font:800 10px/1 monospace;color:#9effcf"><span>16-STEP BASS SEQUENCER (SYNCED TO NPC-27)</span><span id="bNoteLbl">NOTE: C1</span></div>
-          <div class="bass-seq" id="bassSeq"></div>
+        <div class="bass-knobs" style="margin-top:0">
+          <div class="kbox"><label>PITCH (ALL) <span class="kval" id="bPitchVal">0 st</span></label><input type="range" id="bPitch" min="-12" max="12" step="1" value="0"></div>
+          <div class="kbox"><label>SUB LEVEL <span class="kval" id="bLvlVal">85%</span></label><input type="range" id="bLvl" min="0" max="130" value="85"></div>
         </div>
       </div>
      </div>
@@ -1167,6 +1171,7 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
       </div>
     </div>
     </div>
+    </div>
     <div id="rackBack" aria-label="Rear Patch Bay">
       <div class="rb-head" id="rbHeadFlip" role="button" tabindex="0" style="cursor:pointer" title="Tap to flip back to front">
         <span>&#8644; RAW RACK STUDIOS &middot; ROUTING</span>
@@ -1262,7 +1267,6 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
         <button data-skin="ufo">UFO Graffiti</button>
       </div></div>
       <div class="rackfoot">NPC-27 STUDIO &middot; RUNS IN YOUR BROWSER &middot; ADD TO HOME SCREEN TO INSTALL</div>
-    </div>
 
     <!-- ======== MPC MODULE ======== -->
     
@@ -2769,7 +2773,6 @@ function syncSeroMiniKnobs(){
 }
 
 buildPads();buildSteps();buildLists();buildSero();buildRackExtras();loadPreset("boombap");renderPads();renderSelection();updateTransport();renderFxUI();drawWave();
-(function(){var u=$("unit-mpc"),ex=$("view-mpc");if(u&&ex){u.classList.add("acc-open");ex.classList.add("open");}})();
 
 window.MPCTest={
   detectPitch:detectPitch,autoTuneChannels:autoTuneChannels,autoTuneBuffer:autoTuneBuffer,medianPitch:medianPitch,
@@ -2791,12 +2794,15 @@ window.MPCTest={
   bSteps[0]=0; bSteps[6]=0; bSteps[10]=7; bSteps[14]=10;
 
   function midiHz(semi){
-    var m = (bOct===1?24:36) + semi;
+    var pitchOff = $("bPitch") ? (+$("bPitch").value) : 0;
+    var m = (bOct===1?24:36) + semi + pitchOff;
     return 440 * Math.pow(2, (m-69)/12);
   }
   function noteName(semi){
-    var oct = bOct + (semi>=12?1:0);
-    return NAMES[semi%12] + oct;
+    var pitchOff = $("bPitch") ? (+$("bPitch").value) : 0;
+    var m = (bOct===1?24:36) + semi + pitchOff;
+    var oct = Math.floor(m/12) - 1;
+    return NAMES[((m%12)+12)%12] + oct;
   }
 
   function playBass(semi, when){
@@ -2908,8 +2914,8 @@ window.MPCTest={
   if($("bPatLoad")) $("bPatLoad").addEventListener("click", function(){bSteps=[0,-1,-1,-1,-1,-1,0,-1,-1,-1,7,-1,-1,-1,10,-1];renderBassSeq();});
   if($("bPatClr")) $("bPatClr").addEventListener("click", function(){bSteps=new Array(16).fill(-1);renderBassSeq();});
 
-  var binds=[["bGlide","bGlideVal",function(v){return v+"ms";}],["bDrive","bDriveVal",function(v){return v+"%";}],["bDecay","bDecayVal",function(v){return (v/100).toFixed(2)+"s";}],["bTone","bToneVal",function(v){return v+"Hz";}],["bLvl","bLvlVal",function(v){return v+"%";}]];
-  binds.forEach(function(x){var el=$(x[0]),lb=$(x[1]);if(el&&lb)el.addEventListener("input",function(){lb.textContent=x[2](el.value);});});
+  var binds=[["bGlide","bGlideVal",function(v){return v+"ms";}],["bDrive","bDriveVal",function(v){return v+"%";}],["bDecay","bDecayVal",function(v){return (v/100).toFixed(2)+"s";}],["bTone","bToneVal",function(v){return v+"Hz";}],["bLvl","bLvlVal",function(v){return v+"%";}],["bPitch","bPitchVal",function(v){var n=+v;return (n>0?"+":"")+n+" st";}]];
+  binds.forEach(function(x){var el=$(x[0]),lb=$(x[1]);if(el&&lb)el.addEventListener("input",function(){lb.textContent=x[2](el.value);if(x[0]==="bPitch"){refreshBassPads();renderBassSeq();if(window.mseqRender)window.mseqRender();}});});
 
   window.bassStep = function(step, when){
     if(bSteps[step]>=0) playBass(bSteps[step], when);
@@ -3016,7 +3022,7 @@ window.MPCTest={
       btn.classList.toggle("on", flipped);
     }
     if(flipped){
-      requestAnimationFrame(function(){ setTimeout(drawCables, 40); });
+      requestAnimationFrame(function(){ setTimeout(drawCables, 40); setTimeout(drawCables, 500); });
     }
   }
 
@@ -3323,17 +3329,18 @@ window.MPCTest={
     var rails=document.querySelectorAll("#app > .rail");
     if(rails.length<2) return;
     var rRect=rails[0].getBoundingClientRect();
-    var sels=["#mbFlip","#unit-mixer","#masterSeq","#unit-soul","#unit-mpc","#unit-bass","#unit-fx","#unit-mic"];
+    var isBack=document.body.classList.contains("rack-flipped");
+    var sels=isBack ? ["#rbHeadFlip", "#rackBack .rb-unit"] : ["#mbFlip","#unit-mixer","#masterSeq","#unit-soul","#unit-mpc","#unit-bass","#unit-fx","#unit-mic"];
     var ys=[];
     sels.forEach(function(sel){
-      var el=document.querySelector(sel);
-      if(!el) return;
-      var er=el.getBoundingClientRect();
-      if(er.height<20) return;
-      var topY=Math.round(er.top-rRect.top+9);
-      var botY=Math.round(er.bottom-rRect.top-9);
-      ys.push(topY);
-      if(botY-topY>28) ys.push(botY);
+      document.querySelectorAll(sel).forEach(function(el){
+        var er=el.getBoundingClientRect();
+        if(er.height<20) return;
+        var topY=Math.round(er.top-rRect.top+9);
+        var botY=Math.round(er.bottom-rRect.top-9);
+        ys.push(topY);
+        if(botY-topY>28) ys.push(botY);
+      });
     });
     rails.forEach(function(rail){
       rail.querySelectorAll(".rscrew").forEach(function(n){n.remove();});
@@ -3351,7 +3358,9 @@ window.MPCTest={
   placeRailScrews();
   window.addEventListener("load",sched);
   window.addEventListener("resize",sched);
-  document.addEventListener("click",function(){setTimeout(placeRailScrews,10);setTimeout(placeRailScrews,120);});
+  document.addEventListener("click",function(){setTimeout(placeRailScrews,10);setTimeout(placeRailScrews,120);setTimeout(placeRailScrews,520);});
+  var rb=document.getElementById("rackBack");
+  if(rb) rb.addEventListener("animationend", placeRailScrews);
   if(window.ResizeObserver){
     var m=document.getElementById("main");
     if(m) new ResizeObserver(sched).observe(m);
