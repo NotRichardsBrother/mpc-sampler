@@ -810,6 +810,15 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
   background-image:radial-gradient(circle at 50% 50%,#07080a 0 3.0px,#1a1c1f 3.2px 3.7px,#5f646b 3.9px 4.3px,rgba(255,255,255,.32) 4.5px 5.0px,transparent 5.2px)!important;
   background-size:18px 24px!important;background-position:0 6px!important;background-repeat:repeat-y!important;}
 @media (max-width:360px){.rail{flex-basis:14px!important}.rail::before{background-size:14px 20px!important;}}
+/* Brushed-steel rack-mount Phillips screws aligned to every unit */
+.rail{overflow:visible!important;}
+.rail .rscrew{
+  position:absolute;left:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;
+  border-radius:50%;pointer-events:none;z-index:4;
+  background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2735%25%27 cy=%2732%25%27 r=%2768%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23f8fafe%27/%3E%3Cstop offset=%2728%25%27 stop-color=%27%23c9ced4%27/%3E%3Cstop offset=%2765%25%27 stop-color=%27%23777d85%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%232e3237%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711.2%27 fill=%27%23101215%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279.8%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%278.4%27 fill=%27none%27 stroke=%27rgba(255,255,255,.35)%27 stroke-width=%27.7%27/%3E%3Cpath d=%27M10.4 6.4h3.2v4h4v3.2h-4v4h-3.2v-4h-4v-3.2h4z%27 fill=%27%2316181b%27 stroke=%27rgba(255,255,255,.22)%27 stroke-width=%27.5%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M11 7h2v4h4v2h-4v4h-2v-4h-4v-2h4z%27 fill=%27%230a0b0d%27/%3E%3C/svg%3E") center/contain no-repeat;
+  box-shadow:0 1px 2px rgba(0,0,0,.85);
+}
+@media (max-width:360px){.rail .rscrew{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;}}
 </style>
 </head>
 <body class="skin-v5">
@@ -3305,6 +3314,48 @@ window.MPCTest={
 })();
 
 
+})();
+</script>
+
+<script>
+(function(){
+  function placeRailScrews(){
+    var rails=document.querySelectorAll("#app > .rail");
+    if(rails.length<2) return;
+    var rRect=rails[0].getBoundingClientRect();
+    var sels=["#mbFlip","#unit-mixer","#masterSeq","#unit-soul","#unit-mpc","#unit-bass","#unit-fx","#unit-mic"];
+    var ys=[];
+    sels.forEach(function(sel){
+      var el=document.querySelector(sel);
+      if(!el) return;
+      var er=el.getBoundingClientRect();
+      if(er.height<20) return;
+      var topY=Math.round(er.top-rRect.top+9);
+      var botY=Math.round(er.bottom-rRect.top-9);
+      ys.push(topY);
+      if(botY-topY>28) ys.push(botY);
+    });
+    rails.forEach(function(rail){
+      rail.querySelectorAll(".rscrew").forEach(function(n){n.remove();});
+      ys.forEach(function(y){
+        var sc=document.createElement("i");
+        sc.className="rscrew";
+        sc.style.top=y+"px";
+        rail.appendChild(sc);
+      });
+    });
+  }
+  window.placeRailScrews=placeRailScrews;
+  var _t=null;
+  function sched(){clearTimeout(_t);_t=setTimeout(placeRailScrews,30);}
+  placeRailScrews();
+  window.addEventListener("load",sched);
+  window.addEventListener("resize",sched);
+  document.addEventListener("click",function(){setTimeout(placeRailScrews,10);setTimeout(placeRailScrews,120);});
+  if(window.ResizeObserver){
+    var m=document.getElementById("main");
+    if(m) new ResizeObserver(sched).observe(m);
+  }
 })();
 </script>
 
