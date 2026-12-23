@@ -571,7 +571,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
 @keyframes railGo{0%{opacity:0;transform:translateY(-100px)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateY(var(--railH,900px))}}
 
 /* ===== Annie V5 art rack units ===== */
-.v5art{display:none}
+.v5art{display:block}
 body.skin-v5 .unit{padding:0!important;margin:0 0 0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-radius:2px;overflow:visible}
 body.skin-v5 .unit>*:not(.v5art):not(.openbadge){display:none!important}
 body.skin-v5 .unit>.openbadge{display:block!important;position:absolute}
@@ -864,6 +864,157 @@ body.skin-v5 .unit>.rscrew.anch{display:block!important;}
 #bassKeys .bkey.hit small,#bassKeys .bkey:active small{color:#fff !important;}
 .mpad.fxp.hit,.mpad.fxp:active{background:linear-gradient(180deg,#39ff6a,#16a83e);color:#021a08;box-shadow:0 0 14px rgba(57,255,106,.7),0 1px 0 #0d0f13;}
 .mpad.micp.hit,.mpad.micp:active{background:linear-gradient(180deg,#39ff6a,#16a83e);color:#021a08;box-shadow:0 0 14px rgba(57,255,106,.7),0 1px 0 #0d0f13;}
+
+/* ===== TDGS-17: phone landscape active-machine mode (only via body.land-mode) ===== */
+body.land-mode{padding-bottom:46px !important;overflow:hidden !important;height:100vh;}
+body.land-mode #app{max-width:none !important;height:calc(100vh - 46px) !important;min-height:0 !important;padding-bottom:0 !important;overflow:hidden;}
+body.land-mode #main{height:100%;box-sizing:border-box;padding:4px 8px !important;display:flex;flex-direction:column;overflow:hidden;}
+body.land-mode #view-rack{flex:1 1 auto;min-height:0;display:flex !important;flex-direction:column;overflow:hidden;}
+body.land-mode .rail,body.land-mode #view-rack > .rackhead,body.land-mode #view-rack > .unit,
+body.land-mode .footskins,body.land-mode .rackfoot,body.land-mode #view-rack > .expander{display:none !important;}
+body.land-mode[data-land-unit="unit-mixer"] #view-mixer,body.land-mode[data-land-unit="unit-soul"] #view-soul,
+body.land-mode[data-land-unit="unit-mpc"] #view-mpc,body.land-mode[data-land-unit="unit-bass"] #view-bass,
+body.land-mode[data-land-unit="unit-fx"] #view-fx,body.land-mode[data-land-unit="unit-mic"] #view-mic{
+  display:flex !important;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden;}
+body.land-mode .expander > .expandInner{flex:1 1 auto;min-height:0 !important;display:flex;flex-direction:column;overflow:hidden !important;}
+body.land-mode .expander .exphead{flex:0 0 auto;min-height:26px !important;height:28px;margin:0 0 4px !important;padding:2px 8px !important;box-sizing:border-box;font-size:12px;}
+body.land-mode .expander .exphead .eh-btn{font-size:10px;}
+body.land-mode .expander > .expandInner > .face{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:8px 10px !important;margin:0 !important;}
+body.land-mode .expander > .rscrew.anch{display:none !important;}
+/* compact transport bar */
+body.land-mode #mbar{height:46px !important;max-width:none !important;box-sizing:border-box;padding:4px 10px !important;gap:6px !important;border-radius:8px 8px 0 0 !important;}
+body.land-mode #mbar .mb-btn{min-height:34px !important;height:36px;font-size:12px !important;flex:0 1 150px !important;}
+body.land-mode #mbar #mbStop{flex:0 0 44px !important;}
+body.land-mode #mbar #mbBpm{height:36px;margin-left:auto;}
+/* unit switch strip in the header */
+.landsw{display:none;}
+body.land-mode .landsw{display:flex;gap:4px;margin-left:auto;margin-right:8px;align-items:center;}
+.landsw button{appearance:none;border:1px solid rgba(0,0,0,.45);border-radius:9px;padding:2px 7px;font:800 9px/1.3 "Courier New",monospace;letter-spacing:.4px;background:rgba(0,0,0,.28);color:inherit;cursor:pointer;white-space:nowrap;}
+.landsw button.on{background:rgba(255,255,255,.85);color:#111;border-color:#fff;}
+/* shared 2-column face grid */
+body.land-mode .expander .face{display:grid !important;column-gap:10px;row-gap:5px;align-content:start;}
+body.land-mode .expander .face > *{min-width:0;margin-top:0 !important;margin-bottom:0 !important;}
+/* NPC-27: controls left, pads right */
+body.land-mode #view-mpc .face{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto auto auto auto minmax(0,1fr);height:100%;align-content:stretch;}
+body.land-mode #view-mpc .lcd{grid-column:1;grid-row:1;padding:5px 8px !important;}
+body.land-mode #view-mpc .transport{grid-column:1;grid-row:2;gap:5px;}
+body.land-mode #view-mpc .transport .bigbtn,body.land-mode #view-mpc .transport .hb{min-height:32px !important;padding:4px 6px !important;}
+body.land-mode #view-mpc .presets{grid-column:1;grid-row:3;gap:4px;}
+body.land-mode #view-mpc .presets .hb{min-height:28px !important;padding:3px 4px !important;font-size:10px !important;}
+body.land-mode #view-mpc .knobs{grid-column:1;grid-row:4;padding:5px 8px !important;gap:4px 10px;}
+body.land-mode #view-mpc .section{grid-column:1;grid-row:5;padding:5px 8px !important;overflow:hidden;}
+body.land-mode #view-mpc .section h2{margin:0 0 4px !important;font-size:10px !important;}
+body.land-mode #view-mpc .steps .step,body.land-mode #view-mpc .step{min-height:22px !important;height:24px;}
+body.land-mode #view-mpc .section .row2{margin-top:4px !important;}
+body.land-mode #view-mpc .section .hb{min-height:26px !important;padding:3px 5px !important;font-size:9.5px !important;}
+body.land-mode #view-mpc .padbay{grid-column:2;grid-row:1 / -1;padding:6px !important;display:flex;}
+body.land-mode #view-mpc .pads{flex:1 1 auto;width:100%;height:100%;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px !important;}
+body.land-mode #view-mpc .pad{aspect-ratio:auto !important;min-height:0 !important;height:auto !important;}
+/* 808S: controls left, pads right */
+body.land-mode #view-bass .face{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto auto auto minmax(0,1fr);height:100%;align-content:stretch;}
+body.land-mode #view-bass .brandrow{grid-column:1;grid-row:1;padding:0 6px 2px !important;}
+body.land-mode #view-bass .bass-modes{grid-column:1;grid-row:2;gap:4px !important;}
+body.land-mode #view-bass .bass-mbtn{min-height:28px !important;padding:4px 6px !important;font-size:10px !important;}
+body.land-mode #view-bass .face > div[style*="justify-content"]{grid-column:1;grid-row:3;margin:0 !important;flex-wrap:wrap;}
+body.land-mode #view-bass .bass-knobs{grid-column:1;grid-row:4;gap:4px 8px !important;}
+body.land-mode #view-bass .bass-knobs + .bass-knobs{grid-row:5;align-content:start;}
+body.land-mode #view-bass .kbox{padding:4px 6px !important;}
+body.land-mode #view-bass .kbox label{font-size:9px !important;margin-bottom:2px !important;}
+body.land-mode #bassKeys{grid-column:2;grid-row:1 / -1;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px !important;height:100%;}
+body.land-mode #bassKeys .bkey{height:auto !important;min-height:0 !important;}
+/* Sero Slicer: waveform + controls left, slice pads right */
+body.land-mode #view-soul .face{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto minmax(60px,1fr) auto auto auto auto;height:100%;align-content:stretch;}
+body.land-mode #view-soul .brandrow{display:none !important;}
+body.land-mode #view-soul .seroSelRow{grid-column:1;grid-row:1;}
+body.land-mode #view-soul .seroSelRow select{min-height:30px !important;font-size:11px !important;}
+body.land-mode #view-soul .seroLoadRow{grid-column:1;grid-row:2;}
+body.land-mode #view-soul .seroLoadRow .pb{min-height:30px !important;padding:3px 6px !important;font-size:10px !important;}
+body.land-mode #view-soul .wavebox{grid-column:1;grid-row:3;min-height:60px;}
+body.land-mode #view-soul .wavebox canvas{height:100% !important;width:100% !important;display:block;}
+body.land-mode #view-soul .seroInfo{grid-column:1;grid-row:4;font-size:10px !important;}
+body.land-mode #view-soul .modeRow{grid-column:1;grid-row:5;margin:0 !important;}
+body.land-mode #view-soul .modeRow button{min-height:26px !important;padding:2px 10px !important;}
+body.land-mode #view-soul .seroCtl{grid-column:1;grid-row:6;padding:4px 6px !important;gap:6px;}
+body.land-mode #view-soul .seroCtl label{font-size:9px !important;}
+body.land-mode #view-soul .seroBtns{grid-column:1;grid-row:7;gap:4px;}
+body.land-mode #view-soul .seroBtns .pb{min-height:28px !important;padding:3px 5px !important;font-size:9.5px !important;}
+body.land-mode #view-soul #soulStatus{grid-column:1 / -1;grid-row:8;font-size:9px !important;padding:2px 4px !important;}
+body.land-mode #slicePads{grid-column:2;grid-row:1 / 8;grid-template-rows:repeat(2,minmax(0,1fr));gap:7px !important;padding:7px !important;align-self:stretch;min-height:0;max-height:100%;box-sizing:border-box;}
+body.land-mode #view-soul .face{overflow-y:auto;}
+body.land-mode #slicePads .spad{min-height:0 !important;height:auto !important;}
+body.land-mode #view-soul .keysWrap{grid-column:2;grid-row:1 / 8;}
+/* Mixquencer: strips left, sequencer drawer right */
+body.land-mode #view-mixer .face{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr) auto;height:100%;align-content:stretch;}
+body.land-mode #view-mixer .livemeter{grid-column:1;grid-row:1;padding:3px 6px !important;}
+body.land-mode #view-mixer .mxgrid{grid-column:1;grid-row:2;gap:4px !important;align-content:stretch;grid-auto-rows:minmax(0,1fr);display:grid !important;}
+body.land-mode #view-mixer .mxch{padding:3px 6px !important;grid-template-columns:74px 1fr 36px auto !important;gap:5px !important;}
+body.land-mode #view-mixer .mxch .mxname{font-size:10px !important;}
+body.land-mode #view-mixer .mxch .hb{min-height:24px !important;padding:2px 6px !important;font-size:9px !important;}
+body.land-mode #view-mixer #mxStatus{grid-column:1;grid-row:3;font-size:8.5px !important;padding:2px 4px !important;}
+body.land-mode #view-mixer #masterSeq.open{grid-column:2;grid-row:1 / -1;display:flex !important;flex-direction:column;justify-content:flex-start;overflow-y:auto;}
+body.land-mode #view-mixer #mxSeqHint{grid-column:2;grid-row:1 / -1;display:flex;align-items:center;justify-content:center;border:1px dashed #8a94a0;border-radius:6px;padding:10px;font-size:11px !important;background:rgba(255,255,255,.35);}
+body.land-mode #view-mixer #mxSeqHint[style*="none"]{display:none !important;}
+body.land-mode #view-mixer #masterSeq .mseq-lane{grid-template-columns:44px 1fr;}
+body.land-mode #view-mixer #masterSeq .mseq-c{height:30px !important;}
+/* FX & GRIT and MIC: controls left, pads right */
+body.land-mode #view-fx .face,body.land-mode #view-mic .face{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-content:start;}
+body.land-mode #view-fx .face > *:not(.mach-pads):not(.screw),body.land-mode #view-mic .face > *:not(.mach-pads):not(.screw){grid-column:1;}
+body.land-mode #view-fx .face,body.land-mode #view-mic .face{height:100%;}
+body.land-mode #view-fx .mach-pads,body.land-mode #view-mic .mach-pads{grid-column:2;grid-row:1 / -1;height:100%;max-height:100%;grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:repeat(2,minmax(0,1fr));align-self:stretch;gap:8px !important;min-height:0 !important;box-sizing:border-box;}
+body.land-mode .mach-pads .mpad{height:auto !important;min-height:0 !important;}
+body.land-mode #view-fx .fxctl,body.land-mode #view-mic .fxctl{padding:5px 7px !important;margin-bottom:5px !important;}
+body.land-mode #view-fx .section,body.land-mode #view-mic .section{padding:6px 7px !important;}
+body.land-mode #view-mpc .knobs{padding:3px 8px !important;}
+body.land-mode #view-mpc .knob label{font-size:9px !important;margin-bottom:1px !important;}
+body.land-mode #view-mpc .section .steps{gap:3px !important;}
+/* TDGS-17 landscape fit fixes */
+body.land-mode #slicePads{height:calc(100vh - 98px) !important;max-height:calc(100vh - 98px) !important;align-self:start !important;}
+body.land-mode #slicePads .spad{aspect-ratio:auto !important;height:100% !important;align-self:stretch;}
+body.land-mode #view-soul .seroBtns .pb{min-height:24px !important;}
+body.land-mode #view-soul #soulStatus{display:none !important;}
+body.land-mode #view-fx .mach-pads,body.land-mode #view-mic .mach-pads{height:calc(100vh - 98px) !important;max-height:calc(100vh - 98px) !important;align-self:start !important;}
+body.land-mode .mach-pads .mpad{aspect-ratio:auto !important;height:100% !important;}
+/* TDGS-17 FX/MIC landscape: pad column pinned right, controls flow left */
+body.land-mode #view-fx .face,body.land-mode #view-mic .face{display:block !important;position:relative;}
+body.land-mode #view-fx .face > *:not(.mach-pads):not(.screw),body.land-mode #view-mic .face > *:not(.mach-pads):not(.screw){width:56%;box-sizing:border-box;margin-bottom:6px !important;}
+body.land-mode #view-fx .mach-pads,body.land-mode #view-mic .mach-pads{position:absolute !important;right:10px;top:8px;bottom:8px;width:calc(44% - 20px);height:auto !important;max-height:none !important;margin:0 !important;}
+body.land-mode #view-fx .mach-pads,body.land-mode #view-mic .mach-pads{height:calc(100% - 16px) !important;max-height:none !important;}
+/* TDGS-17 NPC-27 landscape: keep the 16-step row visible on short screens */
+body.land-mode #view-mpc .section{overflow:visible !important;}
+@media (max-height:375px){
+ body.land-mode #view-mpc .lcd{padding:3px 8px !important;}
+ body.land-mode #view-mpc .transport .bigbtn,body.land-mode #view-mpc .transport .hb{min-height:28px !important;}
+ body.land-mode #view-mpc .presets .hb{min-height:24px !important;}
+ body.land-mode #view-mpc .knobs{padding:2px 8px !important;gap:2px 10px !important;}
+ body.land-mode #view-mpc .section h2{margin:0 0 2px !important;}
+ body.land-mode #view-mpc .steps .step,body.land-mode #view-mpc .step{min-height:18px !important;height:18px;}
+ body.land-mode #view-mpc .section .row2{display:none !important;}
+}
+
+/* V6 batch: alternate skin pills keep the matched faceplates, with a subtle skin tint on top */
+body:not(.skin-v5) .unit{padding:0!important;margin:0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-radius:2px;overflow:visible;cursor:pointer;}
+body:not(.skin-v5) .unit>*:not(.v5art):not(.openbadge):not(.rscrew){display:none!important;}
+body:not(.skin-v5) .unit>.openbadge{display:block!important;position:absolute;}
+body:not(.skin-v5) .unit>.rscrew.anch{display:block!important;}
+body:not(.skin-v5) .unit .v5art{display:block!important;width:100%;height:auto;position:relative;z-index:1;-webkit-user-drag:none;user-select:none;pointer-events:none;border-radius:2px;}
+body:not(.skin-v5) .unit::after{display:none!important;}
+body:not(.skin-v5) .unit::before{z-index:2!important;background-image:none!important;border-radius:2px;pointer-events:none;}
+body.skin-metal .unit::before{background:linear-gradient(180deg,rgba(215,222,232,.22),rgba(30,34,40,.30))!important;mix-blend-mode:hard-light;opacity:.55!important;}
+body.skin-metal .unit .v5art{filter:saturate(.38) contrast(1.08) brightness(.98);}
+body.skin-purple .unit::before{background:linear-gradient(135deg,rgba(165,70,255,.32),rgba(55,15,95,.36))!important;mix-blend-mode:color;opacity:.75!important;}
+body.skin-purple .unit .v5art{filter:contrast(1.06) brightness(.94) saturate(1.12);}
+body.skin-wood .unit::before{background:linear-gradient(135deg,rgba(185,112,48,.34),rgba(78,42,16,.38))!important;mix-blend-mode:color;opacity:.72!important;}
+body.skin-wood .unit .v5art{filter:sepia(.38) contrast(1.05) brightness(.95);}
+body.skin-ufo .unit::before{background:linear-gradient(135deg,rgba(80,255,170,.24),rgba(130,75,255,.28))!important;mix-blend-mode:color;opacity:.72!important;}
+body.skin-ufo .unit .v5art{filter:contrast(1.12) saturate(1.22) brightness(.96);}
+/* V6 batch: Mixquencer footer caption clears both bottom anchored screws */
+#view-mixer #mxStatus{padding:2px 26px 8px !important;box-sizing:border-box;}
+/* TDGS-17 NPC-27 landscape: 16-step row as one line of 16 so it fits without clipping */
+body.land-mode #view-mpc .steps{grid-template-columns:repeat(16,minmax(0,1fr)) !important;gap:2px !important;}
+body.land-mode #view-mpc .steps .step,body.land-mode #view-mpc .step{height:22px !important;min-height:22px !important;font-size:8px !important;}
+body.land-mode #view-mpc .section .row2 .hb{min-height:22px !important;}
+@media (max-height:375px){body.land-mode #view-mpc .section .row2{display:grid !important;margin-top:3px !important;} body.land-mode #view-mpc .steps .step,body.land-mode #view-mpc .step{height:18px !important;min-height:18px !important;}}
+body.land-mode #view-mpc .section .row2{display:none !important;}
 </style>
 </head>
 <body class="skin-v5">
@@ -875,7 +1026,7 @@ body.skin-v5 .unit>.rscrew.anch{display:block!important;}
 
     <!-- ======== RACK HOME ======== -->
     <div class="view show" id="view-rack" data-view="rack">
-      <div class="rackhead" id="mbFlip" role="button" tabindex="0" title="Tap for Routing (Tab)" style="position:relative;padding:0;margin:0 0 4px;border:0;background:transparent;cursor:pointer"><img src="skins/v8-header.jpg" alt="RAW RACK STUDIOS" draggable="false" style="width:100%;display:block;border-radius:3px"><svg aria-hidden="true" viewBox="0 0 44 22" style="position:absolute;left:22px;top:50%;transform:translateY(-50%);width:36px;height:18px;pointer-events:none;filter:drop-shadow(0 0 4px rgba(110,230,255,.55))"><circle cx="6" cy="11" r="4" fill="#10151c" stroke="#8ce8ff" stroke-width="1.8"/><path d="M10 11 C18 11, 18 4, 27 4 C33 4, 34 17, 41 17" fill="none" stroke="#8ce8ff" stroke-width="2" stroke-linecap="round"/><path d="M10 11 C17 11, 19 18, 28 18 C34 18, 35 6, 41 6" fill="none" stroke="#ffaa33" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg><svg aria-hidden="true" viewBox="0 0 44 22" style="position:absolute;right:22px;top:50%;transform:translateY(-50%) scaleX(-1);width:36px;height:18px;pointer-events:none;filter:drop-shadow(0 0 4px rgba(110,230,255,.55))"><circle cx="6" cy="11" r="4" fill="#10151c" stroke="#8ce8ff" stroke-width="1.8"/><path d="M10 11 C18 11, 18 4, 27 4 C33 4, 34 17, 41 17" fill="none" stroke="#8ce8ff" stroke-width="2" stroke-linecap="round"/><path d="M10 11 C17 11, 19 18, 28 18 C34 18, 35 6, 41 6" fill="none" stroke="#ffaa33" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg></div>
+      <div class="rackhead" id="mbFlip" role="button" tabindex="0" title="Tap for Routing (Tab)" style="position:relative;padding:0;margin:0 0 4px;border:0;background:transparent;cursor:pointer"><img src="skins/v8-header.jpg" alt="RAW RACK STUDIOS" draggable="false" style="width:100%;display:block;border-radius:3px"></div>
       
 
       <div class="unit u-gun v6unit" data-zoom="mixer" id="unit-mixer">
@@ -1064,8 +1215,8 @@ body.skin-v5 .unit>.rscrew.anch{display:block!important;}
         </div>
         <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin:6px 0">
           <div style="display:flex;gap:5px">
-            <button class="bass-mbtn on" id="bOct1" style="padding:6px 10px">OCT 1 (SUB)</button>
-            <button class="bass-mbtn" id="bOct2" class="on" style="padding:6px 10px">OCT 2 (BASS)</button>
+            <button class="bass-mbtn" id="bOct1" style="padding:6px 10px">OCT 1 (SUB)</button>
+            <button class="bass-mbtn on" id="bOct2" style="padding:6px 10px">OCT 2 (BASS)</button>
           </div>
           <div style="display:flex;gap:5px">
             <button class="bass-mbtn" id="bPatLoad" style="padding:6px 10px">808 GROOVE</button>
@@ -1227,7 +1378,7 @@ body.skin-v5 .unit>.rscrew.anch{display:block!important;}
         <svg id="cableSvg"></svg>
 
         <div class="rb-unit" style="--accent:#e6ebf2">
-          <div class="rb-top"><span class="rb-title">1. MIXQUENCER &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i><i></i></div><span class="rb-serial">MAIN BUS &middot; 4-CH</span></div>
+          <div class="rb-top"><span class="rb-title">1. MIXQUENCER &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i><i></i></div><span class="rb-serial" style="white-space:nowrap">MAIN BUS &middot; 5-CH</span></div>
           <div class="rb-jacks">
             <div class="rb-grp">
               <div class="jack in" data-jack="mix-ch1"><div class="jack-hole"></div><span>CH 1 IN<br>(NPC)</span></div>
@@ -2077,7 +2228,7 @@ function seroPlay(k,extraSemis,whole,whenArg){
 }
 var sliceTimers=[];
 function highlightSlice(k,dur){
-  document.querySelectorAll("#slicePads .spad").forEach(function(el,i){el.classList.toggle("sel",i===k);});
+  document.querySelectorAll("#slicePads .spad").forEach(function(el){el.classList.toggle("sel",(+el.dataset.k)===k);});
   var sp=document.querySelector('#slicePads .spad[data-k="'+k+'"]');
   if(sp){sp.classList.add("hit");clearTimeout(sp._t);sp._t=setTimeout(function(){sp.classList.remove("hit");},Math.min(600,Math.max(140,dur*1000)));}
   document.querySelectorAll("#rMiniSlices i").forEach(function(el,i){el.classList.toggle("on",i===k);clearTimeout(el._t);if(i===k)el._t=setTimeout(function(){el.classList.remove("on");},Math.min(800,Math.max(160,dur*1000)));});
@@ -2209,13 +2360,13 @@ function buildSero(){
     seroPlay(k);
   });
   var sp=$("slicePads");
-  for(var k=0;k<NSL;k++){(function(k){
+  [4,5,6,7,0,1,2,3].forEach(function(k){if(k>=NSL)return;(function(k){
     var el=document.createElement("div");el.className="spad";el.dataset.k=k;
     el.innerHTML='<span class="led"></span><span>S'+(k+1)+'</span>';
     el.addEventListener("pointerdown",function(e){e.preventDefault();shock(el);if(!SERO.buf){seroStatus("No sample yet. Choose a loop, load a file, or record from the mic.","err");return;}SERO.slice=k;seroPlay(k);});
     el.addEventListener("contextmenu",function(e){e.preventDefault();});
     sp.appendChild(el);
-  })(k);}
+  })(k);});
   // keyboard
   var kb=$("kbd");
   var whites=[[0,"C"],[2,"D"],[4,"E"],[5,"F"],[7,"G"],[9,"A"],[11,"B"],[12,"C"]];
@@ -2968,7 +3119,8 @@ window.MPCTest={
 
   var keysEl = $("bassKeys");
   if(keysEl){
-    NAMES.forEach(function(nm, i){
+    [12,13,14,15,8,9,10,11,4,5,6,7,0,1,2,3].forEach(function(i){
+      var nm = NAMES[i];
       var b = document.createElement("button");
       b.className = "bkey" + (ISBLK[i]?" blk":"");
       b.innerHTML = '<small>PAD ' + (i+1) + '</small><span>' + noteName(i) + '</span><i class="bled"></i>';
@@ -3014,7 +3166,7 @@ window.MPCTest={
       playBass(bSelSemi);
     });
   });
-  function refreshBassPads(){document.querySelectorAll("#bassKeys .bkey").forEach(function(el,idx){var sp=el.querySelector("span");if(sp)sp.textContent=noteName(idx);});}
+  function refreshBassPads(){document.querySelectorAll("#bassKeys .bkey").forEach(function(el){var sp=el.querySelector("span");if(sp)sp.textContent=noteName(+el.getAttribute("data-semi"));});}
   if($("bOct1")) $("bOct1").addEventListener("click", function(){bOct=1;$("bOct1").classList.add("on");$("bOct2").classList.remove("on");refreshBassPads();renderBassSeq();playBass(bSelSemi);});
   if($("bOct2")) $("bOct2").addEventListener("click", function(){bOct=2;$("bOct2").classList.add("on");$("bOct1").classList.remove("on");refreshBassPads();renderBassSeq();playBass(bSelSemi);});
   if($("bPatLoad")) $("bPatLoad").addEventListener("click", function(){bSteps=[0,-1,-1,-1,-1,-1,0,-1,-1,-1,7,-1,-1,-1,10,-1];renderBassSeq();});
@@ -3524,5 +3676,94 @@ window.MPCTest={
 })();
 </script>
 
+
+<script>
+/* TDGS-17: phone landscape active-machine mode */
+(function(){
+  var KEYS=["mixer","soul","mpc","bass","fx","mic"];
+  var NAMES={mixer:"MIXQ",soul:"SERO",mpc:"NPC-27",bass:"808S",fx:"FX",mic:"MIC"};
+  var mq=window.matchMedia("(orientation: landscape) and (max-height: 540px)");
+  var lastActiveUnit=null, preLandOpen=null, landKey=null, inLand=false, openedByLand=null;
+  function unitOf(t){
+    if(!t||!t.closest) return null;
+    for(var i=0;i<KEYS.length;i++){ if(t.closest("#unit-"+KEYS[i])||t.closest("#view-"+KEYS[i])) return "unit-"+KEYS[i]; }
+    return null;
+  }
+  ["pointerover","pointerdown","click","focusin"].forEach(function(ev){
+    document.addEventListener(ev,function(e){ var u=unitOf(e.target); if(u) lastActiveUnit=u; },true);
+  });
+  function isOpen(k){ var ex=document.getElementById("view-"+k); return !!ex && ex.classList.contains("open"); }
+  function openKeys(){ return KEYS.filter(isOpen); }
+  function pick(){
+    var open=openKeys();
+    if(open.length){
+      if(lastActiveUnit && open.indexOf(lastActiveUnit.slice(5))>=0) return lastActiveUnit.slice(5);
+      return open[0];
+    }
+    if(lastActiveUnit) return lastActiveUnit.slice(5);
+    return "mpc";
+  }
+  function ensureOpen(k){
+    var ex=document.getElementById("view-"+k), un=document.getElementById("unit-"+k);
+    if(!ex||!un) return;
+    if(!ex.classList.contains("open")){ ex.classList.add("open"); un.classList.add("acc-open"); openedByLand=k; }
+    if(k==="soul") setTimeout(function(){ try{ window.dispatchEvent(new Event("resize")); }catch(e){} },60);
+  }
+  function buildSwitch(){
+    KEYS.forEach(function(k){
+      var h=document.querySelector("#view-"+k+" .exphead"); if(!h||h.querySelector(".landsw")) return;
+      var s=document.createElement("span"); s.className="landsw"; s.setAttribute("role","group"); s.setAttribute("aria-label","Switch machine");
+      KEYS.forEach(function(j){
+        var b=document.createElement("button"); b.type="button"; b.textContent=NAMES[j]; b.dataset.landGo=j;
+        b.addEventListener("click",function(e){ e.stopPropagation(); e.preventDefault(); if(!inLand) return; landKey=j; lastActiveUnit="unit-"+j; ensureOpen(j); apply(); });
+        s.appendChild(b);
+      });
+      var btn=h.querySelector(".eh-btn"); if(btn) h.insertBefore(s,btn); else h.appendChild(s);
+    });
+  }
+  function apply(){
+    document.body.classList.add("land-mode");
+    document.body.setAttribute("data-land-unit","unit-"+landKey);
+    document.querySelectorAll(".landsw button").forEach(function(b){ b.classList.toggle("on", b.dataset.landGo===landKey); });
+    try{ window.scrollTo(0,0); }catch(e){}
+  }
+  function flipped(){ return document.body.classList.contains("rack-flipped"); }
+  function enter(){
+    if(inLand) return;
+    buildSwitch();
+    preLandOpen=openKeys();
+    landKey=pick();
+    inLand=true; openedByLand=null;
+    ensureOpen(landKey);
+    apply();
+  }
+  function leave(){
+    if(!inLand) return;
+    inLand=false;
+    document.body.classList.remove("land-mode");
+    document.body.removeAttribute("data-land-unit");
+    var want=preLandOpen||[];
+    KEYS.forEach(function(k){
+      var ex=document.getElementById("view-"+k), un=document.getElementById("unit-"+k);
+      if(!ex||!un) return;
+      var should=want.indexOf(k)>=0, now=ex.classList.contains("open");
+      if(should&&!now){ ex.classList.add("open"); un.classList.add("acc-open"); }
+      if(!should&&now){ ex.classList.remove("open","folding","unfold"); un.classList.remove("acc-open"); }
+    });
+    preLandOpen=null; landKey=null; openedByLand=null;
+    setTimeout(function(){ try{ window.dispatchEvent(new Event("resize")); }catch(e){} },60);
+  }
+  function sync(){
+    var want=mq.matches && !flipped();
+    if(want && !inLand) enter();
+    else if(!want && inLand) leave();
+  }
+  if(mq.addEventListener) mq.addEventListener("change",sync); else if(mq.addListener) mq.addListener(sync);
+  window.addEventListener("resize",sync);
+  window.addEventListener("orientationchange",function(){ setTimeout(sync,80); });
+  if(window.MutationObserver) new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",sync); else sync();
+})();
+</script>
 </body>
 </html>
