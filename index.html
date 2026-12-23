@@ -802,6 +802,14 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
 .pad{min-width:0!important;width:100%!important;box-sizing:border-box!important;padding:6px 5px!important;}
 .pad .nm{font-size:9.5px!important;letter-spacing:-0.2px;}
 #view-mpc .padbay{overflow:hidden!important;box-sizing:border-box!important;}
+.rail{flex:0 0 18px!important;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,rgba(0,0,0,.04) 1px 2px),
+  linear-gradient(90deg,#646970 0%,#b8bdc4 18%,#dfe3e8 42%,#aeb3ba 72%,#767b82 92%,#4b4f54 100%)!important;
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(0,0,0,.55)!important;}
+.rail::before{content:""!important;position:absolute!important;inset:0!important;
+  background-image:radial-gradient(circle at 50% 50%,#07080a 0 3.0px,#1a1c1f 3.2px 3.7px,#5f646b 3.9px 4.3px,rgba(255,255,255,.32) 4.5px 5.0px,transparent 5.2px)!important;
+  background-size:18px 24px!important;background-position:0 6px!important;background-repeat:repeat-y!important;}
+@media (max-width:360px){.rail{flex-basis:14px!important}.rail::before{background-size:14px 20px!important;}}
 </style>
 </head>
 <body class="skin-v5">
