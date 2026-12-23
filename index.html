@@ -792,6 +792,16 @@ body.rack-unflipping #view-rack{animation:rackFlipIn .42s cubic-bezier(.22,.85,.
 .mseq-lbl.fxv{color:#ffb35c;}
 .mseq-c.fxv.on{background:linear-gradient(180deg,#ff9e3d,#b8530a);color:#1a0800;border-color:#ffd099;box-shadow:0 0 6px rgba(255,158,61,.55);}
 
+/* Reliable non-clipping accordion + NPC-27 4x4 pad overflow fix */
+.expander{display:none!important;perspective:none!important;transition:none!important;grid-template-rows:none!important;}
+.expander.open{display:block!important;}
+.expander>.expandInner{overflow:visible!important;min-height:auto!important;}
+.expander.open.unfold .face,.expander.folding .face,.expander.open.unfold .exphead{animation:none!important;}
+.expander .face{transform:none!important;opacity:1!important;filter:none!important;}
+.pads{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+.pad{min-width:0!important;width:100%!important;box-sizing:border-box!important;padding:6px 5px!important;}
+.pad .nm{font-size:9.5px!important;letter-spacing:-0.2px;}
+#view-mpc .padbay{overflow:hidden!important;box-sizing:border-box!important;}
 </style>
 </head>
 <body class="skin-v5">
@@ -2425,7 +2435,7 @@ function closeUnit(v){
   ex.classList.remove("unfold");
   servoSound(false,v);
   var fin=function(){ex.classList.remove("open","folding");un.classList.remove("acc-open");};
-  if(reduced){fin();return;}
+  fin();return;
   ex.classList.add("folding");
   clearTimeout(ex._foldT);
   ex._foldT=setTimeout(function(){ex.classList.remove("folding");ex.classList.remove("open");setTimeout(function(){un.classList.remove("acc-open");},480);},400);
@@ -2742,6 +2752,7 @@ function syncSeroMiniKnobs(){
 }
 
 buildPads();buildSteps();buildLists();buildSero();buildRackExtras();loadPreset("boombap");renderPads();renderSelection();updateTransport();renderFxUI();drawWave();
+(function(){var u=$("unit-mpc"),ex=$("view-mpc");if(u&&ex){u.classList.add("acc-open");ex.classList.add("open");}})();
 
 window.MPCTest={
   detectPitch:detectPitch,autoTuneChannels:autoTuneChannels,autoTuneBuffer:autoTuneBuffer,medianPitch:medianPitch,
