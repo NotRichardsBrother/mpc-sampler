@@ -5508,14 +5508,16 @@ window.MPCTest={
     });
   }
 
-  // Auto-preload last saved beat if present in localStorage
-  try{
-    var last = localStorage.getItem(LS_LAST);
-    if(last){
-      var found = getSavedList().find(function(x){ return x.name === last; });
-      if(found) applyRackSetup(found);
-    }
-  }catch(e){}
+  // Startup beat preload runs at end of IIFE after all machine APIs initialize
+  function bootLastSavedBeat(){
+    try{
+      var last = localStorage.getItem(LS_LAST);
+      if(last){
+        var found = getSavedList().find(function(x){ return x.name === last; });
+        if(found) applyRackSetup(found);
+      }
+    }catch(e){}
+  }
 
   window.__saveRackAPI = { capture: captureRackSetup, apply: applyRackSetup, getSavedList: getSavedList };
 
@@ -6542,6 +6544,38 @@ window.MPCTest={
     setTimeout(function(){ playRawRackIntro(false); }, 120);
   }
 })();
+
+  // Auto-preload beat from ?beat=<slug> URL param (overrides LS_LAST), or fall back to LS_LAST
+  (function bootUrlBeat(){
+    var rawSlug = null;
+    try{
+      rawSlug = new URLSearchParams(window.location.search).get("beat");
+    }catch(e){}
+    if(rawSlug && /^[a-z0-9_-]+$/i.test(rawSlug)){
+      fetch("beats/" + rawSlug + ".json", { cache: "no-store" })
+        .then(function(res){
+          if(!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function(obj){
+          if(!obj || typeof obj !== "object" || !applyRackSetup(obj)){
+            throw new Error("Invalid beat payload");
+          }
+          window.__urlBeatLoaded = {
+            slug: rawSlug,
+            name: obj.name || rawSlug,
+            bpm: obj.bpm,
+            swing: obj.swing,
+            totalBars: obj.totalBars
+          };
+        })
+        .catch(function(){
+          bootLastSavedBeat();
+        });
+    } else {
+      bootLastSavedBeat();
+    }
+  })();
 
 })();
 
