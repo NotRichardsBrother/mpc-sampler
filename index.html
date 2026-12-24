@@ -2322,6 +2322,345 @@ body.land-mode #view-mixer .face .mxvmeter{
 #view-mixer .face .mxvmeter i.g.pk{background:linear-gradient(180deg,#bbf7d0,#22c55e);box-shadow:0 0 5px rgba(34,197,94,.85);}
 #view-mixer .face .mxvmeter i.y.pk{background:linear-gradient(180deg,#fef08a,#eab308);box-shadow:0 0 5px rgba(234,179,8,.85);}
 #view-mixer .face .mxvmeter i.r.pk{background:linear-gradient(180deg,#fecaca,#ef4444);box-shadow:0 0 6px rgba(239,68,68,.9);}
+
+/* === RAWRAX v2.5: SKINS DROPDOWN + FULL-SURFACE THEMING + BURNT SMOKE === */
+.omod-skin-select-wrap{position:relative;margin-top:6px;}
+.omod-skin-select-wrap::after{content:"\25BE";position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:#8ce8ff;font-size:13px;font-weight:900;}
+.omod-skin-select{
+  width:100%;appearance:none;-webkit-appearance:none;
+  padding:10px 34px 10px 12px;border-radius:7px;
+  border:1.5px solid #4fa3d9;
+  background:linear-gradient(180deg,#252e3a,#151b23);
+  color:#eef6ff;font:900 12px/1.2 "Courier New",monospace;letter-spacing:.8px;
+  cursor:pointer;outline:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 8px rgba(0,0,0,.45);
+}
+.omod-skin-select:focus{border-color:#7dd3fc;box-shadow:0 0 0 2px rgba(125,211,252,.28);}
+.omod-skin-select option{background:#151a22;color:#eef6ff;font-weight:700;}
+
+#burntSmokeCanvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:9990;display:none;
+}
+
+/* ---------- SKIN: WOOD (Pure Rich Wood, Zero Gold) ---------- */
+body[data-skin="wood"],html[data-skin="wood"]{background:#120b06 !important;}
+body[data-skin="wood"] #app{background:linear-gradient(90deg,#180e08,#28180d 50%,#180e08) !important;}
+body[data-skin="wood"] .rail{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,220,175,.045) 0 1px,rgba(22,10,3,.12) 1px 3px),
+    repeating-linear-gradient(90deg,rgba(255,210,160,.04) 0 2px,rgba(20,9,2,.10) 2px 5px),
+    linear-gradient(90deg,#241308 0%,#532f16 18%,#754524 44%,#85502b 52%,#5a3419 76%,#291609 100%) !important;
+  box-shadow:inset 1px 0 0 rgba(214,158,104,.28),inset -1px 0 0 rgba(18,8,2,.82),0 0 6px rgba(0,0,0,.6) !important;
+}
+body[data-skin="wood"] .rail::before{
+  background-image:radial-gradient(circle at 50% 50%,#090502 0 3.0px,#1e1007 3.2px 3.7px,#4f2d15 3.9px 4.3px,rgba(210,152,98,.26) 4.5px 5.0px,transparent 5.2px) !important;
+}
+body[data-skin="wood"] .rscrew.anch,body[data-skin="wood"] .rail .rscrew{
+  background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2735%25%27 cy=%2730%25%27 r=%2768%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23c89b6c%27/%3E%3Cstop offset=%2728%25%27 stop-color=%27%237c4b27%27/%3E%3Cstop offset=%2765%25%27 stop-color=%27%234a2a13%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%231e1007%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711.2%27 fill=%27%231e1007%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279.8%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%278.4%27 fill=%27none%27 stroke=%27rgba(235%2C190%2C145%2C.36)%27 stroke-width=%27.7%27/%3E%3Cpath d=%27M10.4 6.4h3.2v4h4v3.2h-4v4h-3.2v-4h-4v-3.2h4z%27 fill=%27%23241307%27/%3E%3Cpath d=%27M11 7h2v4h4v2h-4v4h-2v-4h-4v-2h4z%27 fill=%27%23070709%27/%3E%3C/svg%3E") center/contain no-repeat !important;
+}
+body[data-skin="wood"] .expander .exphead{
+  background:repeating-linear-gradient(0deg,rgba(255,215,170,.04) 0 1px,rgba(15,7,2,.09) 1px 3px),linear-gradient(180deg,#5e361b 0%,#3f2310 62%,#281509 100%) !important;
+  color:#f7e8d6 !important;border:1px solid #7d4c29 !important;
+}
+body[data-skin="wood"] .expander .exphead .eh-name,body[data-skin="wood"] .expander .exphead .eh-t{color:#f7e8d6 !important;text-shadow:0 1px 2px rgba(0,0,0,.7) !important;}
+body[data-skin="wood"] .expander .exphead .eh-btn,body[data-skin="wood"] .expander .exphead .eh-c{background:rgba(24,12,5,.82) !important;color:#f7e8d6 !important;border-color:#8a552e !important;}
+body[data-skin="wood"] .expander .face,
+body[data-skin="wood"] #view-mixer .face,
+body[data-skin="wood"] #view-mpc .face,
+body[data-skin="wood"] #view-soul .face,
+body[data-skin="wood"] #view-bass .face,
+body[data-skin="wood"] #view-hihat .face,
+body[data-skin="wood"] #view-grain .face,
+body[data-skin="wood"] #view-fx .face,
+body[data-skin="wood"] #view-mic .face{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,220,175,.03) 0 1px,rgba(18,8,2,.08) 1px 3px),
+    linear-gradient(180deg,#3d2312 0%,#2b180c 58%,#1d1008 100%) !important;
+  color:#f5e6d3 !important;border:1px solid #6e4223 !important;
+  box-shadow:inset 0 1px 0 rgba(235,185,130,.16),0 6px 18px rgba(0,0,0,.6) !important;
+}
+body[data-skin="wood"] .expander .face label,
+body[data-skin="wood"] .expander .face .brandrow .bs,
+body[data-skin="wood"] .expander .face .status,
+body[data-skin="wood"] .expander .face .kval{color:#e6ccb0 !important;}
+body[data-skin="wood"] .expander .face .kbox,
+body[data-skin="wood"] .expander .face .box,
+body[data-skin="wood"] .expander .face .panel{background:rgba(16,8,3,.48) !important;border-color:rgba(168,108,62,.38) !important;}
+body[data-skin="wood"] #liveBar,body[data-skin="wood"] #mbar{
+  background:linear-gradient(180deg,#351f10,#1c1008) !important;border-top-color:#7c4c28 !important;
+}
+body[data-skin="wood"] #liveBar .lb-btn,body[data-skin="wood"] #liveBar #liveMixBtn{background:linear-gradient(180deg,#4c2c16,#2c180b) !important;border-color:#8a552e !important;color:#f7e8d6 !important;box-shadow:none !important;}
+body[data-skin="wood"] #liveBar #liveMixBtn.on{background:linear-gradient(180deg,#9a521f,#6c3712) !important;border-color:#e2a266 !important;color:#fff !important;box-shadow:0 0 10px rgba(217,119,6,.45) !important;}
+body[data-skin="wood"] #liveMixerDrawer{background:linear-gradient(180deg,#321d0f,#1b0f07) !important;border-color:#85512b !important;color:#f5e6d3 !important;}
+body[data-skin="wood"] #liveMixerDrawer .lmd-title{color:#f0c38e !important;}
+body[data-skin="wood"] #liveMixerDrawer .lmd-row{background:rgba(20,10,4,.56) !important;border-color:rgba(175,112,64,.32) !important;}
+body[data-skin="wood"] #rackBack .rb-head,body[data-skin="wood"] #rackBack .rb-unit{
+  background:repeating-linear-gradient(90deg,rgba(255,215,170,.025) 0 1px,transparent 1px 4px),linear-gradient(180deg,#3a2211 0%,#24140a 60%,#160c06 100%) !important;
+  border-color:#6d4223 !important;color:#f0dcc5 !important;
+}
+body[data-skin="wood"] #rackBack .rb-title{color:#faebd7 !important;}
+body[data-skin="wood"] #rackBack .rb-btn{background:linear-gradient(180deg,#4d2d16,#2b170b) !important;border-color:#8b562f !important;color:#f7e8d6 !important;}
+
+/* ---------- SKIN: BURNT (Charred Metal, Zero Gold) ---------- */
+body[data-skin="burnt"],html[data-skin="burnt"]{background:#090706 !important;}
+body[data-skin="burnt"] #app{background:linear-gradient(90deg,#0d0a09,#181210 50%,#0d0a09) !important;}
+body[data-skin="burnt"] .rail{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,140,80,.035) 0 1px,rgba(0,0,0,.22) 1px 3px),
+    linear-gradient(90deg,#0e0b0a 0%,#29201c 20%,#43352e 45%,#342822 66%,#1b1512 88%,#0a0807 100%) !important;
+  box-shadow:inset 1px 0 0 rgba(190,120,85,.2),inset -1px 0 0 rgba(0,0,0,.88),0 0 8px rgba(0,0,0,.75) !important;
+}
+body[data-skin="burnt"] .rail::before{
+  background-image:radial-gradient(circle at 50% 50%,#040303 0 3.0px,#15100e 3.2px 3.7px,#382a23 3.9px 4.3px,rgba(165,105,75,.22) 4.5px 5.0px,transparent 5.2px) !important;
+}
+body[data-skin="burnt"] .rscrew.anch,body[data-skin="burnt"] .rail .rscrew{
+  background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2735%25%27 cy=%2730%25%27 r=%2768%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23786c66%27/%3E%3Cstop offset=%2728%25%27 stop-color=%27%23463b35%27/%3E%3Cstop offset=%2765%25%27 stop-color=%27%23261f1c%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%230e0b0a%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711.2%27 fill=%27%230e0b0a%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279.8%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%278.4%27 fill=%27none%27 stroke=%27rgba(180%2C140%2C120%2C.26)%27 stroke-width=%27.7%27/%3E%3Cpath d=%27M10.4 6.4h3.2v4h4v3.2h-4v4h-3.2v-4h-4v-3.2h4z%27 fill=%27%23130f0d%27/%3E%3Cpath d=%27M11 7h2v4h4v2h-4v4h-2v-4h-4v-2h4z%27 fill=%27%23070709%27/%3E%3C/svg%3E") center/contain no-repeat !important;
+}
+body[data-skin="burnt"] .expander .exphead{
+  background:linear-gradient(180deg,#3a2821 0%,#241915 62%,#140e0c 100%) !important;
+  color:#f2e5dc !important;border:1px solid #663826 !important;
+}
+body[data-skin="burnt"] .expander .exphead .eh-name,body[data-skin="burnt"] .expander .exphead .eh-t{color:#f2e5dc !important;text-shadow:0 1px 2px rgba(0,0,0,.8) !important;}
+body[data-skin="burnt"] .expander .exphead .eh-btn,body[data-skin="burnt"] .expander .exphead .eh-c{background:rgba(16,10,8,.88) !important;color:#ffd4b8 !important;border-color:#7c3e26 !important;}
+body[data-skin="burnt"] .expander .face,
+body[data-skin="burnt"] #view-mixer .face,
+body[data-skin="burnt"] #view-mpc .face,
+body[data-skin="burnt"] #view-soul .face,
+body[data-skin="burnt"] #view-bass .face,
+body[data-skin="burnt"] #view-hihat .face,
+body[data-skin="burnt"] #view-grain .face,
+body[data-skin="burnt"] #view-fx .face,
+body[data-skin="burnt"] #view-mic .face{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,160,110,.025) 0 1px,rgba(0,0,0,.14) 1px 3px),
+    linear-gradient(180deg,#251d1a 0%,#181311 58%,#100c0b 100%) !important;
+  color:#efe3da !important;border:1px solid #593323 !important;
+  box-shadow:inset 0 1px 0 rgba(255,140,80,.1),0 6px 18px rgba(0,0,0,.72) !important;
+}
+body[data-skin="burnt"] .expander .face label,
+body[data-skin="burnt"] .expander .face .brandrow .bs,
+body[data-skin="burnt"] .expander .face .status,
+body[data-skin="burnt"] .expander .face .kval{color:#d9c4b6 !important;}
+body[data-skin="burnt"] .expander .face .kbox,
+body[data-skin="burnt"] .expander .face .box,
+body[data-skin="burnt"] .expander .face .panel{background:rgba(8,6,5,.58) !important;border-color:rgba(160,82,48,.34) !important;}
+body[data-skin="burnt"] #liveBar,body[data-skin="burnt"] #mbar{
+  background:linear-gradient(180deg,#241915,#100b09) !important;border-top-color:#6e3620 !important;
+}
+body[data-skin="burnt"] #liveBar .lb-btn,body[data-skin="burnt"] #liveBar #liveMixBtn{background:linear-gradient(180deg,#36251f,#1d1411) !important;border-color:#6b3925 !important;color:#f2e5dc !important;box-shadow:none !important;}
+body[data-skin="burnt"] #liveBar #liveMixBtn.on{background:linear-gradient(180deg,#c2410c,#7c2d12) !important;border-color:#fb923c !important;color:#fff !important;box-shadow:0 0 10px rgba(234,88,12,.55) !important;}
+body[data-skin="burnt"] #liveMixerDrawer{background:linear-gradient(180deg,#211714,#100b09) !important;border-color:#6e3722 !important;color:#f2e5dc !important;}
+body[data-skin="burnt"] #liveMixerDrawer .lmd-title{color:#fdba74 !important;}
+body[data-skin="burnt"] #liveMixerDrawer .lmd-row{background:rgba(12,8,7,.64) !important;border-color:rgba(154,74,42,.34) !important;}
+body[data-skin="burnt"] #rackBack .rb-head,body[data-skin="burnt"] #rackBack .rb-unit{
+  background:repeating-linear-gradient(90deg,rgba(255,140,80,.02) 0 1px,transparent 1px 4px),linear-gradient(180deg,#241b18 0%,#15100e 60%,#0c0908 100%) !important;
+  border-color:#593121 !important;color:#e6d5c8 !important;
+}
+body[data-skin="burnt"] #rackBack .rb-title{color:#f7e8dc !important;}
+body[data-skin="burnt"] #rackBack .rb-btn{background:linear-gradient(180deg,#38251e,#1c1310) !important;border-color:#783c24 !important;color:#f5e5d8 !important;}
+
+/* ---------- SKIN: NEON (key "alien" — Deep Obsidian Purple + Neon Cyan/Violet, Zero Gold) ---------- */
+body[data-skin="alien"],html[data-skin="alien"]{background:#06040f !important;}
+body[data-skin="alien"] #app{background:linear-gradient(90deg,#090617,#120b29 50%,#090617) !important;}
+body[data-skin="alien"] .rail{
+  background:
+    repeating-linear-gradient(0deg,rgba(56,239,255,.06) 0 1px,rgba(8,4,20,.16) 1px 3px),
+    linear-gradient(90deg,#120626 0%,#2d115c 20%,#581c87 46%,#3b136e 68%,#1a0836 90%,#0b0318 100%) !important;
+  box-shadow:inset 1px 0 0 rgba(56,239,255,.55),inset -1px 0 0 rgba(192,132,252,.55),0 0 12px rgba(139,92,246,.38) !important;
+}
+body[data-skin="alien"] .rail::before{
+  background-image:radial-gradient(circle at 50% 50%,#05020d 0 3.0px,#1a0a36 3.2px 3.7px,#6d28d9 3.9px 4.3px,rgba(56,239,255,.45) 4.5px 5.0px,transparent 5.2px) !important;
+}
+body[data-skin="alien"] .rscrew.anch,body[data-skin="alien"] .rail .rscrew{
+  background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2735%25%27 cy=%2730%25%27 r=%2768%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23e0f2fe%27/%3E%3Cstop offset=%2728%25%27 stop-color=%27%23a855f7%27/%3E%3Cstop offset=%2765%25%27 stop-color=%27%234c1d95%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%2314082b%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711.2%27 fill=%27%2314082b%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279.8%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%278.4%27 fill=%27none%27 stroke=%27rgba(56%2C239%2C255%2C.55)%27 stroke-width=%27.7%27/%3E%3Cpath d=%27M10.4 6.4h3.2v4h4v3.2h-4v4h-3.2v-4h-4v-3.2h4z%27 fill=%27%231e0a3c%27/%3E%3Cpath d=%27M11 7h2v4h4v2h-4v4h-2v-4h-4v-2h4z%27 fill=%27%23070709%27/%3E%3C/svg%3E") center/contain no-repeat !important;
+}
+body[data-skin="alien"] .expander .exphead{
+  background:linear-gradient(180deg,#2c1159 0%,#1a0a38 62%,#100624 100%) !important;
+  color:#ecfeff !important;border:1px solid #9333ea !important;
+  box-shadow:inset 0 1px 0 rgba(56,239,255,.32),0 0 10px rgba(147,51,234,.25) !important;
+}
+body[data-skin="alien"] .expander .exphead .eh-name,body[data-skin="alien"] .expander .exphead .eh-t{color:#ecfeff !important;text-shadow:0 0 8px rgba(56,239,255,.45) !important;}
+body[data-skin="alien"] .expander .exphead .eh-btn,body[data-skin="alien"] .expander .exphead .eh-c{background:rgba(12,6,28,.88) !important;color:#67e8f9 !important;border-color:#22d3ee !important;}
+body[data-skin="alien"] .expander .face,
+body[data-skin="alien"] #view-mixer .face,
+body[data-skin="alien"] #view-mpc .face,
+body[data-skin="alien"] #view-soul .face,
+body[data-skin="alien"] #view-bass .face,
+body[data-skin="alien"] #view-hihat .face,
+body[data-skin="alien"] #view-grain .face,
+body[data-skin="alien"] #view-fx .face,
+body[data-skin="alien"] #view-mic .face{
+  background:
+    repeating-linear-gradient(0deg,rgba(56,239,255,.03) 0 1px,rgba(0,0,0,.14) 1px 3px),
+    linear-gradient(180deg,#180c33 0%,#100724 58%,#090415 100%) !important;
+  color:#ecfeff !important;border:1px solid rgba(168,85,247,.62) !important;
+  box-shadow:inset 0 1px 0 rgba(56,239,255,.22),0 0 16px rgba(139,92,246,.22) !important;
+}
+body[data-skin="alien"] .expander .face label,
+body[data-skin="alien"] .expander .face .brandrow .bs,
+body[data-skin="alien"] .expander .face .status,
+body[data-skin="alien"] .expander .face .kval{color:#c4b5fd !important;}
+body[data-skin="alien"] .expander .face .kbox,
+body[data-skin="alien"] .expander .face .box,
+body[data-skin="alien"] .expander .face .panel{background:rgba(7,4,18,.65) !important;border-color:rgba(56,189,248,.34) !important;}
+body[data-skin="alien"] #liveBar,body[data-skin="alien"] #mbar{
+  background:linear-gradient(180deg,#190b33,#0b0519) !important;border-top-color:#9333ea !important;
+  box-shadow:0 -4px 16px rgba(139,92,246,.28) !important;
+}
+body[data-skin="alien"] #liveBar .lb-btn,body[data-skin="alien"] #liveBar #liveMixBtn{background:linear-gradient(180deg,#26114a,#140829) !important;border-color:rgba(168,85,247,.68) !important;color:#e0f2fe !important;box-shadow:0 0 8px rgba(139,92,246,.28) !important;}
+body[data-skin="alien"] #liveBar #liveMixBtn.on{background:linear-gradient(180deg,#7c3aed,#0891b2) !important;border-color:#67e8f9 !important;color:#fff !important;box-shadow:0 0 12px rgba(34,211,238,.6) !important;}
+body[data-skin="alien"] #liveMixerDrawer{background:linear-gradient(180deg,#180b30,#0a0517) !important;border-color:#a855f7 !important;color:#ecfeff !important;box-shadow:0 -8px 28px rgba(124,58,237,.35) !important;}
+body[data-skin="alien"] #liveMixerDrawer .lmd-title{color:#67e8f9 !important;}
+body[data-skin="alien"] #liveMixerDrawer .lmd-row{background:rgba(15,8,34,.72) !important;border-color:rgba(168,85,247,.36) !important;}
+body[data-skin="alien"] #rackBack .rb-head,body[data-skin="alien"] #rackBack .rb-unit{
+  background:repeating-linear-gradient(90deg,rgba(56,239,255,.025) 0 1px,transparent 1px 4px),linear-gradient(180deg,#1a0c36 0%,#100724 60%,#080414 100%) !important;
+  border-color:rgba(168,85,247,.55) !important;color:#e0f2fe !important;
+}
+body[data-skin="alien"] #rackBack .rb-title{color:#67e8f9 !important;}
+body[data-skin="alien"] #rackBack .rb-btn{background:linear-gradient(180deg,#2b1254,#14082b) !important;border-color:#38bdf8 !important;color:#ecfeff !important;}
+
+/* ---------- SKIN: GRAFF (Worn Studio Gunmetal, Zero Gold) ---------- */
+body[data-skin="graff"],html[data-skin="graff"]{background:#101215 !important;}
+body[data-skin="graff"] #app{background:linear-gradient(90deg,#14171b,#20242a 50%,#14171b) !important;}
+body[data-skin="graff"] .rail{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,rgba(0,0,0,.14) 1px 3px),
+    linear-gradient(90deg,#1d2025 0%,#484e57 20%,#6e7682 46%,#535a64 68%,#2e333a 88%,#171a1e 100%) !important;
+  box-shadow:inset 1px 0 0 rgba(220,228,238,.28),inset -1px 0 0 rgba(0,0,0,.8),0 0 6px rgba(0,0,0,.6) !important;
+}
+body[data-skin="graff"] .rail::before{
+  background-image:radial-gradient(circle at 50% 50%,#07080a 0 3.0px,#1b1f24 3.2px 3.7px,#4b525c 3.9px 4.3px,rgba(210,220,232,.3) 4.5px 5.0px,transparent 5.2px) !important;
+}
+body[data-skin="graff"] .rscrew.anch,body[data-skin="graff"] .rail .rscrew{
+  background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2735%25%27 cy=%2730%25%27 r=%2768%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23cbd5e1%27/%3E%3Cstop offset=%2728%25%27 stop-color=%27%237c8594%27/%3E%3Cstop offset=%2765%25%27 stop-color=%27%23474f5b%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%231b1f24%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711.2%27 fill=%27%231b1f24%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279.8%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%278.4%27 fill=%27none%27 stroke=%27rgba(226%2C232%2C240%2C.35)%27 stroke-width=%27.7%27/%3E%3Cpath d=%27M10.4 6.4h3.2v4h4v3.2h-4v4h-3.2v-4h-4v-3.2h4z%27 fill=%27%231e2228%27/%3E%3Cpath d=%27M11 7h2v4h4v2h-4v4h-2v-4h-4v-2h4z%27 fill=%27%23070709%27/%3E%3C/svg%3E") center/contain no-repeat !important;
+}
+body[data-skin="graff"] .expander .exphead{
+  background:linear-gradient(180deg,#404650 0%,#292d34 62%,#1a1d22 100%) !important;
+  color:#f1f5f9 !important;border:1px solid #646e7c !important;
+}
+body[data-skin="graff"] .expander .exphead .eh-name,body[data-skin="graff"] .expander .exphead .eh-t{color:#f8fafc !important;text-shadow:0 1px 2px rgba(0,0,0,.7) !important;}
+body[data-skin="graff"] .expander .exphead .eh-btn,body[data-skin="graff"] .expander .exphead .eh-c{background:rgba(18,21,26,.86) !important;color:#fed7aa !important;border-color:#fb923c !important;}
+body[data-skin="graff"] .expander .face,
+body[data-skin="graff"] #view-mixer .face,
+body[data-skin="graff"] #view-mpc .face,
+body[data-skin="graff"] #view-soul .face,
+body[data-skin="graff"] #view-bass .face,
+body[data-skin="graff"] #view-hihat .face,
+body[data-skin="graff"] #view-grain .face,
+body[data-skin="graff"] #view-fx .face,
+body[data-skin="graff"] #view-mic .face{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,rgba(0,0,0,.09) 1px 3px),
+    linear-gradient(180deg,#2c3138 0%,#1f2329 58%,#15181c 100%) !important;
+  color:#f1f5f9 !important;border:1px solid #525b67 !important;
+}
+body[data-skin="graff"] .expander .face label,
+body[data-skin="graff"] .expander .face .brandrow .bs,
+body[data-skin="graff"] .expander .face .status,
+body[data-skin="graff"] .expander .face .kval{color:#cbd5e1 !important;}
+body[data-skin="graff"] .expander .face .kbox,
+body[data-skin="graff"] .expander .face .box,
+body[data-skin="graff"] .expander .face .panel{background:rgba(10,12,16,.5) !important;border-color:rgba(148,163,184,.28) !important;}
+body[data-skin="graff"] #liveBar,body[data-skin="graff"] #mbar{
+  background:linear-gradient(180deg,#292e35,#15181c) !important;border-top-color:#646e7c !important;
+}
+body[data-skin="graff"] #liveBar .lb-btn,body[data-skin="graff"] #liveBar #liveMixBtn{background:linear-gradient(180deg,#39404a,#22262d) !important;border-color:#646e7c !important;color:#f1f5f9 !important;box-shadow:none !important;}
+body[data-skin="graff"] #liveBar #liveMixBtn.on{background:linear-gradient(180deg,#ea580c,#9a3412) !important;border-color:#fdba74 !important;color:#fff !important;box-shadow:0 0 10px rgba(249,115,22,.5) !important;}
+body[data-skin="graff"] #liveMixerDrawer{background:linear-gradient(180deg,#262b32,#14171c) !important;border-color:#646e7c !important;color:#f1f5f9 !important;}
+body[data-skin="graff"] #liveMixerDrawer .lmd-title{color:#fdba74 !important;}
+body[data-skin="graff"] #liveMixerDrawer .lmd-row{background:rgba(15,18,23,.62) !important;border-color:rgba(148,163,184,.26) !important;}
+body[data-skin="graff"] #rackBack .rb-head,body[data-skin="graff"] #rackBack .rb-unit{
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px),linear-gradient(180deg,#2a2f36 0%,#1b1f24 60%,#111418 100%) !important;
+  border-color:#535c68 !important;color:#e2e8f0 !important;
+}
+body[data-skin="graff"] #rackBack .rb-title{color:#f8fafc !important;}
+body[data-skin="graff"] #rackBack .rb-btn{background:linear-gradient(180deg,#3b424c,#21262c) !important;border-color:#707b8a !important;color:#f1f5f9 !important;}
+
+/* ---------- SKIN: SPARKLY (Pink/Purple Glam Metallic, Zero Gold) ---------- */
+body[data-skin="sparkle"],html[data-skin="sparkle"]{background:#14061a !important;}
+body[data-skin="sparkle"] #app{background:linear-gradient(90deg,#1a0822,#2b0d38 50%,#1a0822) !important;}
+body[data-skin="sparkle"] .rail{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,235,255,.11) 0 1px,rgba(70,10,75,.14) 1px 3px),
+    linear-gradient(90deg,#440d42 0%,#a22b8c 20%,#f472b6 44%,#e879f9 56%,#9333ea 78%,#3b0a42 100%) !important;
+  box-shadow:inset 1px 0 0 rgba(255,230,255,.65),inset -1px 0 0 rgba(88,12,86,.75),0 0 12px rgba(244,114,182,.38) !important;
+}
+body[data-skin="sparkle"] .rail::before{
+  background-image:radial-gradient(circle at 50% 50%,#19041f 0 3.0px,#4a1052 3.2px 3.7px,#d946ef 3.9px 4.3px,rgba(255,220,250,.55) 4.5px 5.0px,transparent 5.2px) !important;
+}
+body[data-skin="sparkle"] .rscrew.anch,body[data-skin="sparkle"] .rail .rscrew{
+  background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2735%25%27 cy=%2730%25%27 r=%2768%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23fdf2f8%27/%3E%3Cstop offset=%2728%25%27 stop-color=%27%23f472b6%27/%3E%3Cstop offset=%2765%25%27 stop-color=%27%239333ea%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%233b0764%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711.2%27 fill=%27%233b0764%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279.8%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%278.4%27 fill=%27none%27 stroke=%27rgba(255%2C220%2C250%2C.55)%27 stroke-width=%27.7%27/%3E%3Cpath d=%27M10.4 6.4h3.2v4h4v3.2h-4v4h-3.2v-4h-4v-3.2h4z%27 fill=%27%232e064d%27/%3E%3Cpath d=%27M11 7h2v4h4v2h-4v4h-2v-4h-4v-2h4z%27 fill=%27%23070709%27/%3E%3C/svg%3E") center/contain no-repeat !important;
+}
+body[data-skin="sparkle"] .expander .exphead{
+  background:linear-gradient(180deg,#6d1b6e 0%,#481150 62%,#2b0933 100%) !important;
+  color:#fdf2f8 !important;border:1px solid #f472b6 !important;
+}
+body[data-skin="sparkle"] .expander .exphead .eh-name,body[data-skin="sparkle"] .expander .exphead .eh-t{color:#fdf2f8 !important;text-shadow:0 1px 4px rgba(244,114,182,.55) !important;}
+body[data-skin="sparkle"] .expander .exphead .eh-btn,body[data-skin="sparkle"] .expander .exphead .eh-c{background:rgba(36,8,44,.86) !important;color:#fbcfe8 !important;border-color:#f472b6 !important;}
+body[data-skin="sparkle"] .expander .face,
+body[data-skin="sparkle"] #view-mixer .face,
+body[data-skin="sparkle"] #view-mpc .face,
+body[data-skin="sparkle"] #view-soul .face,
+body[data-skin="sparkle"] #view-bass .face,
+body[data-skin="sparkle"] #view-hihat .face,
+body[data-skin="sparkle"] #view-grain .face,
+body[data-skin="sparkle"] #view-fx .face,
+body[data-skin="sparkle"] #view-mic .face{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,220,250,.04) 0 1px,rgba(25,4,30,.12) 1px 3px),
+    linear-gradient(180deg,#381142 0%,#240a2d 58%,#17061e 100%) !important;
+  color:#fdf2f8 !important;border:1px solid rgba(244,114,182,.58) !important;
+  box-shadow:inset 0 1px 0 rgba(255,220,250,.22),0 0 16px rgba(232,121,249,.2) !important;
+}
+body[data-skin="sparkle"] .expander .face label,
+body[data-skin="sparkle"] .expander .face .brandrow .bs,
+body[data-skin="sparkle"] .expander .face .status,
+body[data-skin="sparkle"] .expander .face .kval{color:#f5d0fe !important;}
+body[data-skin="sparkle"] .expander .face .kbox,
+body[data-skin="sparkle"] .expander .face .box,
+body[data-skin="sparkle"] .expander .face .panel{background:rgba(20,5,28,.58) !important;border-color:rgba(244,114,182,.35) !important;}
+body[data-skin="sparkle"] #liveBar,body[data-skin="sparkle"] #mbar{
+  background:linear-gradient(180deg,#330f3d,#18061f) !important;border-top-color:#e879f9 !important;
+}
+body[data-skin="sparkle"] #liveBar .lb-btn,body[data-skin="sparkle"] #liveBar #liveMixBtn{background:linear-gradient(180deg,#4c1659,#2b0b34) !important;border-color:rgba(244,114,182,.68) !important;color:#fdf2f8 !important;box-shadow:0 0 8px rgba(244,114,182,.25) !important;}
+body[data-skin="sparkle"] #liveBar #liveMixBtn.on{background:linear-gradient(180deg,#ec4899,#9333ea) !important;border-color:#fbcfe8 !important;color:#fff !important;box-shadow:0 0 12px rgba(236,72,153,.6) !important;}
+body[data-skin="sparkle"] #liveMixerDrawer{background:linear-gradient(180deg,#320e3c,#190620) !important;border-color:#f472b6 !important;color:#fdf2f8 !important;}
+body[data-skin="sparkle"] #liveMixerDrawer .lmd-title{color:#f9a8d4 !important;}
+body[data-skin="sparkle"] #liveMixerDrawer .lmd-row{background:rgba(28,7,36,.68) !important;border-color:rgba(244,114,182,.35) !important;}
+body[data-skin="sparkle"] #rackBack .rb-head,body[data-skin="sparkle"] #rackBack .rb-unit{
+  background:repeating-linear-gradient(90deg,rgba(255,220,250,.03) 0 1px,transparent 1px 4px),linear-gradient(180deg,#361040 0%,#210829 60%,#130519 100%) !important;
+  border-color:rgba(232,121,249,.52) !important;color:#fae8ff !important;
+}
+body[data-skin="sparkle"] #rackBack .rb-title{color:#fdf2f8 !important;}
+body[data-skin="sparkle"] #rackBack .rb-btn{background:linear-gradient(180deg,#521861,#2d0b36) !important;border-color:#f472b6 !important;color:#fdf2f8 !important;}
+
+/* === RAWRAX v2.5: PHOTOREALISTIC SKIN HEADERS, OPEN MIXQUENCER PANELS & OPEN-BG INTERIORS === */
+body[data-skin="graff"] #view-mixer .face.mixerface{background:url("skins/graff/mixquencer-panel-graff-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="graff"] #view-mixer .face.mixerface::before{background:url("skins/graff/mixquencer-panel-graff-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="graff"] .expander:not(#view-mixer) .face,body[data-skin="graff"] #view-mpc .face,body[data-skin="graff"] #view-soul .face,body[data-skin="graff"] #view-bass .face,body[data-skin="graff"] #view-hihat .face,body[data-skin="graff"] #view-grain .face,body[data-skin="graff"] #view-fx .face,body[data-skin="graff"] #view-mic .face{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.44)),url("skins/graff/open-bg-graff-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="graff"] #liveMixerDrawer{background-image:linear-gradient(180deg,rgba(6,8,12,.42),rgba(6,8,12,.54)),url("skins/graff/open-bg-graff-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="graff"] #rackBack .rb-unit{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.46)),url("skins/graff/open-bg-graff-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="alien"] #view-mixer .face.mixerface{background:url("skins/alien/mixquencer-panel-alien-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="alien"] #view-mixer .face.mixerface::before{background:url("skins/alien/mixquencer-panel-alien-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="alien"] .expander:not(#view-mixer) .face,body[data-skin="alien"] #view-mpc .face,body[data-skin="alien"] #view-soul .face,body[data-skin="alien"] #view-bass .face,body[data-skin="alien"] #view-hihat .face,body[data-skin="alien"] #view-grain .face,body[data-skin="alien"] #view-fx .face,body[data-skin="alien"] #view-mic .face{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.44)),url("skins/alien/open-bg-alien-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="alien"] #liveMixerDrawer{background-image:linear-gradient(180deg,rgba(6,8,12,.42),rgba(6,8,12,.54)),url("skins/alien/open-bg-alien-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="alien"] #rackBack .rb-unit{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.46)),url("skins/alien/open-bg-alien-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="burnt"] #view-mixer .face.mixerface{background:url("skins/burnt/mixquencer-panel-burnt-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="burnt"] #view-mixer .face.mixerface::before{background:url("skins/burnt/mixquencer-panel-burnt-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="burnt"] .expander:not(#view-mixer) .face,body[data-skin="burnt"] #view-mpc .face,body[data-skin="burnt"] #view-soul .face,body[data-skin="burnt"] #view-bass .face,body[data-skin="burnt"] #view-hihat .face,body[data-skin="burnt"] #view-grain .face,body[data-skin="burnt"] #view-fx .face,body[data-skin="burnt"] #view-mic .face{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.44)),url("skins/burnt/open-bg-burnt-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="burnt"] #liveMixerDrawer{background-image:linear-gradient(180deg,rgba(6,8,12,.42),rgba(6,8,12,.54)),url("skins/burnt/open-bg-burnt-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="burnt"] #rackBack .rb-unit{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.46)),url("skins/burnt/open-bg-burnt-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="wood"] #view-mixer .face.mixerface{background:url("skins/wood/mixquencer-panel-wood-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="wood"] #view-mixer .face.mixerface::before{background:url("skins/wood/mixquencer-panel-wood-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="wood"] .expander:not(#view-mixer) .face,body[data-skin="wood"] #view-mpc .face,body[data-skin="wood"] #view-soul .face,body[data-skin="wood"] #view-bass .face,body[data-skin="wood"] #view-hihat .face,body[data-skin="wood"] #view-grain .face,body[data-skin="wood"] #view-fx .face,body[data-skin="wood"] #view-mic .face{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.44)),url("skins/wood/open-bg-wood-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="wood"] #liveMixerDrawer{background-image:linear-gradient(180deg,rgba(6,8,12,.42),rgba(6,8,12,.54)),url("skins/wood/open-bg-wood-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="wood"] #rackBack .rb-unit{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.46)),url("skins/wood/open-bg-wood-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="sparkle"] #view-mixer .face.mixerface{background:url("skins/sparkle/mixquencer-panel-sparkle-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="sparkle"] #view-mixer .face.mixerface::before{background:url("skins/sparkle/mixquencer-panel-sparkle-v1.jpg?v=2.5") center / cover no-repeat !important;}
+body[data-skin="sparkle"] .expander:not(#view-mixer) .face,body[data-skin="sparkle"] #view-mpc .face,body[data-skin="sparkle"] #view-soul .face,body[data-skin="sparkle"] #view-bass .face,body[data-skin="sparkle"] #view-hihat .face,body[data-skin="sparkle"] #view-grain .face,body[data-skin="sparkle"] #view-fx .face,body[data-skin="sparkle"] #view-mic .face{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.44)),url("skins/sparkle/open-bg-sparkle-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="sparkle"] #liveMixerDrawer{background-image:linear-gradient(180deg,rgba(6,8,12,.42),rgba(6,8,12,.54)),url("skins/sparkle/open-bg-sparkle-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+body[data-skin="sparkle"] #rackBack .rb-unit{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.46)),url("skins/sparkle/open-bg-sparkle-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
 </style>
 </head>
 <body class="skin-v5">
@@ -2333,7 +2672,7 @@ body.land-mode #view-mixer .face .mxvmeter{
         <img class="fp-crest-logo" src="skins/rawrax-logo-512.png" alt="RAWRAX" draggable="false">
       </div>
       <div class="fp-title">RAWRAX</div>
-      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.4</div>
+      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.5</div>
     </div>
     <nav class="fp-menu" aria-label="Studio Menu">
       <button type="button" class="fp-btn primary" id="fpEnterBtn">ENTER STUDIO</button>
@@ -2423,7 +2762,7 @@ body.land-mode #view-mixer .face .mxvmeter{
       
 
       <div class="unit u-gun v6unit" data-zoom="mixer" id="unit-mixer">
-        <img class="v5art" src="skins/v8-mixquencer.jpg" alt="Mixquencer" draggable="false">
+        <img class="v5art" src="skins/v8-mixer.jpg?v=2.5" alt="Mixquencer" draggable="false">
         <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
       </div>
     <div class="view expander" id="view-mixer" data-view="mixer">
@@ -2453,7 +2792,7 @@ body.land-mode #view-mixer .face .mxvmeter{
      </div>
     </div>
       <div class="unit u-purple" data-zoom="soul" id="unit-soul">
-        <img class="v5art" src="skins/v8-sero.jpg" alt="Sero Slicer" draggable="false">
+        <img class="v5art" src="skins/v8-sero.jpg?v=2.5" alt="Sero Slicer" draggable="false">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr" style="background:#c79bff;box-shadow:0 0 7px #b57bff"></span><span class="uname">SERO SLICER</span><span class="usub">LOOP SLICER &middot; 8 SLICES &middot; 2.5U</span></div>
         <div class="seroPrev"><canvas id="rSeroWave" width="420" height="62"></canvas></div>
@@ -2520,7 +2859,7 @@ body.land-mode #view-mixer .face .mxvmeter{
     </div>
     </div>
       <div class="unit u-silver" data-zoom="mpc" id="unit-mpc">
-        <img class="v5art" src="skins/v8-npc27.jpg" alt="NPC-27 drum machine" draggable="false">
+        <img class="v5art" src="skins/v8-npc27.jpg?v=2.5" alt="NPC-27 drum machine" draggable="false">
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr"></span><svg class="npcbadge" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><defs><radialGradient id="npcg1" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d4d4d4"/><stop offset="0.7" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5e5e5e"/></radialGradient></defs><path d="M14 60c0-10 6-14 12-16-6-4-9-10-9-18C17 13 25 5 34 5c10 0 17 8 17 19 0 5-1 8-3 11l6 7-6 2c0 3-1 5-2 6 4 2 6 6 6 10z" fill="url(#npcg1)" stroke="#3a3a3a" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="40" cy="25" rx="3.2" ry="2.2" fill="#f4f4f4" stroke="#333" stroke-width="1"/><circle cx="40.5" cy="25" r="1.3" fill="#222"/><path d="M36 22h8" stroke="#333" stroke-width="1.4" stroke-linecap="round"/><path d="M47 27l6 6-6 1z" fill="#8a8a8a" stroke="#3a3a3a" stroke-width="1" stroke-linejoin="round"/><path d="M42 41h9" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"/><path d="M24 14c3-4 9-6 14-5" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="uname">NPC-27 SAMPLER</span><span class="usub">16 PADS &middot; SEQUENCER &middot; 3U</span></div>
         <div class="mpc3u">
@@ -2577,7 +2916,7 @@ body.land-mode #view-mixer .face .mxvmeter{
     </div>
     </div>
       <div class="unit u-green" data-zoom="bass" id="unit-bass">
-        <img class="v5art" src="skins/v8-808s.jpg" alt="808s Multi-Bass Synth" draggable="false">
+        <img class="v5art" src="skins/v8-808s.jpg?v=2.5" alt="808s Multi-Bass Synth" draggable="false">
         <span class="openbadge" aria-hidden="true">&#9662; OPEN</span>
       </div>
     <div class="view expander" id="view-bass" data-view="bass">
@@ -2621,7 +2960,7 @@ body.land-mode #view-mixer .face .mxvmeter{
     </div>
 
       <div class="unit u-brass" data-zoom="hihat" id="unit-hihat" aria-label="HAT MAN">
-        <img class="v5art" src="skins/v8-hihat.jpg" alt="HAT MAN" draggable="false">
+        <img class="v5art" src="skins/v8-hihat.jpg?v=2.5" alt="HAT MAN" draggable="false">
         <i class="handle hl"></i><i class="handle hr"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr amber"></span><span class="uname">HAT MAN</span></div>
@@ -2662,7 +3001,7 @@ body.land-mode #view-mixer .face .mxvmeter{
     </div>
 
       <div class="unit u-cobalt" data-zoom="grain" id="unit-grain" aria-label="GRAIN HAMMER">
-        <img class="v5art" src="skins/v8-grainhammer.jpg" alt="GRAIN HAMMER" draggable="false">
+        <img class="v5art" src="skins/v8-grainhammer.jpg?v=2.5" alt="GRAIN HAMMER" draggable="false">
         <i class="handle hl"></i><i class="handle hr"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr"></span><span class="uname">GRAIN HAMMER</span></div>
@@ -2729,7 +3068,7 @@ body.land-mode #view-mixer .face .mxvmeter{
     </div>
 
       <div class="unit u-gun" data-zoom="fx" id="unit-fx">
-        <img class="v5art" src="skins/v8-fx.jpg?v=2.3" alt="FX &amp; Grit Rack" draggable="false">
+        <img class="v5art" src="skins/v8-fx.jpg?v=2.5" alt="FX &amp; Grit Rack" draggable="false">
         <i class="handle hl"></i><i class="handle hr"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr red"></span><span class="uname">ReMorFur</span><span class="usub">MASTER FX &middot; DIGITAL SFX &middot; 2U</span></div>
@@ -2843,7 +3182,7 @@ body.land-mode #view-mixer .face .mxvmeter{
     </div>
     </div>
       <div class="unit u-black" data-zoom="mic" id="unit-mic">
-        <img class="v5art" src="skins/v8-mic.jpg" alt="Mic &amp; Auto-Tune" draggable="false">
+        <img class="v5art" src="skins/v8-mic.jpg?v=2.5" alt="Mic &amp; Auto-Tune" draggable="false">
         <i class="ear el"></i><i class="ear er"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr"></span><span class="uname">MIC &amp; AUTO-TUNE</span><span class="usub">RECORD &middot; TUNE &middot; 1U</span></div>
@@ -3075,13 +3414,15 @@ body.land-mode #view-mixer .face .mxvmeter{
     <div class="omod-sec">
       <div class="smod-lbl">SKINS</div>
       <div class="omod-skin-active"><span id="optSkinActiveName">DEFAULT (RAWRAX)</span><span class="omod-skin-badge">ACTIVE</span></div>
-      <div class="omod-skin-grid" id="optSkinGrid" role="group" aria-label="Rack Skin Packs">
-        <button type="button" class="omod-skin-btn active" data-skin="default" aria-pressed="true"><span>DEFAULT</span><i class="sk-dot" aria-hidden="true"></i></button>
-        <button type="button" class="omod-skin-btn" data-skin="graff" aria-pressed="false"><span>GRAFF</span><i class="sk-dot" aria-hidden="true"></i></button>
-        <button type="button" class="omod-skin-btn" data-skin="alien" aria-pressed="false"><span>ALIEN</span><i class="sk-dot" aria-hidden="true"></i></button>
-        <button type="button" class="omod-skin-btn" data-skin="burnt" aria-pressed="false"><span>BURNT</span><i class="sk-dot" aria-hidden="true"></i></button>
-        <button type="button" class="omod-skin-btn" data-skin="wood" aria-pressed="false"><span>WOOD</span><i class="sk-dot" aria-hidden="true"></i></button>
-        <button type="button" class="omod-skin-btn" data-skin="sparkle" aria-pressed="false"><span>SPARKLY</span><i class="sk-dot" aria-hidden="true"></i></button>
+      <div class="omod-skin-select-wrap">
+        <select id="optSkinSelect" class="omod-skin-select" aria-label="Rack Skin Pack">
+          <option value="default">Default</option>
+          <option value="graff">GRAFF</option>
+          <option value="alien">Neon</option>
+          <option value="burnt">Burnt</option>
+          <option value="wood">Wood</option>
+          <option value="sparkle">Sparkly</option>
+        </select>
       </div>
     </div>
     <div class="omod-sec">
@@ -5019,6 +5360,14 @@ function buildSero(){
       drawSeroWave();
       drawRackSero();
     }
+    var SERO_HOLD_MS=320;
+    var holdCut=-1, holdPid=null, holdTimer=null, holdStartX=0, holdStartY=0;
+    function cancelSliceHold(releasePid){
+      if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
+      var pid=(releasePid!==undefined)?releasePid:holdPid;
+      holdCut=-1;holdPid=null;
+      try{if(pid!==null && pid!==undefined)cv.releasePointerCapture(pid);}catch(err){}
+    }
     cv.addEventListener("pointerdown",function(e){
       e.preventDefault();
       if(!SERO.buf){$("seroFile").click();return;}
@@ -5026,11 +5375,24 @@ function buildSero(){
       var px=e.clientX-r.left, py=e.clientY-r.top;
       var hitK=hitCutHandle(px,py,r);
       if(hitK>=0){
-        SERO.dragCut=hitK;
-        SERO.dragPointerId=e.pointerId;
+        cancelSliceHold();
+        holdCut=hitK;
+        holdPid=e.pointerId;
+        holdStartX=e.clientX;
+        holdStartY=e.clientY;
         try{cv.setPointerCapture(e.pointerId);}catch(err){}
-        cv.style.cursor="ew-resize";
-        updateCutPosition(hitK,e.clientX,r);
+        holdTimer=setTimeout(function(){
+          holdTimer=null;
+          if(holdCut!==hitK) return;
+          SERO.dragCut=hitK;
+          SERO.dragPointerId=holdPid;
+          holdCut=-1;holdPid=null;
+          cv.style.cursor="ew-resize";
+          drawSeroWave();
+          if(SERO.buf){
+            seroStatus((hitK===0?"Pad 1 start":"Cut "+hitK)+" unlocked — drag to move.","ok");
+          }
+        }, SERO_HOLD_MS);
         return;
       }
       var frac=px/Math.max(1,r.width);
@@ -5045,10 +5407,21 @@ function buildSero(){
         updateCutPosition(SERO.dragCut,e.clientX,r);
         return;
       }
+      if(holdCut>=0 && (holdPid===null || e.pointerId===holdPid)){
+        var dist=Math.hypot(e.clientX-holdStartX,e.clientY-holdStartY);
+        if(dist>10){
+          cancelSliceHold(e.pointerId);
+        }
+        return;
+      }
       var hitK=hitCutHandle(e.clientX-r.left,e.clientY-r.top,r);
-      cv.style.cursor=hitK>=0?"ew-resize":"pointer";
+      cv.style.cursor=hitK>=0?"grab":"pointer";
     });
     function finishDrag(e){
+      if(holdCut>=0 && (!e || holdPid===null || e.pointerId===holdPid)){
+        cancelSliceHold(e ? e.pointerId : holdPid);
+        return;
+      }
       if(SERO.dragCut<0) return;
       if(SERO.dragPointerId!==null && e && e.pointerId!==SERO.dragPointerId) return;
       var k=SERO.dragCut;
@@ -5560,6 +5933,7 @@ function openUnit(v,scroll){
   ex.classList.remove("vibing");void ex.offsetWidth;ex.classList.add("vibing");setTimeout(function(){ex.classList.remove("vibing");},380);
   playMachineOpenBoom();
   currentView=v;
+  if(window.__syncActiveRackSkin) window.__syncActiveRackSkin();
   afterOpen(v);
   if(window.__landReenter) window.__landReenter(v);
   if(scroll!==false)setTimeout(function(){try{ex.previousElementSibling&&0;ex.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}},520);
@@ -5570,7 +5944,7 @@ function closeUnit(v){
   var wasOpen=ex.classList.contains("open");
   ex.classList.remove("unfold");
   if(wasOpen) servoSound(false,v);
-  var fin=function(){ex.classList.remove("open","folding");un.classList.remove("acc-open");};
+  var fin=function(){ex.classList.remove("open","folding");un.classList.remove("acc-open");if(window.__syncActiveRackSkin)window.__syncActiveRackSkin();};
   fin();
   if(window.__landDismiss) window.__landDismiss(v);
   return;
@@ -6576,92 +6950,98 @@ window.MPCTest={
     if(window.__showFrontPage) window.__showFrontPage();
   });
 
-  // === RAWRAX v2.3: 6-Pack Zero-Layout-Shift Skin Switcher + Persistence ===
+  // === RAWRAX v2.5: 6-Pack Full-Surface Skin Switcher + Persistence ===
   (function(){
     var SKIN_STORAGE_KEY = "rawrax_skin_pack_v1";
     var SKIN_PACKS = {
       "default": {
         label: "DEFAULT (RAWRAX)",
         shortLabel: "Default",
+        header: "skins/v8-header.jpg?v=20",
         files: {
-          mixer: "skins/v8-mixquencer.jpg",
-          soul:  "skins/v8-sero.jpg",
-          mpc:   "skins/v8-npc27.jpg",
-          bass:  "skins/v8-808s.jpg",
-          hihat: "skins/v8-hihat.jpg",
-          grain: "skins/v8-grainhammer.jpg",
-          fx:    "skins/v8-fx.jpg?v=2.3",
-          mic:   "skins/v8-mic.jpg"
+          mixer: "skins/v8-mixer.jpg?v=2.5",
+          soul:  "skins/v8-sero.jpg?v=2.5",
+          mpc:   "skins/v8-npc27.jpg?v=2.5",
+          bass:  "skins/v8-808s.jpg?v=2.5",
+          hihat: "skins/v8-hihat.jpg?v=2.5",
+          grain: "skins/v8-grainhammer.jpg?v=2.5",
+          fx:    "skins/v8-fx.jpg?v=2.5",
+          mic:   "skins/v8-mic.jpg?v=2.5"
         }
       },
       "graff": {
         label: "GRAFF",
         shortLabel: "GRAFF",
+        header: "skins/graff/header-graff-v1.jpg?v=2.5",
         files: {
-          mixer: "skins/graff/mixer-graff-v1.jpg?v=2.3",
-          soul:  "skins/graff/sero-graff-v1.jpg?v=2.3",
-          mpc:   "skins/graff/npc27-graff-v1.jpg?v=2.3",
-          bass:  "skins/graff/808s-graff-v1.jpg?v=2.3",
-          hihat: "skins/graff/hihat-graff-v1.jpg?v=2.3",
-          grain: "skins/graff/grainhammer-graff-v1.jpg?v=2.3",
-          fx:    "skins/graff/fx-graff-v1.jpg?v=2.3",
-          mic:   "skins/graff/mic-graff-v1.jpg?v=2.3"
+          mixer: "skins/graff/mixer-graff-v1.jpg?v=2.5",
+          soul:  "skins/graff/sero-graff-v1.jpg?v=2.5",
+          mpc:   "skins/graff/npc27-graff-v1.jpg?v=2.5",
+          bass:  "skins/graff/808s-graff-v1.jpg?v=2.5",
+          hihat: "skins/graff/hihat-graff-v1.jpg?v=2.5",
+          grain: "skins/graff/grainhammer-graff-v1.jpg?v=2.5",
+          fx:    "skins/graff/fx-graff-v1.jpg?v=2.5",
+          mic:   "skins/graff/mic-graff-v1.jpg?v=2.5"
         }
       },
       "alien": {
-        label: "ALIEN INSIGNIA",
-        shortLabel: "Alien",
+        label: "NEON",
+        shortLabel: "Neon",
+        header: "skins/alien/header-alien-v1.jpg?v=2.5",
         files: {
-          mixer: "skins/alien/mixer-alien-v1.jpg?v=2.3",
-          soul:  "skins/alien/sero-alien-v1.jpg?v=2.3",
-          mpc:   "skins/alien/npc27-alien-v1.jpg?v=2.3",
-          bass:  "skins/alien/808s-alien-v1.jpg?v=2.3",
-          hihat: "skins/alien/hihat-alien-v1.jpg?v=2.3",
-          grain: "skins/alien/grainhammer-alien-v1.jpg?v=2.3",
-          fx:    "skins/alien/fx-alien-v1.jpg?v=2.3",
-          mic:   "skins/alien/mic-alien-v1.jpg?v=2.3"
+          mixer: "skins/alien/mixer-alien-v1.jpg?v=2.5",
+          soul:  "skins/alien/sero-alien-v1.jpg?v=2.5",
+          mpc:   "skins/alien/npc27-alien-v1.jpg?v=2.5",
+          bass:  "skins/alien/808s-alien-v1.jpg?v=2.5",
+          hihat: "skins/alien/hihat-alien-v1.jpg?v=2.5",
+          grain: "skins/alien/grainhammer-alien-v1.jpg?v=2.5",
+          fx:    "skins/alien/fx-alien-v1.jpg?v=2.5",
+          mic:   "skins/alien/mic-alien-v1.jpg?v=2.5"
         }
       },
       "burnt": {
-        label: "BURNT & DENTED",
+        label: "BURNT",
         shortLabel: "Burnt",
+        header: "skins/burnt/header-burnt-v1.jpg?v=2.5",
         files: {
-          mixer: "skins/burnt/mixer-burnt-v1.jpg?v=2.3",
-          soul:  "skins/burnt/sero-burnt-v1.jpg?v=2.3",
-          mpc:   "skins/burnt/npc27-burnt-v1.jpg?v=2.3",
-          bass:  "skins/burnt/808s-burnt-v1.jpg?v=2.3",
-          hihat: "skins/burnt/hihat-burnt-v1.jpg?v=2.3",
-          grain: "skins/burnt/grainhammer-burnt-v1.jpg?v=2.3",
-          fx:    "skins/burnt/fx-burnt-v1.jpg?v=2.3",
-          mic:   "skins/burnt/mic-burnt-v1.jpg?v=2.3"
+          mixer: "skins/burnt/mixer-burnt-v1.jpg?v=2.5",
+          soul:  "skins/burnt/sero-burnt-v1.jpg?v=2.5",
+          mpc:   "skins/burnt/npc27-burnt-v1.jpg?v=2.5",
+          bass:  "skins/burnt/808s-burnt-v1.jpg?v=2.5",
+          hihat: "skins/burnt/hihat-burnt-v1.jpg?v=2.5",
+          grain: "skins/burnt/grainhammer-burnt-v1.jpg?v=2.5",
+          fx:    "skins/burnt/fx-burnt-v1.jpg?v=2.5",
+          mic:   "skins/burnt/mic-burnt-v1.jpg?v=2.5"
         }
       },
       "wood": {
-        label: "WOOD GRAIN",
+        label: "WOOD",
         shortLabel: "Wood",
+        header: "skins/wood/header-wood-v1.jpg?v=2.5",
         files: {
-          mixer: "skins/wood/mixer-wood-v1.jpg?v=2.3",
-          soul:  "skins/wood/sero-wood-v1.jpg?v=2.3",
-          mpc:   "skins/wood/npc27-wood-v1.jpg?v=2.3",
-          bass:  "skins/wood/808s-wood-v1.jpg?v=2.3",
-          hihat: "skins/wood/hihat-wood-v1.jpg?v=2.3",
-          grain: "skins/wood/grainhammer-wood-v1.jpg?v=2.3",
-          fx:    "skins/wood/fx-wood-v1.jpg?v=2.3",
-          mic:   "skins/wood/mic-wood-v1.jpg?v=2.3"
+          mixer: "skins/wood/mixer-wood-v1.jpg?v=2.5",
+          soul:  "skins/wood/sero-wood-v1.jpg?v=2.5",
+          mpc:   "skins/wood/npc27-wood-v1.jpg?v=2.5",
+          bass:  "skins/wood/808s-wood-v1.jpg?v=2.5",
+          hihat: "skins/wood/hihat-wood-v1.jpg?v=2.5",
+          grain: "skins/wood/grainhammer-wood-v1.jpg?v=2.5",
+          fx:    "skins/wood/fx-wood-v1.jpg?v=2.5",
+          mic:   "skins/wood/mic-wood-v1.jpg?v=2.5"
         }
       },
       "sparkle": {
-        label: "SPARKLY GLAM",
+        label: "SPARKLY",
         shortLabel: "Sparkly",
+        header: "skins/sparkle/header-sparkle-v1.jpg?v=2.5",
         files: {
-          mixer: "skins/sparkle/mixer-sparkle-v1.jpg?v=2.3",
-          soul:  "skins/sparkle/sero-sparkle-v1.jpg?v=2.3",
-          mpc:   "skins/sparkle/npc27-sparkle-v1.jpg?v=2.3",
-          bass:  "skins/sparkle/808s-sparkle-v1.jpg?v=2.3",
-          hihat: "skins/sparkle/hihat-sparkle-v1.jpg?v=2.3",
-          grain: "skins/sparkle/grainhammer-sparkle-v1.jpg?v=2.3",
-          fx:    "skins/sparkle/fx-sparkle-v1.jpg?v=2.3",
-          mic:   "skins/sparkle/mic-sparkle-v1.jpg?v=2.3"
+          mixer: "skins/sparkle/mixer-sparkle-v1.jpg?v=2.5",
+          soul:  "skins/sparkle/sero-sparkle-v1.jpg?v=2.5",
+          mpc:   "skins/sparkle/npc27-sparkle-v1.jpg?v=2.5",
+          bass:  "skins/sparkle/808s-sparkle-v1.jpg?v=2.5",
+          hihat: "skins/sparkle/hihat-sparkle-v1.jpg?v=2.5",
+          grain: "skins/sparkle/grainhammer-sparkle-v1.jpg?v=2.5",
+          fx:    "skins/sparkle/fx-sparkle-v1.jpg?v=2.5",
+          mic:   "skins/sparkle/mic-sparkle-v1.jpg?v=2.5"
         }
       }
     };
@@ -6680,14 +7060,15 @@ window.MPCTest={
     function getSkinImg(baseType, skinId){
       var sid = (skinId && SKIN_PACKS[skinId]) ? skinId : activeSkin;
       var pack = SKIN_PACKS[sid] || SKIN_PACKS["default"];
-      return pack.files[baseType] || SKIN_PACKS["default"].files[baseType] || "skins/v8-npc27.jpg";
+      return pack.files[baseType] || SKIN_PACKS["default"].files[baseType] || "skins/v8-npc27.jpg?v=2.5";
     }
 
-    function applyRackSkin(skinId, opts){
-      var sid = SKIN_PACKS[skinId] ? skinId : "default";
-      activeSkin = sid;
-      var pack = SKIN_PACKS[sid];
-
+    function syncUnitFaceplates(sid){
+      var pack = SKIN_PACKS[sid] || SKIN_PACKS["default"];
+      var hdrImg = document.querySelector("#mbFlip img");
+      if(hdrImg && pack.header && hdrImg.getAttribute("src") !== pack.header){
+        hdrImg.setAttribute("src", pack.header);
+      }
       Object.keys(UNIT_TO_TYPE).forEach(function(uid){
         var el = document.getElementById(uid);
         if(!el) return;
@@ -6697,7 +7078,6 @@ window.MPCTest={
           if(nextSrc && img.getAttribute("src") !== nextSrc) img.setAttribute("src", nextSrc);
         }
       });
-
       document.querySelectorAll(".unit.clone-unit").forEach(function(el){
         var bt = el.dataset && el.dataset.cloneType;
         if(!bt) return;
@@ -6707,17 +7087,21 @@ window.MPCTest={
           if(nextSrc && img.getAttribute("src") !== nextSrc) img.setAttribute("src", nextSrc);
         }
       });
+    }
+
+    function applyRackSkin(skinId, opts){
+      var sid = SKIN_PACKS[skinId] ? skinId : "default";
+      activeSkin = sid;
+      var pack = SKIN_PACKS[sid];
+
+      document.body.setAttribute("data-skin", sid);
+      document.documentElement.setAttribute("data-skin", sid);
+      syncUnitFaceplates(sid);
 
       var lbl = $("optSkinActiveName");
       if(lbl) lbl.textContent = pack.label;
-      var grid = $("optSkinGrid");
-      if(grid){
-        grid.querySelectorAll(".omod-skin-btn").forEach(function(b){
-          var isAct = b.getAttribute("data-skin") === sid;
-          b.classList.toggle("active", isAct);
-          b.setAttribute("aria-pressed", isAct ? "true" : "false");
-        });
-      }
+      var sel = $("optSkinSelect");
+      if(sel && sel.value !== sid) sel.value = sid;
 
       if(!opts || opts.persist !== false){
         try{ localStorage.setItem(SKIN_STORAGE_KEY, sid); }catch(e){}
@@ -6725,19 +7109,25 @@ window.MPCTest={
       if(opts && opts.announce && $("optStatus")){
         $("optStatus").textContent = "Skin switched to " + pack.shortLabel + ".";
       }
+      if(window.__syncBurntSmoke) window.__syncBurntSmoke(sid);
       return sid;
     }
 
     window.__getSkinImg = getSkinImg;
     window.__getActiveRackSkin = function(){ return activeSkin; };
     window.__applyRackSkin = applyRackSkin;
+    window.__syncActiveRackSkin = function(){
+      if(document.body.getAttribute("data-skin") !== activeSkin){
+        document.body.setAttribute("data-skin", activeSkin);
+        document.documentElement.setAttribute("data-skin", activeSkin);
+      }
+      syncUnitFaceplates(activeSkin);
+    };
 
-    var gridEl = $("optSkinGrid");
-    if(gridEl){
-      gridEl.addEventListener("click", function(e){
-        var btn = e.target && e.target.closest ? e.target.closest(".omod-skin-btn[data-skin]") : null;
-        if(!btn) return;
-        applyRackSkin(btn.getAttribute("data-skin"), { persist: true, announce: true });
+    var selEl = $("optSkinSelect");
+    if(selEl){
+      selEl.addEventListener("change", function(){
+        applyRackSkin(selEl.value, { persist: true, announce: true });
       });
     }
 
@@ -11849,6 +12239,202 @@ window.MPCTest={
 
   // Draw initial clean idle state for all faceplate canvases
   clearAllFaceplateMeters();
+})();
+</script>
+
+
+<canvas id="burntSmokeCanvas" aria-hidden="true"></canvas>
+<script>
+// === RAWRAX v2.5: Subtle Beat-Triggered Randomized Smoke (Burnt Skin Only) ===
+(function(){
+  var cv = document.getElementById("burntSmokeCanvas");
+  if(!cv) return;
+  var g = cv.getContext("2d");
+  if(!g) return;
+
+  var active = false;
+  var rafId = 0;
+  var particles = [];
+  var totalSpawned = 0;
+  var MAX_PARTICLES = 42;
+  var dpr = 1;
+  var W = 0, H = 0;
+
+  var UNIT_IDS = ["unit-mixer","unit-soul","unit-mpc","unit-bass","unit-hihat","unit-grain","unit-fx","unit-mic"];
+  var VIEW_OF = {
+    "unit-mixer":"view-mixer","unit-soul":"view-soul","unit-mpc":"view-mpc",
+    "unit-bass":"view-bass","unit-hihat":"view-hihat","unit-grain":"view-grain",
+    "unit-fx":"view-fx","unit-mic":"view-mic"
+  };
+  var gates = {};
+  var lastSpawnAt = {};
+
+  function resize(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth || 412;
+    H = window.innerHeight || 915;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  window.addEventListener("resize", function(){ if(active) resize(); });
+
+  function updateGate(uid, now){
+    var gt = gates[uid];
+    if(!gt){
+      // Guarantee 1-2 randomly chosen units are armed initially so beats trigger subtle wisps right away
+      var onNow = 0, initCount = 0;
+      for(var k0 in gates){ initCount++; if(gates[k0] && gates[k0].on) onNow++; }
+      var startOn = (onNow < 2 && (Math.random() < 0.42 || initCount >= 5));
+      gt = gates[uid] = {
+        on: startOn,
+        until: now + (startOn ? (2400 + Math.random()*3000) : (1800 + Math.random()*4600))
+      };
+    }
+    if(now >= gt.until){
+      var onCount = 0;
+      for(var k in gates){ if(gates[k] && gates[k].on) onCount++; }
+      if(gt.on){
+        gt.on = false;
+        gt.until = now + 3200 + Math.random()*5800;
+      } else {
+        var allowOn = (onCount < 3) && (Math.random() < (onCount === 0 ? 0.78 : 0.42));
+        gt.on = allowOn;
+        gt.until = now + (allowOn ? (2200 + Math.random()*3400) : (1800 + Math.random()*3600));
+      }
+    }
+    return gt.on;
+  }
+
+  function unitImpulse(uid, el){
+    var vis = el.querySelector("[data-level]");
+    var lvl = vis ? (parseFloat(vis.getAttribute("data-level")) || 0) : 0;
+    if(lvl > 0.06) return lvl;
+    // Also check if transport is playing so subtle beat triggers work on quiet/master hits
+    var tr = window.__transportState ? window.__transportState() : null;
+    if(tr && tr.playing){
+      // Check Mixquencer meter row matching this unit
+      var chKey = uid === "unit-mpc" ? "npc" : uid === "unit-soul" ? "sero" : uid === "unit-bass" ? "808" : uid.replace("unit-","");
+      var mv = document.querySelector('#view-mixer .mxvmeter[data-ch="' + chKey + '"]');
+      if(mv){
+        var ml = parseFloat(mv.getAttribute("data-level")) || 0;
+        if(ml > 0.06) return ml;
+      }
+      // Subtle ambient beat-pulse fallback when playing
+      if(Math.random() < 0.06) return 0.22;
+    }
+    return 0;
+  }
+
+  function spawnWisp(rect, strength){
+    if(particles.length >= MAX_PARTICLES) return;
+    var x = rect.left + rect.width * (0.14 + Math.random() * 0.72);
+    var y = Math.max(24, rect.top + Math.min(26, rect.height * 0.22));
+    var baseAlpha = Math.min(0.14, 0.055 + strength * 0.065) * (0.8 + Math.random() * 0.4);
+    particles.push({
+      x: x,
+      y: y,
+      vx: (Math.random() - 0.5) * 0.24,
+      vy: -(0.38 + Math.random() * 0.42),
+      r: 10 + Math.random() * 12,
+      grow: 0.16 + Math.random() * 0.18,
+      alpha: baseAlpha,
+      age: 0,
+      life: 95 + Math.random() * 75,
+      phase: Math.random() * Math.PI * 2,
+      sway: 0.18 + Math.random() * 0.28
+    });
+    totalSpawned++;
+  }
+
+  function step(){
+    if(!active) return;
+    var now = performance.now();
+    g.clearRect(0, 0, cv.width, cv.height);
+
+    // Check units for beat-triggered randomized wisps
+    for(var i = 0; i < UNIT_IDS.length; i++){
+      var uid = UNIT_IDS[i];
+      var el = document.getElementById(uid);
+      if(!el) continue;
+      var targetEl = el;
+      var viewId = VIEW_OF[uid];
+      if(viewId){
+        var vw = document.getElementById(viewId);
+        if(vw && vw.classList.contains("open")) targetEl = vw;
+      }
+      if(!targetEl || targetEl.offsetParent === null) continue;
+      if(!updateGate(uid, now)) continue;
+      var last = lastSpawnAt[uid] || 0;
+      if(now - last < 170) continue;
+      var imp = unitImpulse(uid, el);
+      if(imp > 0.08){
+        var rect = targetEl.getBoundingClientRect();
+        if(rect.bottom > 0 && rect.top < H){
+          spawnWisp(rect, imp);
+          if(imp > 0.45 && Math.random() < 0.35) spawnWisp(rect, imp * 0.7);
+          lastSpawnAt[uid] = now + Math.random() * 120;
+        }
+      }
+    }
+
+    // Draw & update smoke wisps
+    for(var p = particles.length - 1; p >= 0; p--){
+      var pt = particles[p];
+      pt.age++;
+      if(pt.age >= pt.life){
+        particles.splice(p, 1);
+        continue;
+      }
+      var t = pt.age / pt.life;
+      pt.x += pt.vx + Math.sin(pt.age * 0.045 + pt.phase) * pt.sway;
+      pt.y += pt.vy;
+      pt.r += pt.grow;
+
+      // Smooth fade-in then long gentle fade-out
+      var fade = t < 0.18 ? (t / 0.18) : Math.pow(1 - (t - 0.18) / 0.82, 1.35);
+      var a = pt.alpha * fade;
+      if(a <= 0.002) continue;
+
+      var sx = pt.x * dpr, sy = pt.y * dpr, sr = pt.r * dpr;
+      var grad = g.createRadialGradient(sx, sy, sr * 0.08, sx, sy, sr);
+      grad.addColorStop(0, "rgba(215,204,194," + a.toFixed(4) + ")");
+      grad.addColorStop(0.5, "rgba(165,152,142," + (a * 0.48).toFixed(4) + ")");
+      grad.addColorStop(1, "rgba(110,98,90,0)");
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(sx, sy, sr, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    rafId = requestAnimationFrame(step);
+  }
+
+  function sync(skinId){
+    var shouldRun = (skinId === "burnt");
+    if(shouldRun === active) return;
+    active = shouldRun;
+    if(active){
+      resize();
+      cv.style.display = "block";
+      gates = {};
+      lastSpawnAt = {};
+      if(!rafId) rafId = requestAnimationFrame(step);
+    } else {
+      if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+      particles.length = 0;
+      g.clearRect(0, 0, cv.width, cv.height);
+      cv.style.display = "none";
+    }
+  }
+
+  window.__syncBurntSmoke = sync;
+  window.__burntSmokeStats = function(){
+    return { active: active, count: particles.length, totalSpawned: totalSpawned };
+  };
+
+  // Sync on initial load if Burnt was persisted in localStorage
+  var cur = (window.__getActiveRackSkin ? window.__getActiveRackSkin() : document.body.getAttribute("data-skin")) || "default";
+  sync(cur);
 })();
 </script>
 
