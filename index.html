@@ -301,8 +301,9 @@ footer.ft{text-align:center;font-size:10px;color:#5f605c;padding-top:2px;letter-
 .pb:active{transform:translateY(2px);box-shadow:0 1px 0 #1a0c2e}
 .pb.on{background:linear-gradient(180deg,#a46cf0,#6d3bb8);box-shadow:0 3px 0 #1a0c2e,0 0 12px rgba(190,130,255,.7)}
 .pb.hot{background:linear-gradient(180deg,#f0b64a,#b8791a);color:#1c1200}
-.wavebox{position:relative;background:#0e0718;border:2px solid #22123a;border-radius:6px;box-shadow:inset 0 0 18px #000,0 0 12px rgba(170,110,255,.25);margin-bottom:6px;overflow:hidden;touch-action:manipulation}
-#seroWave{display:block;width:100%;height:150px;touch-action:manipulation}
+.wavebox{position:relative;background:#0e0718;border:2px solid #22123a;border-radius:6px;box-shadow:inset 0 0 18px #000,0 0 12px rgba(170,110,255,.25);margin-bottom:6px;overflow:hidden;touch-action:none}
+#seroWave{display:block;width:100%;height:184px;touch-action:none;user-select:none;-webkit-user-select:none}
+.mach-clr-pat.cleared-flash{background:linear-gradient(180deg,#22c55e,#15803d) !important;color:#fff !important;border-color:#86efac !important;box-shadow:0 0 10px rgba(34,197,94,.55) !important;}
 .waveEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#d9c6ff;font-weight:800;letter-spacing:1.5px;font-size:14px;pointer-events:none}
 .waveEmpty small{font-weight:600;letter-spacing:.5px;font-size:11px;color:#a98fd6}
 .wavebox.drag{outline:3px dashed #c79bff}
@@ -552,7 +553,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
 .wkey.shock::after,.bkey.shock::after{animation:padShock .45s cubic-bezier(.15,.7,.3,1) both}
 
 /* ===== sero playhead ===== */
-.seroPH{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1px;pointer-events:none;z-index:4;opacity:0;border-radius:2px;
+.seroPH{position:absolute;top:0;bottom:34px;left:0;width:3px;margin-left:-1px;pointer-events:none;z-index:4;opacity:0;border-radius:2px;
   background:linear-gradient(180deg,#fff,#9ff6ff 40%,#c79bff);box-shadow:0 0 8px 2px rgba(120,240,255,.85),0 0 18px 4px rgba(180,110,255,.45);will-change:transform;transition:opacity .12s}
 .seroPH.on{opacity:1}
 .seroPH::before{content:"";position:absolute;top:-1px;left:50%;width:9px;height:9px;margin-left:-4.5px;background:#eaffff;transform:rotate(45deg);box-shadow:0 0 8px #7ff0ff}
@@ -1027,7 +1028,8 @@ body.land-mode #view-soul .seroSelRow{grid-column:1;grid-row:1;}
 body.land-mode #view-soul .seroSelRow select{min-height:30px !important;font-size:11px !important;}
 body.land-mode #view-soul .seroLoadRow{grid-column:1;grid-row:2;}
 body.land-mode #view-soul .seroLoadRow .pb{min-height:30px !important;padding:3px 6px !important;font-size:10px !important;}
-body.land-mode #view-soul .wavebox{grid-column:1;grid-row:3;min-height:60px;}
+body.land-mode #view-soul .wavebox{grid-column:1;grid-row:3;min-height:96px;}
+body.land-mode #view-soul .seroPH{bottom:24px;}
 body.land-mode #view-soul .wavebox canvas{height:100% !important;width:100% !important;display:block;}
 body.land-mode #view-soul .seroInfo{grid-column:1;grid-row:4;font-size:10px !important;}
 body.land-mode #view-soul .modeRow{grid-column:1;grid-row:5;margin:0 !important;}
@@ -1703,7 +1705,8 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
         <div class="seroBtns">
           <button class="pb" id="seroPlayLoop">&#9654; PLAY LOOP</button>
           <button class="pb" id="seroStopLoop">&#9632; STOP</button>
-          <button class="pb wide" id="seroClear">CLEAR SAMPLE</button>
+          <button class="pb" id="seroClear">CLEAR SAMPLE</button>
+          <button type="button" class="pb mach-clr-pat" id="btnClrPatSero" data-clr-machine="sero">CLEAR PATTERN</button>
         </div>
         <div class="status" id="soulStatus">Pick a public-domain loop, load an audio file, or record from the mic. Then tap slices or pads S1&ndash;S8.</div>
       </div>
@@ -1766,7 +1769,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
         <div class="section">
           <h2>16-Step Sequencer &middot; <b id="seqTitle">PAD 01 KICK</b></h2>
           <div class="stepwrap"><div class="steps" id="steps"></div></div>
-          <div class="row2" style="margin-top:6px"><button class="hb small" id="btnClearSeq">CLEAR PAD STEPS</button><button class="hb small" id="btnOpenMic">PAD SAMPLE / AUTO-TUNE &#10530;</button></div>
+          <div class="row3" style="margin-top:6px"><button class="hb small" id="btnClearSeq">CLEAR PAD STEPS</button><button type="button" class="hb small mach-clr-pat" id="btnClrPatNpc" data-clr-machine="npc">CLEAR PATTERN</button><button class="hb small" id="btnOpenMic">PAD SAMPLE / AUTO-TUNE &#10530;</button></div>
         </div>
       </div>
     </div>
@@ -1797,7 +1800,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
           <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
             <button class="bass-mbtn" id="bSustain" style="padding:6px 10px">SUSTAIN: OFF</button>
             <button class="bass-mbtn" id="bPatLoad" style="padding:6px 10px">808 GROOVE</button>
-            <button class="bass-mbtn" id="bPatClr" style="padding:6px 10px">CLEAR</button>
+            <button type="button" class="bass-mbtn mach-clr-pat" id="bPatClr" data-clr-machine="808" style="padding:6px 10px">CLEAR PATTERN</button>
           </div>
         </div>
         <div class="bass-keys" id="bassKeys"></div>
@@ -1849,7 +1852,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
         <div class="hh-pads" id="hhPads"></div>
         <div class="hh-acts">
           <button type="button" class="hh-tog" id="hhPatLoad">&#9889; TRAP PRESET</button>
-          <button type="button" class="hh-tog" id="hhPatClr">CLEAR BAR</button>
+          <button type="button" class="hh-tog mach-clr-pat" id="hhPatClr" data-clr-machine="hihat">CLEAR PATTERN</button>
           <span class="status" id="hhStatus" style="margin:0;flex:1;text-align:right">Tap pads or hold XY pad for up to 30s BPM-synced rolls.</span>
         </div>
       </div>
@@ -1916,7 +1919,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
           <select id="ghOct" aria-label="Octave"><option value="2">OCT 2</option><option value="3" selected>OCT 3</option><option value="4">OCT 4</option><option value="5">OCT 5</option></select>
           <select id="ghScale" aria-label="Scale"><option value="minor" selected>MINOR</option><option value="phrygian">PHRYGIAN</option><option value="dorian">DORIAN</option><option value="pentatonic">PENTATONIC</option><option value="chromatic">CHROMATIC</option></select>
           <button type="button" class="gh-mini-btn" id="ghArpLoad">&#9889; ARP</button>
-          <button type="button" class="gh-mini-btn" id="ghPatClr">CLEAR</button>
+          <button type="button" class="gh-mini-btn mach-clr-pat" id="ghPatClr" data-clr-machine="grain">CLEAR PATTERN</button>
         </div>
         <div class="gh-pads" id="ghPads"></div>
       </div>
@@ -2025,7 +2028,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
               </div>
             </div>
           </div>
-          <div class="row2"><button type="button" class="hb small" id="btnFxReset">RESET ALL FX</button><button type="button" class="hb small" id="btnFxAutoTune">MIC &amp; AUTO-TUNE &#10530;</button></div>
+          <div class="row3"><button type="button" class="hb small" id="btnFxReset">RESET ALL FX</button><button type="button" class="hb small mach-clr-pat" id="btnClrPatFx" data-clr-machine="fx">CLEAR PATTERN</button><button type="button" class="hb small" id="btnFxAutoTune">MIC &amp; AUTO-TUNE &#10530;</button></div>
         </div>
 
         <div class="section">
@@ -2074,10 +2077,13 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
         <div class="knob ctl"><label>VOLUME <b id="lblVol">100%</b></label><input type="range" id="vol" min="0" max="150" step="1" value="100"></div>
         <div class="knob ctl"><label>PITCH <b id="lblPitch">0 st</b></label><input type="range" id="pitch" min="-12" max="12" step="1" value="0"></div>
         <div class="knob ctl"><label>START TRIM <b id="lblTrim">0%</b></label><input type="range" id="trim" min="0" max="85" step="1" value="0"></div>
-        <div class="row3" style="margin-top:6px">
+        <div class="row2" style="margin-top:6px">
           <button class="hb small" id="btnPreview">&#9654; PREVIEW</button>
           <button class="hb small" id="btnGotoPads2">OPEN PADS</button>
+        </div>
+        <div class="row2" style="margin-top:6px">
           <button class="hb small" id="btnReset">RESET PAD</button>
+          <button type="button" class="hb small mach-clr-pat" id="btnClrPatMic" data-clr-machine="mic">CLEAR PATTERN</button>
         </div>
 
         <div class="section" id="autoTunePanel" style="margin-top:10px">
@@ -3587,10 +3593,50 @@ function seroLoadHit(idx,silent){
   seroStatus("Loaded Hit “"+hit.name+"” ("+buf.duration.toFixed(2)+"s). Tap pads S1–S8 or PLAY LOOP.","ok");
   if(!silent)seroPlay(0,0,true);
 }
-var SERO={buf:null,name:"",slice:-1,pitch:0,filter:100,level:100,oct:0,mode:"pads",src:null,peaks:null};
 var NSL=8;
+var SERO_MIN_GAP=0.015;
+function seroDefaultPoints(){
+  var pts=[];
+  for(var i=0;i<=NSL;i++) pts.push(i/NSL);
+  return pts;
+}
+function seroNormalizePoints(arr){
+  if(!Array.isArray(arr)||arr.length!==NSL+1) return seroDefaultPoints();
+  var pts=arr.map(function(v){var n=+v; return isFinite(n)?Math.max(0,Math.min(1,n)):0;});
+  pts[0]=0; pts[NSL]=1;
+  for(var i=1;i<NSL;i++){
+    var minV=pts[i-1]+SERO_MIN_GAP;
+    var maxV=1-(NSL-i)*SERO_MIN_GAP;
+    pts[i]=Math.max(minV,Math.min(maxV,pts[i]));
+  }
+  return pts;
+}
+function seroGetPoints(){
+  if(!SERO.slicePoints||SERO.slicePoints.length!==NSL+1) SERO.slicePoints=seroDefaultPoints();
+  return SERO.slicePoints;
+}
+function seroRailCssHeight(cssH){
+  return Math.round(Math.min(34,Math.max(24,cssH*0.20)));
+}
+var SERO={buf:null,name:"",slice:-1,pitch:0,filter:100,level:100,oct:0,mode:"pads",src:null,peaks:null,slicePoints:seroDefaultPoints(),pendingSlicePoints:null,dragCut:-1,dragPointerId:null};
 function seroStatus(msg,cls){soulStatus(msg,cls);}
-function sliceRange(buf,k){var n=buf.length;return [Math.floor(n*k/NSL),Math.floor(n*(k+1)/NSL)];}
+function sliceRange(buf,k){
+  var n=buf.length;
+  var pts=seroGetPoints();
+  var kk=Math.max(0,Math.min(NSL-1,k|0));
+  var a=Math.floor(n*pts[kk]);
+  var b=Math.floor(n*pts[kk+1]);
+  if(b<=a) b=Math.min(n,a+1);
+  return [a,b];
+}
+function seroSliceAtFrac(frac){
+  var pts=seroGetPoints();
+  var f=Math.max(0,Math.min(1,frac));
+  for(var k=0;k<NSL;k++){
+    if(f<pts[k+1]||k===NSL-1) return k;
+  }
+  return NSL-1;
+}
 function seroFilterHz(){var l=SERO.filter/100;return l>=0.995?20000:200*Math.pow(18000/200,l);}
 function seroStopVoice(){if(SERO.src){try{SERO.src.stop();}catch(e){}SERO.src=null;}if(typeof playheadStop==="function")playheadStop();}
 function seroPlay(k,extraSemis,whole,whenArg){
@@ -3656,38 +3702,112 @@ function drawWaveOn(cv,mini){
     }
     return;
   }
+  var pts=seroGetPoints();
+  var cssH=rect.height||cv.height/dpr;
+  var railH=mini?0:Math.round(seroRailCssHeight(cssH)*dpr);
+  var waveH=Math.max(10,H-railH);
   var cols=Math.floor(W/dpr);
   var pk=computePeaks(buf,cols);
   var active=(SERO.slice>=0 && performance.now()<(SERO.activeUntil||0))?SERO.slice:-1;
   var sel=SERO.slice;
-  // slice backgrounds
+  var dragCut=mini?-1:(SERO.dragCut|0);
+  // slice backgrounds inside waveform region
   for(var k=0;k<NSL;k++){
-    var x0=k*W/NSL, x1=(k+1)*W/NSL;
-    if(k===active){g.fillStyle="rgba(255,190,80,.28)";g.fillRect(x0,0,x1-x0,H);}
-    else if(k===sel){g.fillStyle="rgba(170,110,255,.18)";g.fillRect(x0,0,x1-x0,H);}
-    else if(k%2){g.fillStyle="rgba(255,255,255,.025)";g.fillRect(x0,0,x1-x0,H);}
+    var x0=pts[k]*W, x1=pts[k+1]*W;
+    if(k===active){g.fillStyle="rgba(255,190,80,.28)";g.fillRect(x0,0,x1-x0,waveH);}
+    else if(k===sel){g.fillStyle="rgba(170,110,255,.18)";g.fillRect(x0,0,x1-x0,waveH);}
+    else if(k%2){g.fillStyle="rgba(255,255,255,.025)";g.fillRect(x0,0,x1-x0,waveH);}
   }
-  // waveform
-  var mid=H/2;
+  // waveform peaks
+  var mid=waveH/2;
+  var sliceIdx=0;
   for(var c=0;c<cols;c++){
-    var x=c*dpr, t=(c/cols)*NSL, kk=Math.floor(t);
+    var frac=c/cols;
+    while(sliceIdx<NSL-1 && frac>=pts[sliceIdx+1]) sliceIdx++;
+    var x=c*dpr, kk=sliceIdx;
     var col=(kk===active)?"#ffd27a":"#c79bff";
     g.fillStyle=col;
     if(kk===active){g.shadowColor="#ffb02e";g.shadowBlur=8*dpr;} else {g.shadowColor="#a86bff";g.shadowBlur=4*dpr;}
-    var y1=mid-pk[c][1]*mid*0.92, y2=mid-pk[c][0]*mid*0.92;
+    var y1=mid-pk[c][1]*mid*0.90, y2=mid-pk[c][0]*mid*0.90;
     g.fillRect(x,y1,Math.max(1,dpr*0.9),Math.max(1*dpr,y2-y1));
   }
   g.shadowBlur=0;
-  // slice markers
+  // dedicated bottom handle rail beneath waveform
+  if(!mini && railH>0){
+    g.fillStyle="#160b26";
+    g.fillRect(0,waveH,W,railH);
+    g.fillStyle="rgba(199,155,255,.28)";
+    g.fillRect(0,waveH,W,Math.max(1,dpr));
+  }
+  // white vertical slice cut lines + yellow circular grab handles beneath them
+  var handleCy=waveH+railH*0.54;
+  var baseR=Math.max(6.5,Math.min(10,(railH/dpr)*0.30))*dpr;
+  for(k=1;k<NSL;k++){
+    var lx=Math.round(pts[k]*W);
+    var isDrag=(k===dragCut);
+    var lw=isDrag?Math.max(2,2.4*dpr):Math.max(1.5,1.4*dpr);
+    if(isDrag){
+      g.shadowColor="#facc15";
+      g.shadowBlur=10*dpr;
+      g.fillStyle="#fffbe6";
+    }else{
+      g.shadowBlur=0;
+      g.fillStyle="rgba(255,255,255,.88)";
+    }
+    var lineBottom=mini?H:handleCy;
+    g.fillRect(lx-lw*0.5,0,lw,lineBottom);
+    g.shadowBlur=0;
+    if(!mini && railH>0){
+      var hr=isDrag?baseR*1.25:baseR;
+      if(isDrag){
+        g.beginPath();
+        g.arc(lx,handleCy,hr+4.5*dpr,0,Math.PI*2);
+        g.fillStyle="rgba(250,204,21,.34)";
+        g.fill();
+      }
+      g.save();
+      g.shadowColor=isDrag?"rgba(253,224,71,.95)":"rgba(0,0,0,.65)";
+      g.shadowBlur=(isDrag?12:5)*dpr;
+      g.beginPath();
+      g.arc(lx,handleCy,hr,0,Math.PI*2);
+      g.fillStyle=isDrag?"#fef08a":"#facc15";
+      g.fill();
+      g.lineWidth=(isDrag?2.2:1.8)*dpr;
+      g.strokeStyle=isDrag?"#ffffff":"#1a0d2c";
+      g.stroke();
+      g.restore();
+      // crisp center pip
+      g.beginPath();
+      g.arc(lx,handleCy,Math.max(1.5,1.8*dpr),0,Math.PI*2);
+      g.fillStyle="#1a0d2c";
+      g.fill();
+    }
+  }
+  // slice numbers
   g.font="bold "+((mini?8:11)*dpr)+"px sans-serif";g.textAlign="left";
-  for(k=1;k<NSL;k++){var x=Math.round(k*W/NSL);g.fillStyle="rgba(255,255,255,.75)";g.fillRect(x,0,Math.max(1,dpr),H);}
-  for(k=0;k<NSL;k++){g.fillStyle=(k===active)?"#ffe1a3":"#e2d2ff";g.fillText(String(k+1),k*W/NSL+3*dpr,(mini?9:13)*dpr);}
-  if(active>=0){g.strokeStyle="#ffd27a";g.lineWidth=2*dpr;g.strokeRect(active*W/NSL+dpr,dpr,W/NSL-2*dpr,H-2*dpr);}
+  for(k=0;k<NSL;k++){
+    var sx0=pts[k]*W, sx1=pts[k+1]*W;
+    if(sx1-sx0>12*dpr){
+      g.fillStyle=(k===active)?"#ffe1a3":"#e2d2ff";
+      g.fillText(String(k+1),sx0+3*dpr,(mini?9:13)*dpr);
+    }
+  }
+  if(active>=0){
+    var ax0=pts[active]*W, ax1=pts[active+1]*W;
+    g.strokeStyle="#ffd27a";g.lineWidth=2*dpr;
+    g.strokeRect(ax0+dpr,dpr,Math.max(2*dpr,ax1-ax0-2*dpr),waveH-2*dpr);
+  }
 }
 function drawSeroWave(){var cv=$("seroWave");if(cv&&cv.offsetParent!==null)drawWaveOn(cv,false);$("seroEmpty").style.display=SERO.buf?"none":"flex";}
 function drawRackSero(){var cv=$("rSeroWave");if(cv&&cv.offsetParent!==null)drawWaveOn(cv,true);}
 function seroSetBuffer(buf,name){
-  SERO.buf=buf;SERO.name=name;SERO.slice=-1;
+  SERO.buf=buf;SERO.name=name;SERO.slice=-1;SERO.dragCut=-1;SERO.dragPointerId=null;
+  if(SERO.pendingSlicePoints){
+    SERO.slicePoints=seroNormalizePoints(SERO.pendingSlicePoints);
+    SERO.pendingSlicePoints=null;
+  }else{
+    SERO.slicePoints=seroDefaultPoints();
+  }
   $("seroName").textContent=name.toUpperCase()+"  "+buf.duration.toFixed(2)+"s";
   $("seroSliceLbl").textContent="SLICE --";
   document.querySelectorAll("#slicePads .spad").forEach(function(el){el.classList.remove("sel");});
@@ -3776,13 +3896,88 @@ function buildSero(){
   ["dragenter","dragover"].forEach(function(ev){box.addEventListener(ev,function(e){e.preventDefault();box.classList.add("drag");});});
   ["dragleave","drop"].forEach(function(ev){box.addEventListener(ev,function(e){e.preventDefault();box.classList.remove("drag");});});
   box.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)seroLoadFile(f);});
-  $("seroWave").addEventListener("pointerdown",function(e){
-    e.preventDefault();
-    if(!SERO.buf){$("seroFile").click();return;}
-    var r=this.getBoundingClientRect();
-    var k=Math.floor((e.clientX-r.left)/r.width*NSL); k=Math.max(0,Math.min(NSL-1,k));
-    seroPlay(k);
-  });
+  (function(){
+    var cv=$("seroWave");
+    function hitCutHandle(px,py,r){
+      var pts=seroGetPoints();
+      var railCssH=seroRailCssHeight(r.height||184);
+      var railTop=r.height-railCssH;
+      var inRail=(py>=railTop-8);
+      var maxDist=inRail?28:11;
+      var bestK=-1, bestD=Infinity;
+      for(var k=1;k<NSL;k++){
+        var hx=pts[k]*r.width;
+        var d=Math.abs(px-hx);
+        if(d<=maxDist && d<bestD){bestD=d;bestK=k;}
+      }
+      return bestK;
+    }
+    function updateCutPosition(k,clientX,r){
+      var pts=seroGetPoints();
+      var raw=(clientX-r.left)/Math.max(1,r.width);
+      var minV=pts[k-1]+SERO_MIN_GAP;
+      var maxV=pts[k+1]-SERO_MIN_GAP;
+      var clamped=Math.max(minV,Math.min(maxV,raw));
+      pts[k]=clamped;
+      if(SERO.buf && $("seroSliceLbl")){
+        $("seroSliceLbl").textContent="CUT "+k+" · "+(clamped*SERO.buf.duration).toFixed(2)+"s";
+      }
+      drawSeroWave();
+      drawRackSero();
+    }
+    cv.addEventListener("pointerdown",function(e){
+      e.preventDefault();
+      if(!SERO.buf){$("seroFile").click();return;}
+      var r=cv.getBoundingClientRect();
+      var px=e.clientX-r.left, py=e.clientY-r.top;
+      var hitK=hitCutHandle(px,py,r);
+      if(hitK>=1){
+        SERO.dragCut=hitK;
+        SERO.dragPointerId=e.pointerId;
+        try{cv.setPointerCapture(e.pointerId);}catch(err){}
+        cv.style.cursor="ew-resize";
+        updateCutPosition(hitK,e.clientX,r);
+        return;
+      }
+      var frac=px/Math.max(1,r.width);
+      var k=seroSliceAtFrac(frac);
+      seroPlay(k);
+    });
+    cv.addEventListener("pointermove",function(e){
+      if(!SERO.buf) return;
+      var r=cv.getBoundingClientRect();
+      if(SERO.dragCut>=1 && (SERO.dragPointerId===null || e.pointerId===SERO.dragPointerId)){
+        e.preventDefault();
+        updateCutPosition(SERO.dragCut,e.clientX,r);
+        return;
+      }
+      var hitK=hitCutHandle(e.clientX-r.left,e.clientY-r.top,r);
+      cv.style.cursor=hitK>=1?"ew-resize":"pointer";
+    });
+    function finishDrag(e){
+      if(SERO.dragCut<1) return;
+      if(SERO.dragPointerId!==null && e && e.pointerId!==SERO.dragPointerId) return;
+      var k=SERO.dragCut;
+      var pid=SERO.dragPointerId;
+      SERO.dragCut=-1;
+      SERO.dragPointerId=null;
+      try{if(pid!==null)cv.releasePointerCapture(pid);}catch(err){}
+      cv.style.cursor="pointer";
+      drawSeroWave();
+      drawRackSero();
+      if(SERO.buf){
+        seroStatus("Cut "+k+" set to "+(seroGetPoints()[k]*SERO.buf.duration).toFixed(2)+"s. Tap S"+k+" or S"+(k+1)+" to audition.","ok");
+      }
+    }
+    cv.addEventListener("pointerup",finishDrag);
+    cv.addEventListener("pointercancel",finishDrag);
+    window.__seroAPI={
+      getSlicePoints:function(){return seroGetPoints().slice();},
+      setSlicePoints:function(arr){SERO.slicePoints=seroNormalizePoints(arr);drawSeroWave();drawRackSero();return SERO.slicePoints.slice();},
+      resetSlicePoints:function(){SERO.slicePoints=seroDefaultPoints();SERO.dragCut=-1;drawSeroWave();drawRackSero();},
+      getSliceRange:function(k){return SERO.buf?sliceRange(SERO.buf,k):null;}
+    };
+  })();
   var sp=$("slicePads");
   [4,5,6,7,0,1,2,3].forEach(function(k){if(k>=NSL)return;(function(k){
     var el=document.createElement("div");el.className="spad";el.dataset.k=k;
@@ -3831,7 +4026,7 @@ function buildSero(){
   $("seroPlayLoop").addEventListener("click",function(){seroPlay(0,0,true);if(SERO.buf)seroStatus("Playing the full loop \u201C"+SERO.name+"\u201D.");});
   $("seroStopLoop").addEventListener("click",function(){seroStopVoice();});
   $("seroClear").addEventListener("click",function(){
-    seroStopVoice();SERO.buf=null;SERO.name="";SERO.slice=-1;$("seroSelect").value="";
+    seroStopVoice();SERO.buf=null;SERO.name="";SERO.slice=-1;SERO.dragCut=-1;SERO.dragPointerId=null;SERO.slicePoints=seroDefaultPoints();$("seroSelect").value="";
     $("seroName").textContent="NO SAMPLE LOADED";$("seroSliceLbl").textContent="SLICE --";
     document.querySelectorAll("#slicePads .spad").forEach(function(el){el.classList.remove("sel");});
     drawSeroWave();drawRackSero();seroStatus("Sample cleared.");
@@ -4837,13 +5032,7 @@ window.MPCTest={
     if(window.mseqRender) window.mseqRender();
     flashBassBtn(this, "LOADED!");
   });
-  if($("bPatClr")) $("bPatClr").addEventListener("click", function(){
-    var off=activeBar*STEPS;
-    for(var k=0;k<16;k++) bSteps[off+k]=-1;
-    renderBassSeq();
-    if(window.mseqRender) window.mseqRender();
-    flashBassBtn(this, "CLEARED!");
-  });
+  /* #bPatClr wired by unified clearMachinePattern (all bars) */
 
   var binds=[["bGlide","bGlideVal",function(v){return v+"ms";}],["bDrive","bDriveVal",function(v){return v+"%";}],["bDecay","bDecayVal",function(v){return (v/100).toFixed(2)+"s";}],["bTone","bToneVal",function(v){return v+"Hz";}],["bLvl","bLvlVal",function(v){return v+"%";}],["bPitch","bPitchVal",function(v){var n=+v;return (n>0?"+":"")+n+" st";}]];
   binds.forEach(function(x){var el=$(x[0]),lb=$(x[1]);if(el&&lb)el.addEventListener("input",function(){lb.textContent=x[2](el.value);if(x[0]==="bPitch"){refreshBassPads();renderBassSeq();if(window.mseqRender)window.mseqRender();}});});
@@ -5679,6 +5868,7 @@ window.MPCTest={
         level: SERO.level,
         oct: SERO.oct,
         mode: SERO.mode,
+        slicePoints: seroGetPoints().slice(),
         steps: barApi ? barApi.getSeroSteps().slice(0, MAX_STEPS) : []
       },
       bass: {
@@ -5737,6 +5927,11 @@ window.MPCTest={
       if(typeof data.sero.filter === "number"){ SERO.filter = data.sero.filter; if($("seroFilter")){$("seroFilter").value=SERO.filter;$("seroFilter").dispatchEvent(new Event("input"));} }
       if(typeof data.sero.level === "number"){ SERO.level = data.sero.level; if($("seroLevel")){$("seroLevel").value=SERO.level;$("seroLevel").dispatchEvent(new Event("input"));} }
       if(typeof data.sero.oct === "number") SERO.oct = data.sero.oct;
+      if(Array.isArray(data.sero.slicePoints) && data.sero.slicePoints.length === NSL + 1){
+        SERO.slicePoints = seroNormalizePoints(data.sero.slicePoints);
+        SERO.pendingSlicePoints = SERO.slicePoints.slice();
+        if(SERO.buf){ drawSeroWave(); drawRackSero(); }
+      }
       if(data.sero.loopVal && $("seroSelect")){
         var targetFolder = String(data.sero.loopVal).indexOf("hit:")===0 ? "hits" : "loops";
         if(typeof populateSeroSelect==="function") populateSeroSelect(targetFolder);
@@ -6357,7 +6552,7 @@ window.MPCTest={
     renderHHLane();
     if(window.__fsSeqAPI) window.__fsSeqAPI.refresh();
   }
-  if($("hhPatClr")) $("hhPatClr").addEventListener("click", clearHHBar);
+  /* #hhPatClr wired by unified clearMachinePattern (all bars) */
   if($("mseqClrHihat")) $("mseqClrHihat").addEventListener("click", clearHHBar);
   if($("mseqClrAll")) $("mseqClrAll").addEventListener("click", clearHHBar);
 
@@ -6889,9 +7084,77 @@ window.MPCTest={
     renderGHLane();
     if(window.__fsSeqAPI) window.__fsSeqAPI.refresh();
   }
-  if($("ghPatClr")) $("ghPatClr").addEventListener("click", clearGHBar);
+  /* #ghPatClr wired by unified clearMachinePattern (all bars) */
   if($("mseqClrGrain")) $("mseqClrGrain").addEventListener("click", clearGHBar);
   if($("mseqClrAll")) $("mseqClrAll").addEventListener("click", clearGHBar);
+
+  /* === TDGS-34: PER-MACHINE CLEAR PATTERN (ALL BARS) === */
+  function flashClearPatBtn(btn){
+    if(!btn) return;
+    if(!btn.getAttribute("data-orig-lbl")) btn.setAttribute("data-orig-lbl", btn.textContent);
+    btn.textContent = "CLEARED";
+    btn.classList.add("cleared-flash");
+    clearTimeout(btn._clrFlashT);
+    btn._clrFlashT = setTimeout(function(){
+      btn.textContent = btn.getAttribute("data-orig-lbl") || "CLEAR PATTERN";
+      btn.classList.remove("cleared-flash");
+    }, 900);
+  }
+  function clearMachinePattern(machine, btnEl){
+    var barApi = window.__mseqBarAPI;
+    if(machine === "sero"){
+      var ss = barApi && barApi.getSeroSteps ? barApi.getSeroSteps() : window.seroStepsRef;
+      if(ss && ss.fill) ss.fill(null);
+      if(typeof seroStatus === "function") seroStatus("Sero Slicer pattern cleared across all bars.", "ok");
+    } else if(machine === "npc"){
+      for(var p=0; p<NP; p++){
+        if(pads[p] && pads[p].steps) pads[p].steps.fill(false);
+      }
+      if(typeof status === "function") status("NPC-27 pattern cleared across all bars.", "ok");
+    } else if(machine === "808"){
+      if(window.__bassAPI && window.__bassAPI.steps) window.__bassAPI.steps.fill(-1);
+    } else if(machine === "hihat"){
+      if(window.__hihatAPI && window.__hihatAPI.steps) window.__hihatAPI.steps.fill(null);
+      if($("hhStatus")) $("hhStatus").textContent = "Hat Man pattern cleared across all bars.";
+    } else if(machine === "grain"){
+      if(window.__grainAPI && window.__grainAPI.steps) window.__grainAPI.steps.fill(null);
+      if($("ghStatus")) $("ghStatus").textContent = "Grain Hammer pattern cleared across all bars.";
+    } else if(machine === "fx"){
+      if(window.__fxvAPI && window.__fxvAPI.steps){
+        var fst = window.__fxvAPI.steps;
+        for(var fi=0; fi<fst.length; fi++){
+          if(fst[fi] && fst[fi].t === "fx") fst[fi] = null;
+        }
+      }
+      if($("fxStatus")) $("fxStatus").textContent = "FX & Grit pattern cleared across all bars.";
+    } else if(machine === "mic"){
+      if(window.__fxvAPI && window.__fxvAPI.steps){
+        var mst = window.__fxvAPI.steps;
+        for(var mi=0; mi<mst.length; mi++){
+          if(mst[mi] && mst[mi].t === "mic") mst[mi] = null;
+        }
+      }
+      if($("smpStatus")) $("smpStatus").textContent = "Mic pattern cleared across all bars.";
+    }
+    if(barApi && typeof barApi.refresh === "function") barApi.refresh();
+    else {
+      if(typeof renderSteps === "function") renderSteps();
+      if(window.__bassAPI) window.__bassAPI.render();
+      if(window.__hihatAPI) window.__hihatAPI.render();
+      if(window.__grainAPI) window.__grainAPI.render();
+      if(window.__fxvAPI) window.__fxvAPI.render();
+      if(window.__micLaneRender) window.__micLaneRender();
+      if(window.mseqRender) window.mseqRender();
+      if(window.__fsSeqAPI) window.__fsSeqAPI.refresh();
+    }
+    flashClearPatBtn(btnEl);
+  }
+  window.clearMachinePattern = clearMachinePattern;
+  document.querySelectorAll(".mach-clr-pat[data-clr-machine]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      clearMachinePattern(this.getAttribute("data-clr-machine"), this);
+    });
+  });
 
   function renderGHLane(){
     var el = $("mseqGrain");
