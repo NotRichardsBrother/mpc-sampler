@@ -2661,6 +2661,153 @@ body[data-skin="sparkle"] #view-mixer .face.mixerface::before{background:url("sk
 body[data-skin="sparkle"] .expander:not(#view-mixer) .face,body[data-skin="sparkle"] #view-mpc .face,body[data-skin="sparkle"] #view-soul .face,body[data-skin="sparkle"] #view-bass .face,body[data-skin="sparkle"] #view-hihat .face,body[data-skin="sparkle"] #view-grain .face,body[data-skin="sparkle"] #view-fx .face,body[data-skin="sparkle"] #view-mic .face{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.44)),url("skins/sparkle/open-bg-sparkle-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
 body[data-skin="sparkle"] #liveMixerDrawer{background-image:linear-gradient(180deg,rgba(6,8,12,.42),rgba(6,8,12,.54)),url("skins/sparkle/open-bg-sparkle-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
 body[data-skin="sparkle"] #rackBack .rb-unit{background-image:linear-gradient(180deg,rgba(6,8,12,.34),rgba(6,8,12,.46)),url("skins/sparkle/open-bg-sparkle-v1.jpg?v=2.5") !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important;}
+
+/* === RAWRAX v2.6: PRESS-AND-HOLD METRO VOLUME SLIDER POPUP === */
+#metroVolPop{
+  position:fixed;
+  z-index:10050;
+  display:none;
+  width:214px;
+  max-width:calc(100vw - 16px);
+  padding:10px 12px 11px;
+  border-radius:10px;
+  box-sizing:border-box;
+  background:linear-gradient(180deg,#2d323b,#161920);
+  border:1.5px solid #d4a843;
+  box-shadow:0 10px 28px rgba(0,0,0,.78),0 0 14px rgba(245,197,66,.22),inset 0 1px 0 rgba(255,255,255,.14);
+  color:#f8fafc;
+  font-family:"Courier New",monospace;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  --mvp-accent:#f5c542;
+  --mvp-accent-dim:#b87e10;
+  --mvp-track:#0d1016;
+  --mvp-thumb-border:#fffbeb;
+  --mvp-val-color:#fde68a;
+  --mvp-border:#d4a843;
+  --mvp-bg-bot:#161920;
+}
+#metroVolPop.open{display:block;animation:mvpPopIn .12s ease-out;}
+@keyframes mvpPopIn{from{opacity:0;transform:translateY(6px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}
+#metroVolPop .mvp-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:8px;gap:8px;
+}
+#metroVolPop .mvp-title{
+  font-size:10px;font-weight:900;letter-spacing:1.2px;
+  color:rgba(248,250,252,.82);
+}
+#metroVolPop .mvp-val{
+  font-size:12px;font-weight:900;letter-spacing:.6px;
+  color:var(--mvp-val-color);
+  min-width:40px;text-align:right;
+}
+#metroVolPop .mvp-slider-row{
+  display:flex;align-items:center;gap:7px;
+}
+#metroVolPop .mvp-end{
+  font-size:9px;font-weight:800;letter-spacing:.3px;
+  color:rgba(226,232,240,.62);flex:0 0 auto;
+}
+#metroVolPop .mvp-slider{
+  -webkit-appearance:none;appearance:none;
+  flex:1 1 auto;width:100%;height:8px;border-radius:999px;
+  outline:none;cursor:pointer;margin:0;
+  background:linear-gradient(90deg,var(--mvp-accent) 0%,var(--mvp-accent) var(--mv-pct,50%),var(--mvp-track) var(--mv-pct,50%),var(--mvp-track) 100%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.7);
+}
+#metroVolPop .mvp-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffffff 0%,var(--mvp-accent) 42%,var(--mvp-accent-dim) 100%);
+  border:2px solid var(--mvp-thumb-border);
+  box-shadow:0 2px 6px rgba(0,0,0,.65);
+  cursor:pointer;
+}
+#metroVolPop .mvp-slider::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffffff 0%,var(--mvp-accent) 42%,var(--mvp-accent-dim) 100%);
+  border:2px solid var(--mvp-thumb-border);
+  box-shadow:0 2px 6px rgba(0,0,0,.65);
+  cursor:pointer;
+}
+#metroVolPop .mvp-caret{
+  position:absolute;bottom:-7px;left:50%;
+  width:12px;height:12px;
+  transform:translateX(-50%) rotate(45deg);
+  background:var(--mvp-bg-bot);
+  border-right:1.5px solid var(--mvp-border);
+  border-bottom:1.5px solid var(--mvp-border);
+  pointer-events:none;
+}
+/* Non-default skins for #metroVolPop — ZERO GOLD */
+body[data-skin="wood"] #metroVolPop{
+  background:linear-gradient(180deg,#3f2412,#1e1108);
+  border-color:#8a552e;
+  box-shadow:0 10px 28px rgba(0,0,0,.82),inset 0 1px 0 rgba(214,158,104,.22);
+  color:#f7e8d6;
+  --mvp-accent:#c48a5a;
+  --mvp-accent-dim:#7c4c28;
+  --mvp-track:#120904;
+  --mvp-thumb-border:#f7e8d6;
+  --mvp-val-color:#ebd0b3;
+  --mvp-border:#8a552e;
+  --mvp-bg-bot:#1e1108;
+}
+body[data-skin="burnt"] #metroVolPop{
+  background:linear-gradient(180deg,#2a1d18,#120c0a);
+  border-color:#7c3e26;
+  box-shadow:0 10px 28px rgba(0,0,0,.84),0 0 12px rgba(224,100,56,.22),inset 0 1px 0 rgba(255,160,120,.14);
+  color:#f2e5dc;
+  --mvp-accent:#e06438;
+  --mvp-accent-dim:#8c3216;
+  --mvp-track:#0b0706;
+  --mvp-thumb-border:#ffd8c8;
+  --mvp-val-color:#ff9e78;
+  --mvp-border:#7c3e26;
+  --mvp-bg-bot:#120c0a;
+}
+body[data-skin="alien"] #metroVolPop{
+  background:linear-gradient(180deg,#1d0d3b,#0c051c);
+  border-color:#a855f7;
+  box-shadow:0 10px 28px rgba(0,0,0,.85),0 0 16px rgba(34,211,238,.26),inset 0 1px 0 rgba(192,132,252,.25);
+  color:#e0f7ff;
+  --mvp-accent:#22d3ee;
+  --mvp-accent-dim:#7e22ce;
+  --mvp-track:#080314;
+  --mvp-thumb-border:#cffafe;
+  --mvp-val-color:#67e8f9;
+  --mvp-border:#a855f7;
+  --mvp-bg-bot:#0c051c;
+}
+body[data-skin="graff"] #metroVolPop{
+  background:linear-gradient(180deg,#2e343c,#16191e);
+  border-color:#6b7685;
+  box-shadow:0 10px 28px rgba(0,0,0,.82),inset 0 1px 0 rgba(226,232,240,.14);
+  color:#f1f5f9;
+  --mvp-accent:#38bdf8;
+  --mvp-accent-dim:#0369a1;
+  --mvp-track:#0d1014;
+  --mvp-thumb-border:#e2e8f0;
+  --mvp-val-color:#7dd3fc;
+  --mvp-border:#6b7685;
+  --mvp-bg-bot:#16191e;
+}
+body[data-skin="sparkle"] #metroVolPop{
+  background:linear-gradient(180deg,#3a1146,#1b0724);
+  border-color:#e879f9;
+  box-shadow:0 10px 28px rgba(0,0,0,.84),0 0 16px rgba(244,114,182,.28),inset 0 1px 0 rgba(249,168,212,.25);
+  color:#fdf2f8;
+  --mvp-accent:#f472b6;
+  --mvp-accent-dim:#a21caf;
+  --mvp-track:#120418;
+  --mvp-thumb-border:#fce7f3;
+  --mvp-val-color:#f9a8d4;
+  --mvp-border:#e879f9;
+  --mvp-bg-bot:#1b0724;
+}
 </style>
 </head>
 <body class="skin-v5">
@@ -2672,7 +2819,7 @@ body[data-skin="sparkle"] #rackBack .rb-unit{background-image:linear-gradient(18
         <img class="fp-crest-logo" src="skins/rawrax-logo-512.png" alt="RAWRAX" draggable="false">
       </div>
       <div class="fp-title">RAWRAX</div>
-      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.5</div>
+      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.6</div>
     </div>
     <nav class="fp-menu" aria-label="Studio Menu">
       <button type="button" class="fp-btn primary" id="fpEnterBtn">ENTER STUDIO</button>
@@ -3372,12 +3519,24 @@ body[data-skin="sparkle"] #rackBack .rb-unit{background-image:linear-gradient(18
   <button class="mb-btn" id="mbRec" type="button"><span class="leddot"></span>REC</button>
   <button class="mb-btn" id="mbSave" type="button">&#128190; SAVE</button>
   <button class="mb-btn" id="mbAi" type="button" aria-expanded="false" aria-controls="aiDrawer" title="Voice AI"><span class="ai-mic-ic">&#127897;</span>AI</button>
-  <button class="mb-btn" id="mbMetro" type="button" aria-pressed="false" title="Toggle Metronome"><span class="metro-led"></span>METRO</button>
+  <button class="mb-btn" id="mbMetro" type="button" aria-pressed="false" aria-haspopup="dialog" aria-controls="metroVolPop" aria-expanded="false" title="Toggle Metronome (Hold for Volume)"><span class="metro-led"></span>METRO</button>
   <div id="mbBpm">
     <button id="mbBpmDn" type="button" aria-label="BPM down">&minus;</button>
     <div><div id="mbBpmVal">90</div><small>BPM</small></div>
     <button id="mbBpmUp" type="button" aria-label="BPM up">+</button>
   </div>
+</div>
+<div id="metroVolPop" role="dialog" aria-label="Metronome Volume" aria-hidden="true">
+  <div class="mvp-hd">
+    <span class="mvp-title">METRO VOL</span>
+    <span class="mvp-val" id="metroVolVal">100%</span>
+  </div>
+  <div class="mvp-slider-row">
+    <span class="mvp-end">0%</span>
+    <input id="metroVolSlider" class="mvp-slider" type="range" min="0" max="200" step="1" value="100" aria-label="Metronome Volume" />
+    <span class="mvp-end">200%</span>
+  </div>
+  <div class="mvp-caret" id="metroVolCaret"></div>
 </div>
 
 <div id="aiDrawer" role="dialog" aria-label="RAWRAX Voice AI">
@@ -3544,7 +3703,7 @@ function barStopIndex(n){
 }
 function mkPads(){var a=[];for(var i=0;i<NP;i++){a.push({buf:null,raw:null,tuned:null,atOn:false,name:null,src:"DRUM",vol:1,pitch:0,trim:0,steps:new Array(MAX_STEPS).fill(false)});}return a;}
 var pads=mkPads();
-var selected=0, bpm=90, swing=0, metro=false, playing=false, recording=false, paused=false;
+var selected=0, bpm=90, swing=0, metro=false, metroVol=1, playing=false, recording=false, paused=false;
 var presetName="BOOM BAP";
 var hist=[];
 function $(id){return document.getElementById(id);}
@@ -4153,8 +4312,13 @@ function click(t,accent){
   // routed straight to masterGain: bypasses busIn, FX, filters, vinyl
   if(!ctx) return [];
   var st=safeTime(t);
+  var vol=(typeof metroVol==="number"&&isFinite(metroVol))?Math.max(0,Math.min(2,metroVol)):1;
+  if(vol<=0.001){
+    if(window.__rawraxClickLog){ window.__rawraxClickLog.push({time:st, accent:!!accent, ctxTime:ctx.currentTime, vol:0, peak:0}); }
+    return [];
+  }
   var out=masterGain||ctx.destination;
-  var f=accent?1760:1100, peak=accent?0.85:0.62;
+  var f=accent?1760:1100, peak=(accent?0.85:0.62)*vol;
   var o=ctx.createOscillator(), g=ctx.createGain();
   o.type="triangle"; safeSetVal(o.frequency,f*1.5,st); safeExpRamp(o.frequency,f,st+0.006);
   safeSetVal(g.gain,0.0001,st); g.gain.linearRampToValueAtTime(peak,st+0.002); safeExpRamp(g.gain,peak*0.65,st+0.008); safeExpRamp(g.gain,0.0001,st+0.055);
@@ -4167,7 +4331,7 @@ function click(t,accent){
   autoDisconnect(o,[o,g],waitMs+240);
   autoDisconnect(n,[n,hp,ng],waitMs+180);
   o.start(st); o.stop(st+0.065); n.start(st); n.stop(st+0.014);
-  if(window.__rawraxClickLog){ window.__rawraxClickLog.push({time:st, accent:!!accent, ctxTime:ctx.currentTime}); }
+  if(window.__rawraxClickLog){ window.__rawraxClickLog.push({time:st, accent:!!accent, ctxTime:ctx.currentTime, vol:vol, peak:peak}); }
   return [o,n];
 }
 var metroTimer=null, metroNext=0, metroBeat=0;
@@ -6252,7 +6416,124 @@ function toggleMetro(){
   } else stopStandaloneMetro();
 }
 if($("btnMetro"))$("btnMetro").addEventListener("click",toggleMetro);
-if($("mbMetro"))$("mbMetro").addEventListener("click",toggleMetro);
+/* === RAWRAX v2.6: Press-and-Hold METRO Volume Slider Popup === */
+(function(){
+  var METRO_VOL_KEY="rawrax_metro_vol";
+  var btn=$("mbMetro"), pop=$("metroVolPop"), slider=$("metroVolSlider"), valEl=$("metroVolVal"), caret=$("metroVolCaret");
+  if(!btn||!pop||!slider) return;
+  function loadMetroVol(){
+    try{
+      var raw=localStorage.getItem(METRO_VOL_KEY);
+      if(raw!==null&&raw!==""){
+        var n=parseFloat(raw);
+        if(isFinite(n)){
+          // Support stored percent (0..200)
+          return Math.max(0,Math.min(2,n/100));
+        }
+      }
+    }catch(e){}
+    return 1;
+  }
+  function setMetroVol(v,persist){
+    var clamped=Math.max(0,Math.min(2,isFinite(v)?v:1));
+    var pct=Math.round(clamped*100);
+    metroVol=pct/100;
+    slider.value=String(pct);
+    slider.style.setProperty("--mv-pct",(pct/2)+"%");
+    slider.setAttribute("aria-valuenow",String(pct));
+    slider.setAttribute("aria-valuetext",pct+"%");
+    if(valEl) valEl.textContent=pct+"%";
+    if(persist!==false){
+      try{ localStorage.setItem(METRO_VOL_KEY,String(pct)); }catch(e){}
+    }
+  }
+  function positionMetroVolPop(){
+    if(!pop.classList.contains("open")) return;
+    var r=btn.getBoundingClientRect();
+    var popW=pop.offsetWidth||214;
+    var vw=window.innerWidth||document.documentElement.clientWidth||412;
+    var vh=window.innerHeight||document.documentElement.clientHeight||915;
+    var cx=r.left+r.width/2;
+    var left=Math.max(8,Math.min(vw-popW-8,Math.round(cx-popW/2)));
+    var bottom=Math.max(8,Math.round(vh-r.top+10));
+    pop.style.left=left+"px";
+    pop.style.bottom=bottom+"px";
+    if(caret){
+      var caretX=Math.max(14,Math.min(popW-14,Math.round(cx-left)));
+      caret.style.left=caretX+"px";
+    }
+  }
+  function openMetroVolPop(){
+    pop.classList.add("open");
+    pop.setAttribute("aria-hidden","false");
+    btn.setAttribute("aria-expanded","true");
+    positionMetroVolPop();
+  }
+  function closeMetroVolPop(){
+    if(!pop.classList.contains("open")) return;
+    pop.classList.remove("open");
+    pop.setAttribute("aria-hidden","true");
+    btn.setAttribute("aria-expanded","false");
+  }
+  setMetroVol(loadMetroVol(),false);
+  window.__getMetroVol=function(){return metroVol;};
+  window.__setMetroVol=function(v){setMetroVol(v,true);};
+  window.__closeMetroVolPop=closeMetroVolPop;
+
+  slider.addEventListener("input",function(){
+    var pct=parseInt(this.value,10);
+    if(!isFinite(pct)) pct=100;
+    setMetroVol(pct/100,true);
+  });
+  pop.addEventListener("pointerdown",function(e){e.stopPropagation();});
+
+  var holdTimer=null, holdFired=false, suppressClickUntil=0, activePid=null;
+  function clearHold(){
+    if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
+    activePid=null;
+  }
+  if(typeof registerHeldPadReleaser==="function") registerHeldPadReleaser(clearHold);
+  btn.addEventListener("contextmenu",function(e){e.preventDefault();});
+  btn.addEventListener("pointerdown",function(e){
+    if(e.button&&e.button!==0) return;
+    holdFired=false;
+    clearHold();
+    activePid=e.pointerId;
+    holdTimer=setTimeout(function(){
+      holdTimer=null;
+      activePid=null;
+      holdFired=true;
+      suppressClickUntil=performance.now()+650;
+      openMetroVolPop();
+    },350);
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    btn.addEventListener(ev,function(e){ if(activePid===null||e.pointerId===activePid) clearHold(); });
+  });
+  btn.addEventListener("click",function(e){
+    clearHold();
+    if(holdFired||performance.now()<suppressClickUntil){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      holdFired=false;
+      return;
+    }
+    toggleMetro();
+  });
+
+  document.addEventListener("pointerdown",function(e){
+    if(!pop.classList.contains("open")) return;
+    if(pop.contains(e.target)||btn.contains(e.target)) return;
+    closeMetroVolPop();
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&pop.classList.contains("open")){
+      closeMetroVolPop();
+    }
+  });
+  window.addEventListener("resize",positionMetroVolPop);
+  window.addEventListener("orientationchange",function(){setTimeout(positionMetroVolPop,80);});
+})();
 $("bpm").addEventListener("input",function(){setBpm(+this.value);});
 $("swing").addEventListener("input",function(){swing=+this.value;syncTempoUI();});
 $("master").addEventListener("input",function(){audio();fxState.master=+this.value;$("lblMaster").textContent=this.value+"%";applyFx();});
