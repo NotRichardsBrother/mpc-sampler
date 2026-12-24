@@ -310,7 +310,9 @@ footer.ft{text-align:center;font-size:10px;color:#5f605c;padding-top:2px;letter-
 .rt-btn.play{background:linear-gradient(180deg,#278042,#18572b) !important;border-color:#4ade80 !important;color:#ecfff1 !important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;}
 .rt-btn.play.on{background:linear-gradient(180deg,#c92a2a,#8a1616) !important;border-color:#f87171 !important;color:#fff !important;}
 #mbar #mbPlay,.bigbtn.play,.fs-seq-btn.play{touch-action:manipulation;}
-body.skin-v5 .unit>.unit-grip,body:not(.skin-v5) .unit>.unit-grip{display:flex !important;align-items:center;justify-content:center;position:absolute;top:6px;left:8px;z-index:6;width:28px;height:24px;padding:0;border-radius:5px;border:1px solid rgba(255,255,255,.28);background:rgba(10,12,18,.78);color:#e2e8f0;font:900 13px/1 monospace;letter-spacing:-1px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.55);}
+body.skin-v5 .unit>.unit-grip,body:not(.skin-v5) .unit>.unit-grip{display:none !important;align-items:center;justify-content:center;position:absolute;top:6px;left:8px;z-index:9;width:28px;height:24px;padding:0;border-radius:5px;border:1px solid rgba(255,255,255,.32);background:rgba(10,12,18,.92);color:#e2e8f0;font:900 13px/1 monospace;letter-spacing:-1px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 10px rgba(0,0,0,.78);}
+body.skin-v5 .unit.dup-revealed:not(.acc-open)>.unit-grip,body:not(.skin-v5) .unit.dup-revealed:not(.acc-open)>.unit-grip{display:flex !important;}
+body.skin-v5 .unit.acc-open>.unit-grip,body:not(.skin-v5) .unit.acc-open>.unit-grip{display:none !important;}
 body.skin-v5 .unit>.unit-grip:active,body:not(.skin-v5) .unit>.unit-grip:active{cursor:grabbing;background:rgba(250,204,21,.28);border-color:#facc15;color:#fef08a;}
 body.skin-v5 .unit>.unit-dup-btn,body:not(.skin-v5) .unit>.unit-dup-btn{display:none !important;align-items:center;justify-content:center;position:absolute;top:31px;left:40px;right:auto;bottom:auto;z-index:9;height:21px;padding:0 8px;border-radius:5px;border:1px solid rgba(250,204,21,.82);background:rgba(15,18,28,.94);color:#fde68a;font:800 9.5px/1 "Courier New",monospace;letter-spacing:.9px;cursor:pointer;user-select:none;-webkit-user-select:none;box-shadow:0 3px 10px rgba(0,0,0,.78),0 0 8px rgba(250,204,21,.28);}
 body.skin-v5 .unit.dup-revealed:not(.acc-open)>.unit-dup-btn,body:not(.skin-v5) .unit.dup-revealed:not(.acc-open)>.unit-dup-btn{display:inline-flex !important;}
@@ -333,13 +335,8 @@ body.skin-v5 .unit>.unit-rm-btn,body:not(.skin-v5) .unit>.unit-rm-btn{display:in
 .clone-step.now{outline:2px solid #38bdf8;}
 .clone-acts{display:flex;gap:6px;align-items:center;justify-content:space-between;}
 /* === TDGS-37: Live Performance Mixer (Mute/Solo + Drawer) + Multi-Step Undo/Redo === */
-body.skin-v5 .unit>.unit-ms-bar,body:not(.skin-v5) .unit>.unit-ms-bar{display:inline-flex !important;align-items:center;gap:4px;position:absolute;bottom:6px;left:8px;z-index:7;pointer-events:auto;}
-body.skin-v5 .unit.is-clone>.unit-ms-bar,body:not(.skin-v5) .unit.is-clone>.unit-ms-bar{left:36px;}
-.unit-ms-btn{min-width:28px;height:24px;padding:0 6px;border-radius:5px;border:1px solid rgba(255,255,255,.32);background:rgba(12,15,24,.88);color:#cbd5e1;font:900 11px/1 "Courier New",monospace;letter-spacing:.4px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;box-shadow:0 2px 6px rgba(0,0,0,.62);transition:background .12s,border-color .12s,color .12s,box-shadow .12s;}
-.unit-ms-btn:active{transform:scale(.94);}
-.unit-ms-btn.m.on{background:linear-gradient(180deg,#ef4444,#991b1b);border-color:#fca5a5;color:#fff;box-shadow:0 0 10px rgba(239,68,68,.85);}
-.unit-ms-btn.s.on{background:linear-gradient(180deg,#fbbf24,#b45309);border-color:#fef08a;color:#111827;box-shadow:0 0 10px rgba(245,158,11,.85);}
 .unit.unit-muted .v5art{opacity:.42 !important;filter:grayscale(.55) brightness(.72) !important;transition:opacity .15s,filter .15s;}
+.unit.unit-solo{box-shadow:inset 0 0 0 2px rgba(250,204,21,.72),0 0 12px rgba(250,204,21,.28) !important;}
 #liveBar{position:fixed !important;bottom:calc(60px + env(safe-area-inset-bottom)) !important;left:0 !important;right:0 !important;z-index:9998;display:flex;align-items:center;gap:5px;padding:4px 7px;background:linear-gradient(180deg,rgba(22,26,36,.96),rgba(13,16,23,.98));border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(0,0,0,.7);box-shadow:0 -4px 12px rgba(0,0,0,.45);box-sizing:border-box;}
 body.land-mode #liveBar{bottom:46px !important;padding:3px 10px;}
 #liveBar .lb-btn{height:30px;padding:0 10px;border-radius:6px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#2a3142,#1a1f2b);color:#e2e8f0;font:900 11px/1 "Courier New",monospace;letter-spacing:.6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;user-select:none;-webkit-user-select:none;touch-action:manipulation;white-space:nowrap;}
@@ -648,7 +645,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
 /* ===== Annie V5 art rack units ===== */
 .v5art{display:block}
 body.skin-v5 .unit{padding:0!important;margin:0 0 0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-radius:2px;overflow:visible}
-body.skin-v5 .unit>*:not(.v5art):not(.openbadge):not(.rscrew):not(.unit-grip):not(.unit-dup-btn):not(.unit-clone-badge):not(.unit-rm-btn):not(.unit-ms-bar):not(.unit-vis):not(.unit-npc-lcd){display:none!important}
+body.skin-v5 .unit>*:not(.v5art):not(.openbadge):not(.rscrew):not(.unit-grip):not(.unit-dup-btn):not(.unit-clone-badge):not(.unit-rm-btn):not(.unit-vis):not(.unit-npc-lcd){display:none!important}
 body.skin-v5 .unit>.openbadge{display:block!important;position:absolute}
 body.skin-v5 .unit::before,body.skin-v5 .unit::after{display:none!important}
 body.skin-v5 .unit .v5art{display:block;width:100%;height:auto;position:relative;z-index:1;-webkit-user-drag:none;user-select:none;pointer-events:none}
@@ -1209,7 +1206,7 @@ body.land-mode #view-mpc .section{overflow:visible !important;}
 
 /* V6 batch: alternate skin pills keep the matched faceplates, with a subtle skin tint on top */
 body:not(.skin-v5) .unit{padding:0!important;margin:0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-radius:2px;overflow:visible;cursor:pointer;}
-body:not(.skin-v5) .unit>*:not(.v5art):not(.openbadge):not(.rscrew):not(.unit-grip):not(.unit-dup-btn):not(.unit-clone-badge):not(.unit-rm-btn):not(.unit-ms-bar):not(.unit-vis):not(.unit-npc-lcd){display:none!important;}
+body:not(.skin-v5) .unit>*:not(.v5art):not(.openbadge):not(.rscrew):not(.unit-grip):not(.unit-dup-btn):not(.unit-clone-badge):not(.unit-rm-btn):not(.unit-vis):not(.unit-npc-lcd){display:none!important;}
 body:not(.skin-v5) .unit>.openbadge{display:block!important;position:absolute;}
 body:not(.skin-v5) .unit>.rscrew.anch{display:block!important;}
 body:not(.skin-v5) .unit .v5art{display:block!important;width:100%;height:auto;position:relative;z-index:1;-webkit-user-drag:none;user-select:none;pointer-events:none;border-radius:2px;}
@@ -2245,7 +2242,7 @@ body.land-mode #view-mixer #mxStatus{
         <img class="fp-crest-logo" src="skins/rawrax-logo-512.png" alt="RAWRAX" draggable="false">
       </div>
       <div class="fp-title">RAWRAX</div>
-      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.1</div>
+      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.2</div>
     </div>
     <nav class="fp-menu" aria-label="Studio Menu">
       <button type="button" class="fp-btn primary" id="fpEnterBtn">ENTER STUDIO</button>
@@ -9121,9 +9118,11 @@ window.MPCTest={
     var st = dragState;
     dragState = null;
     clearDropHints();
+    if(st.unit) st.unit.classList.remove("dup-revealed");
+    if(window.__dismissUnitPopups) window.__dismissUnitPopups(null);
+    suppressUnitClickUntil = performance.now() + 350;
     if(!cancel && st.moved && st.target){
       moveUnitPair(st.unit, st.target, st.after);
-      suppressUnitClickUntil = performance.now() + 350;
     }
   }
 
@@ -9141,23 +9140,29 @@ window.MPCTest={
   });
 
   function wireUnitControls(unitEl, baseType, isClone, cloneObj){
-    // Suppress accidental click on the unit itself right after drag reorder (never block explicit action buttons)
+    // Suppress accidental click on the unit itself right after drag reorder or press-and-hold (never block explicit action buttons)
     unitEl.addEventListener("click", function(e){
-      if(e.target && e.target.closest && e.target.closest(".unit-dup-btn,.unit-rm-btn,.unit-grip,.unit-ms-bar,.unit-ms-btn")) return;
+      if(e.target && e.target.closest && e.target.closest(".unit-dup-btn,.unit-rm-btn,.unit-grip")) return;
       if(performance.now() < suppressUnitClickUntil){
         e.preventDefault();
         e.stopImmediatePropagation();
       }
     }, true);
 
-    // Drag grip (top-left)
+    // Drag grip (top-left; 100% hidden by default, revealed ONLY on press-and-hold)
     var grip = document.createElement("button");
     grip.type = "button";
     grip.className = "unit-grip";
     grip.title = "Drag to reorder";
     grip.setAttribute("aria-label", "Drag to reorder " + (MACHINE_META[baseType] ? MACHINE_META[baseType].name : baseType));
     grip.textContent = "⋮⋮";
-    grip.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); });
+    grip.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      unitEl.classList.remove("dup-revealed");
+      if(window.__dismissUnitPopups) window.__dismissUnitPopups(null);
+      suppressUnitClickUntil = performance.now() + 350;
+    });
     grip.addEventListener("pointerdown", function(e){
       e.preventDefault();
       e.stopPropagation();
@@ -9165,7 +9170,7 @@ window.MPCTest={
     });
     unitEl.appendChild(grip);
 
-    // Press-and-hold on collapsed playable machine reveals DUPLICATE under machine name; drag after hold still reorders
+    // Press-and-hold on any collapsed machine reveals Move grip (and DUPLICATE for playable machines); drag after hold still reorders
     var unitHoldT = null, unitHoldPid = null, unitStartX = 0, unitStartY = 0, unitHoldTriggered = false;
     function dismissAllDupPopups(exceptEl){
       document.querySelectorAll(".unit.dup-revealed").forEach(function(u){
@@ -9180,18 +9185,8 @@ window.MPCTest={
         });
       };
       document.addEventListener("pointerdown", function(ev){
-        if(ev.target && ev.target.closest && ev.target.closest(".unit-dup-btn,.unit-ms-btn,.unit-grip")) return;
+        if(ev.target && ev.target.closest && ev.target.closest(".unit-dup-btn,.unit-grip")) return;
         window.__dismissUnitPopups(null);
-      }, true);
-      document.addEventListener("click", function(ev){
-        if(ev.target && ev.target.closest && ev.target.closest(".unit-ms-btn")){
-          setTimeout(function(){ window.__dismissUnitPopups(null); }, 0);
-        }
-      }, true);
-      document.addEventListener("pointerup", function(){
-        if(typeof dragState !== "undefined" && dragState){
-          setTimeout(function(){ window.__dismissUnitPopups(null); }, 0);
-        }
       }, true);
     }
     function cancelUnitHold(){
@@ -9211,15 +9206,11 @@ window.MPCTest={
       unitHoldT = setTimeout(function(){
         unitHoldT = null;
         if(unitHoldPid !== e.pointerId) return;
-        if(DUP_ALLOW[baseType]){
-          unitHoldTriggered = true;
-          dismissAllDupPopups(unitEl);
-          unitEl.classList.add("dup-revealed");
-          suppressUnitClickUntil = performance.now() + 500;
-        } else {
-          beginDrag(unitEl, e.pointerId, unitStartY);
-        }
-      }, DUP_ALLOW[baseType] ? 380 : 260);
+        unitHoldTriggered = true;
+        dismissAllDupPopups(unitEl);
+        unitEl.classList.add("dup-revealed");
+        suppressUnitClickUntil = performance.now() + 500;
+      }, 420);
     });
     unitEl.addEventListener("pointermove", function(e){
       if(unitHoldPid !== e.pointerId) return;
@@ -9239,7 +9230,7 @@ window.MPCTest={
       });
     });
 
-    // DUPLICATE button (hidden by default; revealed on press-and-hold under machine name on left)
+    // DUPLICATE button (100% hidden by default; revealed ONLY on press-and-hold)
     if(DUP_ALLOW[baseType]){
       var dupBtn = document.createElement("button");
       dupBtn.type = "button";
@@ -9251,86 +9242,14 @@ window.MPCTest={
         e.preventDefault();
         e.stopPropagation();
         unitEl.classList.remove("dup-revealed");
+        if(window.__dismissUnitPopups) window.__dismissUnitPopups(null);
         duplicateMachine(baseType, unitEl);
       });
       unitEl.appendChild(dupBtn);
     }
 
-    var UNIT_TO_MX = { soul:"sero", mpc:"npc", bass:"808", hihat:"hihat", grain:"grain", mic:"mic" };
     if(isClone && cloneObj){
       unitEl.classList.add("is-clone");
-      var msBarC = document.createElement("div");
-      msBarC.className = "unit-ms-bar";
-      msBarC.setAttribute("data-ms-clone", cloneObj.id);
-      var mBtnC = document.createElement("button");
-      mBtnC.type = "button";
-      mBtnC.className = "unit-ms-btn m";
-      mBtnC.textContent = "M";
-      mBtnC.title = "Mute " + (MACHINE_META[baseType] ? MACHINE_META[baseType].name : baseType) + " #" + cloneObj.num;
-      mBtnC.setAttribute("aria-label", mBtnC.title);
-      var sBtnC = document.createElement("button");
-      sBtnC.type = "button";
-      sBtnC.className = "unit-ms-btn s";
-      sBtnC.textContent = "S";
-      sBtnC.title = "Solo " + (MACHINE_META[baseType] ? MACHINE_META[baseType].name : baseType) + " #" + cloneObj.num;
-      sBtnC.setAttribute("aria-label", sBtnC.title);
-      [mBtnC, sBtnC].forEach(function(b){
-        b.addEventListener("pointerdown", function(e){ e.preventDefault(); e.stopPropagation(); });
-      });
-      mBtnC.addEventListener("click", function(e){
-        e.preventDefault(); e.stopPropagation();
-        audio();
-        cloneObj.muted = !cloneObj.muted;
-        applyMixer();
-      });
-      sBtnC.addEventListener("click", function(e){
-        e.preventDefault(); e.stopPropagation();
-        audio();
-        cloneObj.solo = !cloneObj.solo;
-        applyMixer();
-      });
-      msBarC.appendChild(mBtnC);
-      msBarC.appendChild(sBtnC);
-      unitEl.appendChild(msBarC);
-    } else if(UNIT_TO_MX[baseType]){
-      var chKey = UNIT_TO_MX[baseType];
-      var msBar = document.createElement("div");
-      msBar.className = "unit-ms-bar";
-      msBar.setAttribute("data-ms-ch", chKey);
-      var mBtn = document.createElement("button");
-      mBtn.type = "button";
-      mBtn.className = "unit-ms-btn m";
-      mBtn.setAttribute("data-ms-act", "m");
-      mBtn.setAttribute("data-ch", chKey);
-      mBtn.textContent = "M";
-      mBtn.title = "Mute " + (MACHINE_META[baseType] ? MACHINE_META[baseType].name : baseType);
-      mBtn.setAttribute("aria-label", mBtn.title);
-      var sBtn = document.createElement("button");
-      sBtn.type = "button";
-      sBtn.className = "unit-ms-btn s";
-      sBtn.setAttribute("data-ms-act", "s");
-      sBtn.setAttribute("data-ch", chKey);
-      sBtn.textContent = "S";
-      sBtn.title = "Solo " + (MACHINE_META[baseType] ? MACHINE_META[baseType].name : baseType);
-      sBtn.setAttribute("aria-label", sBtn.title);
-      [mBtn, sBtn].forEach(function(b){
-        b.addEventListener("pointerdown", function(e){ e.preventDefault(); e.stopPropagation(); });
-      });
-      mBtn.addEventListener("click", function(e){
-        e.preventDefault(); e.stopPropagation();
-        audio();
-        MX.ch[chKey].m = !MX.ch[chKey].m;
-        applyMixer();
-      });
-      sBtn.addEventListener("click", function(e){
-        e.preventDefault(); e.stopPropagation();
-        audio();
-        MX.ch[chKey].s = !MX.ch[chKey].s;
-        applyMixer();
-      });
-      msBar.appendChild(mBtn);
-      msBar.appendChild(sBtn);
-      unitEl.appendChild(msBar);
     }
 
     if(isClone && cloneObj){
@@ -9801,13 +9720,7 @@ window.MPCTest={
         var u = $(m.unitId);
         if(u){
           u.classList.toggle("unit-muted", !audible);
-          var bar = u.querySelector('.unit-ms-bar[data-ms-ch="' + m.key + '"]');
-          if(bar){
-            var mb = bar.querySelector(".unit-ms-btn.m");
-            var sb = bar.querySelector(".unit-ms-btn.s");
-            if(mb){ mb.classList.toggle("on", !!c.m); mb.setAttribute("aria-pressed", c.m ? "true" : "false"); }
-            if(sb){ sb.classList.toggle("on", !!c.s); sb.setAttribute("aria-pressed", c.s ? "true" : "false"); }
-          }
+          u.classList.toggle("unit-solo", !!c.s);
         }
       });
 
@@ -9816,13 +9729,7 @@ window.MPCTest={
         var audible = !cObj.muted && (!anySolo || cObj.solo);
         if(cObj.unitEl){
           cObj.unitEl.classList.toggle("unit-muted", !audible);
-          var bar = cObj.unitEl.querySelector(".unit-ms-bar");
-          if(bar){
-            var mb = bar.querySelector(".unit-ms-btn.m");
-            var sb = bar.querySelector(".unit-ms-btn.s");
-            if(mb) mb.classList.toggle("on", !!cObj.muted);
-            if(sb) sb.classList.toggle("on", !!cObj.solo);
-          }
+          cObj.unitEl.classList.toggle("unit-solo", !!cObj.solo);
         }
       });
 
