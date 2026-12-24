@@ -648,7 +648,7 @@ body[class*="skin-"] .face::before{opacity:.16!important}
 /* ===== Annie V5 art rack units ===== */
 .v5art{display:block}
 body.skin-v5 .unit{padding:0!important;margin:0 0 0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-radius:2px;overflow:visible}
-body.skin-v5 .unit>*:not(.v5art):not(.openbadge):not(.rscrew):not(.unit-grip):not(.unit-dup-btn):not(.unit-clone-badge):not(.unit-rm-btn):not(.unit-ms-bar){display:none!important}
+body.skin-v5 .unit>*:not(.v5art):not(.openbadge):not(.rscrew):not(.unit-grip):not(.unit-dup-btn):not(.unit-clone-badge):not(.unit-rm-btn):not(.unit-ms-bar):not(.unit-vis){display:none!important}
 body.skin-v5 .unit>.openbadge{display:block!important;position:absolute}
 body.skin-v5 .unit::before,body.skin-v5 .unit::after{display:none!important}
 body.skin-v5 .unit .v5art{display:block;width:100%;height:auto;position:relative;z-index:1;-webkit-user-drag:none;user-select:none;pointer-events:none}
@@ -1209,7 +1209,7 @@ body.land-mode #view-mpc .section{overflow:visible !important;}
 
 /* V6 batch: alternate skin pills keep the matched faceplates, with a subtle skin tint on top */
 body:not(.skin-v5) .unit{padding:0!important;margin:0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-radius:2px;overflow:visible;cursor:pointer;}
-body:not(.skin-v5) .unit>*:not(.v5art):not(.openbadge):not(.rscrew):not(.unit-grip):not(.unit-dup-btn):not(.unit-clone-badge):not(.unit-rm-btn):not(.unit-ms-bar){display:none!important;}
+body:not(.skin-v5) .unit>*:not(.v5art):not(.openbadge):not(.rscrew):not(.unit-grip):not(.unit-dup-btn):not(.unit-clone-badge):not(.unit-rm-btn):not(.unit-ms-bar):not(.unit-vis){display:none!important;}
 body:not(.skin-v5) .unit>.openbadge{display:block!important;position:absolute;}
 body:not(.skin-v5) .unit>.rscrew.anch{display:block!important;}
 body:not(.skin-v5) .unit .v5art{display:block!important;width:100%;height:auto;position:relative;z-index:1;-webkit-user-drag:none;user-select:none;pointer-events:none;border-radius:2px;}
@@ -1634,6 +1634,155 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
   .ai-status{min-height:26px;padding:5px 8px;font-size:11px}
 }
 
+
+/* === TDGS-39: RAWRAX v19 — COLLAPSED FACEPLATE LIVE VISUALS, MIXQUENCER HARDWARE PANEL, MATCHED COLORS & LOOP BARS === */
+/* 1. Photorealistic Mixquencer Hardware Panel (Annie's v8-mixquencer-panel.jpg) */
+#view-mixer .face.mixerface{
+  background:url("skins/v8-mixquencer-panel.jpg?v=19") center / 100% 100% no-repeat !important;
+  padding:18px 14px 16px !important;
+  border:1px solid #1a1d22 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.78) !important;
+}
+#view-mixer .face.mixerface > .screw{display:none !important;}
+#view-mixer .face.mixerface .livemeter.h{
+  background:rgba(10,13,18,.84);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:6px;
+  padding:6px 8px;
+}
+#masterSeq{
+  background:linear-gradient(180deg,rgba(16,19,26,.94),rgba(10,12,17,.97)) !important;
+  border:1px solid rgba(212,175,95,.34) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.68) !important;
+}
+
+/* 2. Matched LOOP BARS slider identical to MASTER VOL */
+#mxLoopBars{flex:1 1 auto;min-width:0;-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;background:linear-gradient(180deg,#1a2028,#2d3744);border:1px solid #6d7886;outline:none;cursor:pointer;}
+#mxLoopBars::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:26px;border-radius:4px;background:linear-gradient(180deg,#ffd54f,#e69b00);border:1px solid #6b4500;box-shadow:0 2px 5px rgba(0,0,0,.45);}
+#mxLoopBarsRow{margin-top:0 !important;}
+#mxLoopBarsRow label b{min-width:58px;}
+body.land-mode #view-mixer .face{grid-template-rows:auto auto auto minmax(0,1fr) auto !important;}
+body.land-mode #view-mixer #mxMasterRow{grid-column:1;grid-row:2;}
+body.land-mode #view-mixer #mxLoopBarsRow{grid-column:1;grid-row:3;}
+body.land-mode #view-mixer .mxgrid{grid-column:1;grid-row:4 !important;}
+body.land-mode #view-mixer #mxStatus{grid-column:1;grid-row:5 !important;}
+
+/* 3. Machine-Matched Mixquencer Colors (matching each machine's true collapsed faceplate!) */
+/* NPC-27 -> Steel Light Blue */
+#view-mixer .face .mxch[data-ch="npc"]{background:linear-gradient(180deg,#dceeff 0%,#b8d8f5 55%,#96c2eb 100%) !important;border:1px solid #2b6ca3 !important;border-top:3px solid #5aa8f0 !important;}
+#view-mixer .face .mxch[data-ch="npc"] .mxname{color:#0c253d !important;border-bottom-color:rgba(43,108,163,.28) !important;}
+#view-mixer .face .mxch[data-ch="npc"] .mxseqpill{background:#1d5c96 !important;color:#e6f4ff !important;border-color:#103a61 !important;}
+.mseq-lbl.npc{color:#7cc4ff !important;}
+.mseq-c.npc.on{background:linear-gradient(180deg,#60b2ff,#2466a8) !important;color:#fff !important;border-color:#bfe2ff !important;box-shadow:0 0 6px rgba(96,178,255,.55) !important;}
+.fs-seq-cell.on.npc,.fs-seq-cell.on:not(.sero):not(.b808):not(.hihat):not(.grain):not(.mic){background:linear-gradient(180deg,#60b2ff,#2466a8) !important;border-color:#bfe2ff !important;color:#fff !important;box-shadow:0 0 7px rgba(96,178,255,.55) !important;}
+
+/* Sero Slicer -> Deep Purple */
+#view-mixer .face .mxch[data-ch="sero"]{background:linear-gradient(180deg,#f1e5ff 0%,#dcc4fb 55%,#c5a3f5 100%) !important;border:1px solid #6d28d9 !important;border-top:3px solid #9333ea !important;}
+#view-mixer .face .mxch[data-ch="sero"] .mxname{color:#2e1065 !important;border-bottom-color:rgba(109,40,217,.28) !important;}
+#view-mixer .face .mxch[data-ch="sero"] .mxseqpill{background:#5b21b6 !important;color:#f5ebff !important;border-color:#3b0764 !important;}
+.mseq-lbl.sero{color:#d8a3ff !important;}
+.mseq-c.sero.on{background:linear-gradient(180deg,#c084fc,#7e22ce) !important;color:#fff !important;border-color:#f0d4ff !important;box-shadow:0 0 6px rgba(168,85,247,.55) !important;}
+.fs-seq-cell.on.sero{background:linear-gradient(180deg,#c084fc,#7e22ce) !important;border-color:#f0d4ff !important;color:#fff !important;box-shadow:0 0 7px rgba(168,85,247,.55) !important;}
+
+/* 808S -> Emerald Forest Green */
+#view-mixer .face .mxch[data-ch="808"]{background:linear-gradient(180deg,#d8fbe9 0%,#b0f0d1 55%,#8ce2b9 100%) !important;border:1px solid #15803d !important;border-top:3px solid #22c55e !important;}
+#view-mixer .face .mxch[data-ch="808"] .mxname{color:#053b1f !important;border-bottom-color:rgba(21,128,61,.28) !important;}
+#view-mixer .face .mxch[data-ch="808"] .mxseqpill{background:#15803d !important;color:#dcffe9 !important;border-color:#0b4d24 !important;}
+.mseq-lbl.b808{color:#4ade80 !important;}
+.mseq-c.b808.on{background:linear-gradient(180deg,#34d399,#15803d) !important;color:#031c10 !important;border-color:#bbf7d0 !important;box-shadow:0 0 6px rgba(52,211,153,.55) !important;}
+.fs-seq-cell.on.b808{background:linear-gradient(180deg,#34d399,#15803d) !important;border-color:#bbf7d0 !important;color:#031c10 !important;box-shadow:0 0 7px rgba(52,211,153,.55) !important;}
+
+/* Hat Man -> Brass / Gold */
+#view-mixer .face .mxch[data-ch="hihat"]{background:linear-gradient(180deg,#fff3d1 0%,#f2d58a 55%,#dfb85c 100%) !important;border:1px solid #8a6412 !important;border-top:3px solid #eab308 !important;}
+#view-mixer .face .mxch[data-ch="hihat"] .mxname{color:#452c03 !important;border-bottom-color:rgba(138,100,18,.28) !important;}
+#view-mixer .face .mxch[data-ch="hihat"] .mxseqpill{background:#92400e !important;color:#fff7d6 !important;border-color:#592605 !important;}
+.mseq-lbl.hihat{color:#ffd15c !important;}
+.mseq-c.hihat.on{background:linear-gradient(180deg,#ffd15c,#b45309) !important;color:#1f1300 !important;border-color:#fff0ba !important;box-shadow:0 0 6px rgba(255,209,92,.55) !important;}
+.fs-seq-cell.on.hihat{background:linear-gradient(180deg,#ffd15c,#b45309) !important;border-color:#fff0ba !important;color:#1f1300 !important;}
+
+/* Grain Hammer -> Deep Cobalt Blue */
+#view-mixer .face .mxch[data-ch="grain"]{background:linear-gradient(180deg,#dbeafe 0%,#b4cffb 55%,#8db4f5 100%) !important;border:1px solid #1d4ed8 !important;border-top:3px solid #2563eb !important;}
+#view-mixer .face .mxch[data-ch="grain"] .mxname{color:#172554 !important;border-bottom-color:rgba(29,78,216,.28) !important;}
+#view-mixer .face .mxch[data-ch="grain"] .mxseqpill{background:#1d4ed8 !important;color:#e0f0ff !important;border-color:#1e3a8a !important;}
+.mseq-lbl.grain{color:#60a5fa !important;}
+.mseq-c.grain.on{background:linear-gradient(180deg,#60a5fa,#1d4ed8) !important;color:#fff !important;border-color:#bfdbfe !important;box-shadow:0 0 6px rgba(59,130,246,.55) !important;}
+.fs-seq-cell.on.grain{background:linear-gradient(180deg,#60a5fa,#1d4ed8) !important;border-color:#bfdbfe !important;color:#fff !important;}
+
+/* ReMorFur (FX) -> Gunmetal Charcoal with Warm Amber Trim */
+#view-mixer .face .mxch[data-ch="fx"]{background:linear-gradient(180deg,#e2e5ea 0%,#c7cdd6 55%,#aeb6c2 100%) !important;border:1px solid #475569 !important;border-top:3px solid #f59e0b !important;}
+#view-mixer .face .mxch[data-ch="fx"] .mxname{color:#1e293b !important;border-bottom-color:rgba(71,85,105,.28) !important;}
+
+/* Mic & Auto-Tune -> Crimson Red */
+#view-mixer .face .mxch[data-ch="mic"]{background:linear-gradient(180deg,#ffe4e8 0%,#f7c2ca 55%,#eba1ac 100%) !important;border:1px solid #991b1b !important;border-top:3px solid #dc2626 !important;}
+#view-mixer .face .mxch[data-ch="mic"] .mxname{color:#450a0a !important;border-bottom-color:rgba(153,27,27,.28) !important;}
+#view-mixer .face .mxch[data-ch="mic"] .mxseqpill{background:#991b1b !important;color:#ffe4e6 !important;border-color:#5e0e18 !important;}
+.mseq-lbl.mic{color:#f87171 !important;}
+.mseq-c.mic.on{background:linear-gradient(180deg,#f87171,#991b1b) !important;color:#fff !important;border-color:#fecaca !important;box-shadow:0 0 6px rgba(239,68,68,.55) !important;}
+.fs-seq-cell.on.mic{background:linear-gradient(180deg,#f87171,#991b1b) !important;border-color:#fecaca !important;color:#fff !important;}
+
+/* Full-screen Sequencer Pill Active Colors matched to each machine */
+.fs-seq-pill[data-fs-lane="npc"].on{background:#2b6ca3 !important;color:#fff !important;border-color:#93c5fd !important;}
+.fs-seq-pill[data-fs-lane="sero"].on{background:#6d28d9 !important;color:#fff !important;border-color:#d8b4fe !important;}
+.fs-seq-pill[data-fs-lane="808"].on{background:#15803d !important;color:#fff !important;border-color:#86efac !important;}
+.fs-seq-pill[data-fs-lane="hihat"].on{background:#b45309 !important;color:#fffbeb !important;border-color:#fde68a !important;}
+.fs-seq-pill[data-fs-lane="grain"].on{background:#1d4ed8 !important;color:#fff !important;border-color:#93c5fd !important;}
+.fs-seq-pill[data-fs-lane="mic"].on{background:#991b1b !important;color:#fff !important;border-color:#fca5a5 !important;}
+
+/* 4. Collapsed Faceplate Live Visualizations (fitted precisely inside each machine's dark screen!) */
+.unit-vis{
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  box-sizing:border-box;
+  border-radius:4px;
+  overflow:hidden;
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+}
+.unit.acc-open > .unit-vis{display:none !important;}
+.unit.unit-muted > .unit-vis{opacity:.38;}
+
+/* Exact screen window bounding boxes per machine */
+.unit-vis[data-vis="mixer"]{left:75.5%;top:31.5%;width:15.4%;height:33%;padding:2px 3px;background:rgba(6,8,12,.92);border:1px solid rgba(255,255,255,.12);}
+.unit-vis[data-vis="mpc"]{left:39.8%;top:24.5%;width:42.8%;height:21.5%;padding:4px 6px;background:rgba(5,9,10,.92);border:1px solid rgba(110,231,183,.22);box-shadow:inset 0 0 8px rgba(0,0,0,.9);}
+.unit-vis[data-vis="soul"]{left:20.5%;top:51%;width:64%;height:27%;padding:3px 5px;background:rgba(9,6,18,.88);border:1px solid rgba(192,132,252,.22);box-shadow:inset 0 0 8px rgba(0,0,0,.9);}
+.unit-vis[data-vis="bass"]{left:37.5%;top:17.5%;width:46.8%;height:31%;background:rgba(3,12,8,.88);border:1px solid rgba(52,211,153,.22);box-shadow:inset 0 0 8px rgba(0,0,0,.92);}
+.unit-vis[data-vis="hihat"]{left:20.5%;top:46.5%;width:64.5%;height:38.5%;background:rgba(12,9,4,.88);border:1px solid rgba(255,209,92,.22);box-shadow:inset 0 0 8px rgba(0,0,0,.92);}
+.unit-vis[data-vis="grain"]{left:20.5%;top:45.5%;width:65.0%;height:40%;background:rgba(4,10,22,.88);border:1px solid rgba(96,165,250,.22);box-shadow:inset 0 0 8px rgba(0,0,0,.92);}
+.unit-vis[data-vis="fx"]{left:47.4%;top:18.5%;width:23.0%;height:61%;background:rgba(8,10,13,.88);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 0 8px rgba(0,0,0,.92);}
+.unit-vis[data-vis="mic"]{left:20.5%;top:59.5%;width:31.0%;height:20%;padding:2px 4px;background:rgba(14,8,8,.86);border:1px solid rgba(248,113,113,.25);box-shadow:inset 0 0 6px rgba(0,0,0,.9);}
+
+/* Horizontal LED VU Meter Bar (green -> gold -> red) */
+.unit-vu-led{
+  display:flex;
+  flex-direction:row;
+  align-items:stretch;
+  gap:2px;
+  width:100%;
+  height:100%;
+}
+.unit-vu-led i{
+  flex:1 1 0;
+  display:block;
+  border-radius:1.5px;
+  background:rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  transition:background .04s linear,box-shadow .04s linear;
+}
+.unit-vu-led i.g{background:rgba(20,65,36,.42);}
+.unit-vu-led i.y{background:rgba(78,62,12,.42);}
+.unit-vu-led i.r{background:rgba(82,20,20,.42);}
+.unit-vu-led i.g.on{background:linear-gradient(180deg,#86efac,#22c55e);box-shadow:0 0 6px rgba(34,197,94,.9),0 0 2px #dcfce7;}
+.unit-vu-led i.y.on{background:linear-gradient(180deg,#fef08a,#eab308);box-shadow:0 0 6px rgba(234,179,8,.9),0 0 2px #fef9c3;}
+.unit-vu-led i.r.on{background:linear-gradient(180deg,#fca5a5,#ef4444);box-shadow:0 0 7px rgba(239,68,68,.95),0 0 2px #fee2e2;}
+
+.unit-vis-canvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
 </style>
 </head>
 <body class="skin-v5">
@@ -1670,13 +1819,17 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
           <label for="mxMasterVol">MASTER VOL <b id="mxMasterLbl">100%</b></label>
           <input type="range" id="mxMasterVol" min="0" max="150" value="100" aria-label="Master Volume">
         </div>
+        <div class="mxmaster-row" id="mxLoopBarsRow">
+          <label for="mxLoopBars">LOOP BARS <b id="mxLoopBarsLbl">16 BARS</b></label>
+          <input type="range" id="mxLoopBars" min="0" max="4" step="1" value="2" aria-label="Loop Length in Bars">
+        </div>
         <div class="mxgrid">
           <div class="mxch" data-ch="npc"><div class="mxname mxseq" data-seq="npc" role="button" tabindex="0" aria-label="NPC-27 sequencer">NPC-27 <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="NPC-27 volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
           <div class="mxch" data-ch="sero"><div class="mxname mxseq" data-seq="sero" role="button" tabindex="0" aria-label="SERO SLICER sequencer">SERO SLICER <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="SERO SLICER volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
           <div class="mxch" data-ch="808"><div class="mxname mxseq" data-seq="808" role="button" tabindex="0" aria-label="808S sequencer">808S <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="808S volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
           <div class="mxch" data-ch="hihat"><div class="mxname mxseq" data-seq="hihat" role="button" tabindex="0" aria-label="HAT MAN sequencer">HAT MAN <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="HAT MAN volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
           <div class="mxch" data-ch="grain"><div class="mxname mxseq" data-seq="grain" role="button" tabindex="0" aria-label="GRAIN HAMMER sequencer">GRAIN HAMMER <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="GRAIN HAMMER volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
-          <div class="mxch" data-ch="fx"><div class="mxname">FX RETURN</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="FX RETURN volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="fx"><div class="mxname">ReMorFur</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="ReMorFur volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
           <div class="mxch" data-ch="mic"><div class="mxname mxseq" data-seq="mic" role="button" tabindex="0" aria-label="MIC sequencer">MIC <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="MIC volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
         </div>
         <div class="status" id="mxSeqHint">Tap any machine name (NPC-27, Sero, 808S, HAT MAN, GRAIN HAMMER, Mic) to open its full-screen horizontal sequencer</div>
@@ -1732,7 +1885,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
           <div class="mseq-lane" data-lane="mic"><span class="mseq-lbl mic">MIC</span><div class="mseq-grid" id="mseqMic"></div></div>
           <div class="mseq-lane" data-lane="fxv"><span class="mseq-lbl fxv">FX</span><div class="mseq-grid" id="mseqFxv"></div></div>
         </div>
-        <div class="status" id="mxStatus">Channel faders, MUTE and SOLO. FX RETURN sets how much of the effects rack reaches the master.</div>
+        <div class="status" id="mxStatus">Channel faders, MUTE and SOLO. ReMorFur sets how much of the effects rack reaches the master.</div>
       </div>
      </div>
     </div>
@@ -2018,10 +2171,10 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
     </div>
 
       <div class="unit u-gun" data-zoom="fx" id="unit-fx">
-        <img class="v5art" src="skins/v8-fx.jpg" alt="FX &amp; Grit Rack" draggable="false">
+        <img class="v5art" src="skins/v8-fx.jpg?v=19" alt="FX &amp; Grit Rack" draggable="false">
         <i class="handle hl"></i><i class="handle hr"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-        <div class="uhead"><span class="pwr red"></span><span class="uname">FX &amp; GRIT RACK</span><span class="usub">MASTER FX &middot; DIGITAL SFX &middot; 2U</span></div>
+        <div class="uhead"><span class="pwr red"></span><span class="uname">ReMorFur</span><span class="usub">MASTER FX &middot; DIGITAL SFX &middot; 2U</span></div>
         <div class="fxrow">
           <div class="ledmeter" id="rMeter"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div>
           <div class="fxknobs">
@@ -2041,7 +2194,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
     <div class="view expander" id="view-fx" data-view="fx">
      <div class="expandInner">
       
-      <div class="exphead" data-collapse="fx" role="button" tabindex="0" aria-label="Collapse FX &amp; GRIT RACK"><span class="eh-l"><span class="eh-name">FX &amp; GRIT RACK</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
+      <div class="exphead" data-collapse="fx" role="button" tabindex="0" aria-label="Collapse ReMorFur"><span class="eh-l"><span class="eh-name">ReMorFur</span></span><span class="eh-btn">&#9652; COLLAPSE</span></div>
       <div class="face">
         <div class="mach-pads" id="fxPads">
           <button type="button" class="mpad fxp" data-fxp="0"><small>FX 1</small><span>TAPE<br>STOP</span><i></i></button>
@@ -2051,7 +2204,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
         </div>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="livemeter h"><span class="lm-lbl">MASTER<b id="fxDbLbl">-inf dB</b></span><div class="ledmeter live" id="fxMeterLive"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="r"></i><i class="r"></i></div></div>
-        <div class="brandrow"><span class="pwr red"></span><span class="bt">FX &amp; GRIT</span><span class="bs" id="fxBrandSub">ROUTED:<br>ALL MACHINES</span></div>
+        <div class="brandrow"><span class="pwr red"></span><span class="bt">ReMorFur</span><span class="bs" id="fxBrandSub">ROUTED:<br>ALL MACHINES</span></div>
 
         <div class="fx-route-bar" id="fxRouteBar">
           <div class="fx-route-hd">
@@ -2074,7 +2227,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
         </div>
 
         <div class="section">
-          <h2>Effects Rack &middot; <b>Multi-FX &amp; Grit</b></h2>
+          <h2>ReMorFur &middot; <b>Multi-FX &amp; Grit</b></h2>
           <div class="fx-grid">
             <div class="fx-card feature" id="fxGrit">
               <div class="fx-chd"><b>&#9889; OVERDRIVE &amp; GRIT</b><button type="button" class="hb" id="btnGrit">OFF</button></div>
@@ -2256,7 +2409,7 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
         </div>
 
         <div class="rb-unit" style="--accent:#7b8490">
-          <div class="rb-top"><span class="rb-title">5. FX &amp; GRIT RACK &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i><i></i></div><span class="rb-serial">ANALOG GRIT</span></div>
+          <div class="rb-top"><span class="rb-title">5. ReMorFur &middot; REAR I/O</span><div class="rb-vents"><i></i><i></i><i></i><i></i></div><span class="rb-serial">ANALOG GRIT</span></div>
           <div class="rb-jacks">
             <div class="rb-grp">
               <div class="jack in" data-jack="fx-in"><div class="jack-hole"></div><span>AUDIO<br>IN L/R</span></div>
@@ -3226,6 +3379,13 @@ function restartFromBeginning(){
   play();
   if(window.__fsSeqAPI&&window.__fsSeqAPI.refresh)window.__fsSeqAPI.refresh();
 }
+function stopToBeginning(){
+  stop();
+  if(window.__mseqBarAPI&&window.__mseqBarAPI.setActiveBar)window.__mseqBarAPI.setActiveBar(0);
+  if(window.__clearAllFaceplateMeters)window.__clearAllFaceplateMeters();
+  updateTransport();
+  if(window.__fsSeqAPI&&window.__fsSeqAPI.refresh)window.__fsSeqAPI.refresh();
+}
 function stop(){
   if(countingIn)cancelCountIn();
   var wasRec=recording;
@@ -3237,6 +3397,7 @@ function stop(){
   queue=[];shownStep=-1;renderPlayhead(-1);if(window.bassPlayhead)window.bassPlayhead(-1);if(window.mseqPlayhead)window.mseqPlayhead(-1);if(window.fsSeqPlayhead)window.fsSeqPlayhead(-1);updateTransport();
   if(window.__fsSeqAPI&&window.__fsSeqAPI.refresh)window.__fsSeqAPI.refresh();
 }
+window.__transportState=function(){return {playing:playing,paused:paused,curStep:curStep,activeBar:activeBar,totalBars:totalBars};};
 /* REC count-in + auto metronome while recording */
 var metroBeforeRec=null, countingIn=false, countInTimer=null, countInUiTimers=[], countInNodes=[], countInFinishing=false, countInSeqId=0;
 function setMetroUI(){var b=$("btnMetro");if(b){b.classList.toggle("on",metro);b.classList.toggle("active",metro);}}
@@ -4442,8 +4603,19 @@ function buildRackExtras(){
     if(wv&&wv.offsetParent!==null){
       var g=wv.getContext("2d"),W=wv.width,H=wv.height;
       g.fillStyle="#0b1a0f";g.fillRect(0,0,W,H);
-      g.fillStyle="rgba(157,255,176,.9)";
-      for(var x=0;x<W;x+=3){var a=live?(0.2+0.75*Math.abs(Math.sin(x*0.11+phase))):0.08;g.fillRect(x,H/2-a*H/2,2,a*H);}
+      var an=ANIM.chAn.npc, buf=ANIM.chBuf.npc;
+      if(live && an && buf && isChannelAudible("npc")){
+        an.getFloatTimeDomainData(buf);
+        g.strokeStyle="rgba(157,255,176,.95)";g.lineWidth=1.8;g.beginPath();
+        for(var x=0;x<W;x+=2){
+          var idx=Math.floor((x/W)*buf.length);
+          var y=H/2 - Math.max(-1,Math.min(1,buf[idx]*3.4))*(H*0.44);
+          if(x===0)g.moveTo(x,y);else g.lineTo(x,y);
+        }
+        g.stroke();
+      }else{
+        g.strokeStyle="rgba(157,255,176,.32)";g.lineWidth=1.2;g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
+      }
     }
     $("rPlay").classList.toggle("on",playing);$("rRec").classList.toggle("on",recording);
     if(live){phase+=0.25;_frameIdleDrawn=false;}else{_frameIdleDrawn=true;}
@@ -4535,12 +4707,44 @@ function servoSound(open,v){
     }
   }catch(e){}
 }
-var ANIM={an:null,buf:null,raf:0,lastRail:0};
+var ANIM={an:null,buf:null,chAn:{},chBuf:{},chFreq:{},chSmooth:{},cloneEnv:{},hatPulse:0,raf:0,lastRail:0};
+window.ANIM=ANIM;
+window.__pulseCloneMeter=function(id,lvl){ if(!id) return; ANIM.cloneEnv[id]=Math.max(ANIM.cloneEnv[id]||0, Math.min(1, lvl||0.95)); };
+window.__pulseHatMeter=function(lvl){ ANIM.hatPulse=Math.max(ANIM.hatPulse||0, Math.min(1, lvl||1.0)); };
 function ensureAnalyser(){
-  if(ANIM.an||!ctx||!masterGain)return;
-  ANIM.an=ctx.createAnalyser();ANIM.an.fftSize=1024;ANIM.an.smoothingTimeConstant=0.6;
-  masterGain.connect(ANIM.an);
-  ANIM.buf=new Float32Array(ANIM.an.fftSize);
+  if(!ctx)return;
+  if(!ANIM.an&&masterGain){
+    ANIM.an=ctx.createAnalyser();ANIM.an.fftSize=1024;ANIM.an.smoothingTimeConstant=0.6;
+    masterGain.connect(ANIM.an);
+    ANIM.buf=new Float32Array(ANIM.an.fftSize);
+  }
+  ["npc","sero","808","hihat","grain","fx","mic"].forEach(function(k){
+    if(!ANIM.chAn[k]&&MX[k]){
+      var a=ctx.createAnalyser();
+      a.fftSize=256;
+      a.smoothingTimeConstant=0.62;
+      MX[k].connect(a);
+      ANIM.chAn[k]=a;
+      ANIM.chBuf[k]=new Float32Array(a.fftSize);
+      ANIM.chFreq[k]=new Uint8Array(a.frequencyBinCount);
+      ANIM.chSmooth[k]=0;
+    }
+  });
+}
+window.chMeterLevel=chMeterLevel;
+function chMeterLevel(k){
+  if(k==="mixer"){
+    var m=meterLevel(); return m?m.n:0;
+  }
+  if(!isChannelAudible(k)) return 0;
+  var a=ANIM.chAn[k], buf=ANIM.chBuf[k];
+  if(!a||!buf) return 0;
+  a.getFloatTimeDomainData(buf);
+  var s=0, pk=0;
+  for(var i=0;i<buf.length;i++){ var v=buf[i]; s+=v*v; var av=v<0?-v:v; if(av>pk)pk=av; }
+  var rms=Math.sqrt(s/buf.length);
+  var db=20*Math.log10(Math.max(rms, pk*0.55)+1e-7);
+  return Math.max(0, Math.min(1, (db+50)/46));
 }
 function meterLevel(){
   if(!ANIM.an)return null;
@@ -4600,6 +4804,7 @@ function startMeterLoop(){
     var ang=-42+vu*80;
     needles.forEach(function(nd){if(nd.offsetParent)nd.style.transform="translateX(-50%) rotate("+ang.toFixed(2)+"deg)";});
     var lbl=$("fxDbLbl");if(lbl&&lbl.offsetParent){var d=m?m.db:-99;var txt=live?(d>-60?d.toFixed(1):"-inf")+" dB":"-inf dB";if(lbl.textContent!==txt)lbl.textContent=txt;}
+    if(window.__tickFaceplateVisuals) window.__tickFaceplateVisuals();
     playheadTick();
   }
   ANIM.raf=requestAnimationFrame(tick);
@@ -4628,6 +4833,7 @@ function playheadTick(){
 /* ===== mixer channels ===== */
 var MX={npc:null,mic:null,sero:null,fx:null,"808":null,hihat:null,grain:null,ch:{npc:{v:100,m:false,s:false},sero:{v:100,m:false,s:false},"808":{v:100,m:false,s:false},hihat:{v:100,m:false,s:false},grain:{v:100,m:false,s:false},fx:{v:100,m:false,s:false},mic:{v:100,m:false,s:false}}};
 var PLAYABLE_MX_CH=["npc","sero","808","hihat","grain","mic"];
+window.PLAYABLE_MX_CH=PLAYABLE_MX_CH;
 function isChannelAudible(k){
   var c=MX.ch[k]; if(!c) return true;
   if(k==="fx") return !c.m;
@@ -4901,12 +5107,20 @@ function drawWave(ts){
   if(ts&&ts-_waveLast<40)return;
   _waveLast=ts||0;
   var W=wave.width,H=wave.height;wg.fillStyle="#0b1a0f";wg.fillRect(0,0,W,H);
-  wg.fillStyle="rgba(157,255,176,0.9)";
-  var bars=24,bw=W/bars;
-  for(var b=0;b<bars;b++){
-    var base=playing?(0.25+0.6*Math.abs(Math.sin((shownStep+1)*0.9+b*0.7))):0.08;
-    var h=Math.max(2,(base*(0.5+waveLevel*0.6))*H);
-    wg.fillRect(b*bw+1,(H-h)/2,bw-2,h);
+  wg.fillStyle="rgba(157,255,176,0.92)";
+  var bars=24,bw=W/bars, an=ANIM.chAn.npc, fq=ANIM.chFreq.npc;
+  if(playing && an && fq && isChannelAudible("npc")){
+    an.getByteFrequencyData(fq);
+    for(var b=0;b<bars;b++){
+      var fv=(fq[Math.min(fq.length-1, b*2)]||0)/255;
+      var h=Math.max(2, Math.min(1, fv*1.25 + waveLevel*0.25)*H*0.92);
+      wg.fillRect(b*bw+1,(H-h)/2,bw-2,h);
+    }
+  }else{
+    for(var b=0;b<bars;b++){
+      var h=Math.max(2, (0.08 + waveLevel*0.45)*H);
+      wg.fillRect(b*bw+1,(H-h)/2,bw-2,h);
+    }
   }
   if(playing&&shownStep>=0){wg.fillStyle="#ffbf55";var x=((shownStep%STEPS)/STEPS)*W;wg.fillRect(x,H-3,W/STEPS-1,3);}
   waveLevel*=0.88;
@@ -4998,7 +5212,7 @@ function bindPlayPauseButton(el){
       activePid=null;
       holdFired=true;
       suppressClickUntil=performance.now()+650;
-      restartFromBeginning();
+      stopToBeginning();
     },450);
   });
   ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
@@ -5844,8 +6058,11 @@ window.MPCTest={
 
   function renderBarControls(){
     var sl = $("mseqBarsSlider"), val = $("mseqBarsVal"), lbl = $("mseqBarLbl"), pills = $("mseqBarPills");
+    var mxSl = $("mxLoopBars"), mxVal = $("mxLoopBarsLbl");
     if(sl) sl.value = String(barStopIndex(totalBars));
     if(val) val.textContent = totalBars + (totalBars === 1 ? " BAR" : " BARS");
+    if(mxSl) mxSl.value = String(barStopIndex(totalBars));
+    if(mxVal) mxVal.textContent = totalBars + (totalBars === 1 ? " BAR" : " BARS");
     if(lbl) lbl.textContent = "BAR " + (activeBar + 1) + " / " + totalBars;
     document.querySelectorAll(".mseq-qbar").forEach(function(b){
       b.classList.toggle("on", +b.getAttribute("data-bars") === totalBars);
@@ -6051,6 +6268,7 @@ window.MPCTest={
   };
 
   if($("mseqBarsSlider")) $("mseqBarsSlider").addEventListener("input", function(){ setTotalBars(BAR_STOPS[+this.value] || DEFAULT_BARS); });
+  if($("mxLoopBars")) $("mxLoopBars").addEventListener("input", function(){ setTotalBars(BAR_STOPS[+this.value] || DEFAULT_BARS); });
   document.querySelectorAll(".mseq-qbar").forEach(function(b){
     b.addEventListener("click", function(){ setTotalBars(+b.getAttribute("data-bars")); });
   });
@@ -6934,6 +7152,7 @@ window.MPCTest={
   function playVoice(vIdx, when, vel, semi){
     audio();
     if(!ctx) return;
+    if(window.__pulseHatMeter) window.__pulseHatMeter(Math.min(1, (vel||0.85)+0.15));
     var v = VOICES[vIdx] || VOICES[0];
     var t = Math.max(ctx.currentTime, when || ctx.currentTime);
     var out = MX.hihat || busIn || ctx.destination;
@@ -7728,7 +7947,7 @@ window.MPCTest={
           if(fst[fi] && fst[fi].t === "fx") fst[fi] = null;
         }
       }
-      if($("fxStatus")) $("fxStatus").textContent = "FX & Grit pattern cleared across all bars.";
+      if($("fxStatus")) $("fxStatus").textContent = "ReMorFur pattern cleared across all bars.";
     } else if(machine === "mic"){
       if(window.__fxvAPI && window.__fxvAPI.steps){
         var mst = window.__fxvAPI.steps;
@@ -7835,12 +8054,12 @@ window.MPCTest={
   if(!modal || !grid) return;
 
   var LANE_META = {
-    npc:   {name:"NPC-27 DRUMS",    color:"#5d2aa8", cls:"npc"},
-    sero:  {name:"SERO SLICER",     color:"#185c37", cls:"sero"},
-    "808": {name:"808S SUB BASS",   color:"#1b6945", cls:"b808"},
+    npc:   {name:"NPC-27 DRUMS",    color:"#2b6ca3", cls:"npc"},
+    sero:  {name:"SERO SLICER",     color:"#6d28d9", cls:"sero"},
+    "808": {name:"808S SUB BASS",   color:"#15803d", cls:"b808"},
     hihat: {name:"HAT MAN",         color:"#9c6c0b", cls:"hihat"},
-    grain: {name:"GRAIN HAMMER",    color:"#164b94", cls:"grain"},
-    mic:   {name:"MIC / VOX",       color:"#8f1726", cls:"mic"}
+    grain: {name:"GRAIN HAMMER",    color:"#1d4ed8", cls:"grain"},
+    mic:   {name:"MIC / VOX",       color:"#991b1b", cls:"mic"}
   };
   var curLane = "npc";
   var isOpen = false;
@@ -8063,7 +8282,7 @@ window.MPCTest={
     if(introPlayed && !force) return;
     try{
       if(!introAudio){
-        introAudio = new Audio("samples/rawrack-intro.mp3?v=18");
+        introAudio = new Audio("samples/rawrack-intro.mp3?v=19");
         introAudio.preload = "auto";
         introAudio.volume = 0.92;
       }
@@ -8152,7 +8371,7 @@ window.MPCTest={
     bass:  { name:"808s", img:"skins/v8-808s.jpg", padCount:8, labels:["C","C#","D","D#","E","F","F#","G"] },
     hihat: { name:"HAT MAN", img:"skins/v8-hihat.jpg", padCount:8, labels:["CH","TK","PH","OH","CR","RD","SP","SW"] },
     grain: { name:"GRAIN HAMMER", img:"skins/v8-grainhammer.jpg", padCount:8, labels:["G1","G2","G3","G4","G5","G6","G7","G8"] },
-    fx:    { name:"FX & GRIT", img:"skins/v8-fx.jpg", padCount:4, labels:["STUTTER","FILTER","CRUSH","DELAY"] },
+    fx:    { name:"ReMorFur", img:"skins/v8-fx.jpg?v=19", padCount:4, labels:["STUTTER","FILTER","CRUSH","DELAY"] },
     mic:   { name:"MIC & AUTO-TUNE", img:"skins/v8-mic.jpg", padCount:8, labels:["P1","P2","P3","P4","P5","P6","P7","P8"] }
   };
   var cloneSeq = 1;
@@ -8468,9 +8687,11 @@ window.MPCTest={
       });
       unitEl.appendChild(rmBtn);
     }
+    if(window.__attachFaceplateVisual) window.__attachFaceplateVisual(unitEl, baseType, isClone, cloneObj);
   }
 
   function fireCloneVoice(cloneObj, padIdx, whenArg, holdMode){
+    if(window.__pulseCloneMeter && cloneObj && cloneObj.id) window.__pulseCloneMeter(cloneObj.id, 0.96);
     var bt = cloneObj.baseType;
     if(bt === "soul"){
       if(SERO && SERO.buf) return seroPlay(padIdx % NSL, 0, false, whenArg || null, !!holdMode);
@@ -8824,6 +9045,7 @@ window.MPCTest={
       { key:"sero",  name:"SERO SLICER",  unitId:"unit-soul" },
       { key:"hihat", name:"HAT MAN",      unitId:"unit-hihat" },
       { key:"grain", name:"GRAIN HAMMER", unitId:"unit-grain" },
+      { key:"fx",    name:"ReMorFur",     unitId:"unit-fx" },
       { key:"mic",   name:"MIC & TUNE",   unitId:"unit-mic" }
     ];
 
@@ -10068,7 +10290,7 @@ window.MPCTest={
 /* TDGS-17: phone landscape active-machine mode */
 (function(){
   var KEYS=["mixer","soul","mpc","bass","hihat","grain","fx","mic"];
-  var NAMES={mixer:"MIXQ",soul:"SERO",mpc:"NPC-27",bass:"808S",hihat:"HAT MAN",grain:"GRAIN HAMMER",fx:"FX",mic:"MIC"};
+  var NAMES={mixer:"MIXQ",soul:"SERO",mpc:"NPC-27",bass:"808S",hihat:"HAT MAN",grain:"GRAIN HAMMER",fx:"ReMorFur",mic:"MIC"};
   var mq=window.matchMedia("(orientation: landscape) and (max-height: 540px)");
   var lastActiveUnit=null, preLandOpen=null, landKey=null, inLand=false, openedByLand=null, landDismissed=false;
   function unitOf(t){
@@ -10174,5 +10396,310 @@ window.MPCTest={
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",sync); else sync();
 })();
 </script>
+
+<script>
+/* === TDGS-39: Collapsed Faceplate Live Visuals (LED Meters + 808S Wave + Hat Man Hit Bars + Grain Line + ReMorFur Bars) === */
+(function(){
+  var UNIT_TO_CH = { mixer:"mixer", mpc:"npc", soul:"sero", bass:"808", hihat:"hihat", grain:"grain", fx:"fx", mic:"mic" };
+  var CANVAS_TYPES = { bass:true, hihat:true, grain:true, fx:true };
+  var visuals = [];
+
+  function buildLedBar(nSegs){
+    var wrap = document.createElement("div");
+    wrap.className = "unit-vu-led";
+    var gEnd = Math.floor(nSegs * 0.58);
+    var yEnd = Math.floor(nSegs * 0.83);
+    var segs = [];
+    for(var i=0;i<nSegs;i++){
+      var seg = document.createElement("i");
+      seg.className = i < gEnd ? "g" : (i < yEnd ? "y" : "r");
+      wrap.appendChild(seg);
+      segs.push(seg);
+    }
+    return { el: wrap, segs: segs };
+  }
+
+  function attachFaceplateVisual(unitEl, baseType, isClone, cloneObj){
+    if(!unitEl || unitEl.querySelector(":scope > .unit-vis")) return;
+    var vis = document.createElement("div");
+    vis.className = "unit-vis";
+    vis.setAttribute("data-vis", baseType || "mpc");
+    vis.setAttribute("aria-hidden", "true");
+
+    var ch = UNIT_TO_CH[baseType] || "npc";
+    var useCanvas = (!isClone && !!CANVAS_TYPES[baseType]);
+    var entry = {
+      unitEl: unitEl,
+      visEl: vis,
+      baseType: baseType,
+      ch: ch,
+      isClone: !!isClone,
+      cloneObj: cloneObj || null,
+      useCanvas: useCanvas,
+      segs: null,
+      cv: null,
+      smooth: 0,
+      lit: 0
+    };
+
+    if(useCanvas){
+      var cv = document.createElement("canvas");
+      cv.className = "unit-vis-canvas";
+      cv.width = 240;
+      cv.height = 64;
+      vis.appendChild(cv);
+      entry.cv = cv;
+    } else {
+      var nSegs = (baseType === "mixer") ? 10 : 12;
+      var led = buildLedBar(nSegs);
+      vis.appendChild(led.el);
+      entry.segs = led.segs;
+    }
+    unitEl.appendChild(vis);
+    visuals.push(entry);
+  }
+  window.__attachFaceplateVisual = attachFaceplateVisual;
+
+  // Also ensure any already-wired units get attached immediately
+  document.querySelectorAll("#view-rack .unit").forEach(function(u){
+    var bt = u.dataset.zoom || "mpc";
+    attachFaceplateVisual(u, bt, u.classList.contains("is-clone"), null);
+  });
+
+  function isEntryAudible(e){
+    if(e.isClone && e.cloneObj){
+      var anySolo = (typeof PLAYABLE_MX_CH !== "undefined" && PLAYABLE_MX_CH.some(function(k){ return window.MX && MX.ch[k] && MX.ch[k].s; })) || (window.__anyCloneSolo && window.__anyCloneSolo());
+      return !e.cloneObj.muted && (!anySolo || e.cloneObj.solo);
+    }
+    if(e.ch === "mixer") return true;
+    return window.isChannelAudible ? window.isChannelAudible(e.ch) : true;
+  }
+
+  function setLedSegs(segs, lit){
+    for(var i=0;i<segs.length;i++){
+      var on = i < lit;
+      if(segs[i]._on !== on){
+        segs[i].classList.toggle("on", on);
+        segs[i]._on = on;
+      }
+    }
+  }
+
+  function drawBassWave(cv, level, audible){
+    var g = cv.getContext("2d"), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "rgba(3,12,8,0.88)";
+    g.fillRect(0, 0, W, H);
+    g.strokeStyle = "rgba(52,211,153,0.16)";
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, H/2); g.lineTo(W, H/2); g.stroke();
+
+    var an = ANIM.chAn["808"], buf = ANIM.chBuf["808"];
+    if(audible && level > 0.015 && an && buf){
+      an.getFloatTimeDomainData(buf);
+      g.save();
+      g.strokeStyle = "#34d399";
+      g.shadowColor = "#10b981";
+      g.shadowBlur = 8;
+      g.lineWidth = 2.4;
+      g.beginPath();
+      for(var x=0;x<W;x+=2){
+        var idx = Math.floor((x / W) * buf.length);
+        var v = Math.max(-1, Math.min(1, buf[idx] * 3.6));
+        var y = H/2 - v * (H * 0.43);
+        if(x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+      g.restore();
+    } else {
+      g.strokeStyle = "rgba(52,211,153,0.38)";
+      g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(0, H/2); g.lineTo(W, H/2); g.stroke();
+    }
+  }
+
+  function drawHatBars(cv, level, audible){
+    var g = cv.getContext("2d"), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "rgba(12,9,4,0.88)";
+    g.fillRect(0, 0, W, H);
+    var cols = 20, rows = 6;
+    var cw = (W - 8) / cols, rh = (H - 8) / rows;
+    var an = ANIM.chAn.hihat, fq = ANIM.chFreq.hihat;
+    if(audible && an && fq && level > 0.01){
+      an.getByteFrequencyData(fq);
+    }
+    var pulse = audible ? (ANIM.hatPulse || 0) : 0;
+    for(var c=0;c<cols;c++){
+      var fv = 0;
+      if(audible && (level > 0.01 || pulse > 0.03)){
+        var bin = fq ? (fq[Math.min(fq.length-1, 4 + c * 3)] || 0) / 255 : 0;
+        fv = Math.min(1, Math.max(bin * 1.35, level * (0.55 + 0.45 * Math.sin(c * 0.8 + performance.now() * 0.02)) + pulse * 0.55));
+      }
+      var litRows = Math.round(fv * rows);
+      for(var r=0;r<rows;r++){
+        var on = r < litRows;
+        var y = H - 4 - (r + 1) * rh + 1;
+        var x = 4 + c * cw + 1;
+        if(on){
+          g.fillStyle = (r === rows - 1) ? "#fffbeb" : (r >= rows - 2 ? "#fde047" : "#f59e0b");
+        } else {
+          g.fillStyle = "rgba(255,209,92,0.10)";
+        }
+        g.fillRect(x, y, Math.max(2, cw - 2.5), Math.max(2, rh - 2));
+      }
+    }
+  }
+
+  function drawGrainWave(cv, level, audible){
+    var g = cv.getContext("2d"), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "rgba(4,10,22,0.88)";
+    g.fillRect(0, 0, W, H);
+    // subtle center crosshair
+    g.strokeStyle = "rgba(96,165,250,0.22)";
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(0, H/2); g.lineTo(W, H/2);
+    g.moveTo(W/2, 0); g.lineTo(W/2, H);
+    g.stroke();
+
+    var an = ANIM.chAn.grain, buf = ANIM.chBuf.grain;
+    if(audible && level > 0.015 && an && buf){
+      an.getFloatTimeDomainData(buf);
+      g.save();
+      g.strokeStyle = "#7dd3fc";
+      g.shadowColor = "#38bdf8";
+      g.shadowBlur = 9;
+      g.lineWidth = 2.2;
+      g.beginPath();
+      for(var x=0;x<W;x+=2){
+        var idx = Math.floor((x / W) * buf.length);
+        var v = Math.max(-1, Math.min(1, buf[idx] * 3.8));
+        var y = H/2 - v * (H * 0.42);
+        if(x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+      g.restore();
+    } else {
+      g.strokeStyle = "rgba(125,211,252,0.38)";
+      g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(0, H/2); g.lineTo(W, H/2); g.stroke();
+    }
+  }
+
+  function drawFxBars(cv, level, audible){
+    var g = cv.getContext("2d"), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "rgba(8,10,13,0.90)";
+    g.fillRect(0, 0, W, H);
+    var cols = 3, rows = 8;
+    var cw = (W - 16) / cols, rh = (H - 10) / rows;
+    var an = ANIM.chAn.fx, fq = ANIM.chFreq.fx;
+    var vals = [0, 0, 0];
+    if(audible && level > 0.01){
+      if(an && fq){
+        an.getByteFrequencyData(fq);
+        vals[0] = Math.min(1, Math.max(level * 0.92, (fq[4] || 0) / 210));
+        vals[1] = Math.min(1, Math.max(level * 1.05, (fq[14] || 0) / 200));
+        vals[2] = Math.min(1, Math.max(level * 0.88, (fq[30] || 0) / 195));
+      } else {
+        vals = [level * 0.88, level, level * 0.92];
+      }
+    }
+    for(var c=0;c<cols;c++){
+      var lit = Math.round(vals[c] * rows);
+      for(var r=0;r<rows;r++){
+        var on = r < lit;
+        var y = H - 5 - (r + 1) * rh + 1;
+        var x = 8 + c * cw + 3;
+        if(on){
+          g.fillStyle = r >= 6 ? "#ef4444" : (r >= 4 ? "#f59e0b" : "#22c55e");
+        } else {
+          g.fillStyle = r >= 6 ? "rgba(239,68,68,0.14)" : (r >= 4 ? "rgba(245,158,11,0.14)" : "rgba(34,197,94,0.14)");
+        }
+        g.fillRect(x, y, Math.max(6, cw - 6), Math.max(3, rh - 2.5));
+      }
+    }
+  }
+
+  function clearAllFaceplateMeters(){
+    ANIM.hatPulse = 0;
+    Object.keys(ANIM.cloneEnv).forEach(function(k){ ANIM.cloneEnv[k] = 0; });
+    visuals.forEach(function(e){
+      e.smooth = 0;
+      e.lit = 0;
+      if(e.segs) setLedSegs(e.segs, 0);
+      if(e.cv){
+        if(e.baseType === "bass") drawBassWave(e.cv, 0, false);
+        else if(e.baseType === "hihat") drawHatBars(e.cv, 0, false);
+        else if(e.baseType === "grain") drawGrainWave(e.cv, 0, false);
+        else if(e.baseType === "fx") drawFxBars(e.cv, 0, false);
+      }
+      e.visEl.setAttribute("data-level", "0");
+      e.visEl.setAttribute("data-lit", "0");
+    });
+  }
+  window.__clearAllFaceplateMeters = clearAllFaceplateMeters;
+
+  window.__tickFaceplateVisuals = function(){
+    ANIM.hatPulse = (ANIM.hatPulse || 0) * 0.80;
+    if(ANIM.hatPulse < 0.01) ANIM.hatPulse = 0;
+    for(var i=visuals.length-1; i>=0; i--){
+      var e = visuals[i];
+      if(!e.unitEl || !e.unitEl.isConnected){ visuals.splice(i, 1); continue; }
+      if(e.unitEl.classList.contains("acc-open")) continue;
+
+      var audible = isEntryAudible(e);
+      var target = 0;
+      if(audible){
+        if(e.isClone && e.cloneObj){
+          var ce = ANIM.cloneEnv[e.cloneObj.id] || 0;
+          target = ce;
+          ANIM.cloneEnv[e.cloneObj.id] = ce * 0.82;
+          if(ANIM.cloneEnv[e.cloneObj.id] < 0.008) ANIM.cloneEnv[e.cloneObj.id] = 0;
+        } else {
+          target = chMeterLevel(e.ch);
+          // ReMorFur (fx): if wet FX return is active during playback, reflect live FX bus or subtle routed master energy
+          if(e.ch === "fx" && target < 0.01 && window.__transportState && window.__transportState().playing){
+            var masterL = chMeterLevel("mixer");
+            if(masterL > 0.02 && window.MX && MX.ch.fx && !MX.ch.fx.m){
+              target = masterL * Math.min(1, (MX.ch.fx.v / 100) * 0.72);
+            }
+          }
+          if(e.ch === "hihat" && ANIM.hatPulse > target) target = ANIM.hatPulse;
+        }
+      }
+
+      if(!audible){
+        e.smooth = 0;
+      } else {
+        e.smooth = target > e.smooth ? target : e.smooth + (target - e.smooth) * 0.24;
+        if(e.smooth < 0.004) e.smooth = 0;
+      }
+
+      if(e.useCanvas && e.cv){
+        if(e.baseType === "bass") drawBassWave(e.cv, e.smooth, audible);
+        else if(e.baseType === "hihat") drawHatBars(e.cv, e.smooth, audible);
+        else if(e.baseType === "grain") drawGrainWave(e.cv, e.smooth, audible);
+        else if(e.baseType === "fx") drawFxBars(e.cv, e.smooth, audible);
+        e.visEl.setAttribute("data-level", e.smooth.toFixed(3));
+        e.visEl.setAttribute("data-lit", e.smooth > 0.02 ? "1" : "0");
+      } else if(e.segs){
+        var lit = audible ? Math.round(e.smooth * e.segs.length) : 0;
+        if(audible && e.smooth > 0.025 && lit === 0) lit = 1;
+        e.lit = lit;
+        setLedSegs(e.segs, lit);
+        e.visEl.setAttribute("data-level", e.smooth.toFixed(3));
+        e.visEl.setAttribute("data-lit", String(lit));
+      }
+    }
+  };
+
+  // Draw initial clean idle state for all faceplate canvases
+  clearAllFaceplateMeters();
+})();
+</script>
+
 </body>
 </html>
