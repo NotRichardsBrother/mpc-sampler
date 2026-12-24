@@ -1450,6 +1450,95 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
   filter:drop-shadow(0 2px 6px rgba(218,176,78,.35));
 }
 
+
+/* === RAWRAX LOCAL VOICE AI (TDGS-30) === */
+#mbar{gap:4px !important;padding:7px 6px calc(9px + env(safe-area-inset-bottom)) !important;box-sizing:border-box}
+#mbar .mb-btn{padding:0 6px !important;font-size:11px !important;gap:4px !important;white-space:nowrap;flex:1 1 0}
+#mbar #mbAi{color:#ffe7a3;background:linear-gradient(180deg,#5a4518,#2d220a);border-color:#d4a843;box-shadow:0 3px 0 #141008,inset 0 1px 0 rgba(255,230,150,.32);flex:0.85 1 0}
+#mbar #mbAi:active{background:linear-gradient(180deg,#70561e,#3b2c0d)}
+#mbar #mbAi.on{color:#fff8dc;background:linear-gradient(180deg,#8a6922,#4a360e);border-color:#f2cc6b;box-shadow:0 0 12px rgba(212,168,67,.48),0 2px 0 #141008,inset 0 1px 0 rgba(255,244,195,.45)}
+#mbar #mbAi .ai-mic-ic{font-size:12px;line-height:1}
+@media (max-width:420px){
+  #mbar{gap:3px !important;padding:7px 5px calc(9px + env(safe-area-inset-bottom)) !important}
+  #mbar .mb-btn{padding:0 5px !important;font-size:10.5px !important;letter-spacing:.2px}
+  #mbBpm{padding:3px 4px;gap:2px}
+  #mbBpm button{width:22px;height:34px;font-size:16px}
+  #mbBpmVal{font-size:16px;min-width:42px}
+}
+#aiDrawer{
+  display:none;position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));
+  max-width:520px;width:100%;margin:0 auto;z-index:9998;box-sizing:border-box;
+  padding:10px 12px 12px;border-radius:14px 14px 0 0;
+  background:linear-gradient(180deg,#181510 0%,#0d0b09 100%);
+  border:1.5px solid #c99d3b;border-bottom:none;
+  box-shadow:0 -12px 32px rgba(0,0,0,.92),0 0 22px rgba(201,157,59,.2),inset 0 1px 0 rgba(255,232,160,.28);
+  color:#f3e5bd;font-family:inherit;
+}
+#aiDrawer.open{display:block;animation:aiSlideUp .18s ease-out}
+@keyframes aiSlideUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.ai-hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ai-title{display:flex;align-items:center;gap:6px;font-weight:900;font-size:12px;letter-spacing:1.8px;color:#f3d27a;text-transform:uppercase}
+.ai-title .ai-dot{width:7px;height:7px;border-radius:50%;background:#d4a843;box-shadow:0 0 8px rgba(242,204,107,.8)}
+.ai-spk-btn{
+  margin-left:auto;min-height:28px;padding:0 9px;border-radius:999px;border:1px solid #6b5320;
+  background:#1d1810;color:#b89c5a;font-size:10px;font-weight:800;letter-spacing:.6px;cursor:pointer;
+}
+.ai-spk-btn.on{background:linear-gradient(180deg,#4a3812,#2a1f09);border-color:#e0b752;color:#ffeab0}
+.ai-close{
+  width:28px;height:28px;border-radius:6px;border:1px solid #59441a;background:#1b160f;
+  color:#e8c76f;font-size:18px;line-height:1;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.ai-mic-btn{
+  width:100%;min-height:44px;border-radius:9px;border:1.5px solid #e2ba56;cursor:pointer;
+  background:linear-gradient(180deg,#6e531b 0%,#3a2b0d 100%);
+  color:#fff4cf;font-weight:900;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 3px 0 #181105,0 0 14px rgba(212,168,67,.22),inset 0 1px 0 rgba(255,240,185,.35);
+  margin-bottom:8px;box-sizing:border-box;
+}
+.ai-mic-btn:active{transform:translateY(1px)}
+.ai-mic-btn.listening{
+  background:linear-gradient(180deg,#a82b20 0%,#66150e 100%);border-color:#ff7d6b;color:#fff;
+  box-shadow:0 0 18px rgba(255,90,70,.55),inset 0 1px 0 rgba(255,200,190,.35);
+  animation:aiPulse 1s infinite;
+}
+.ai-mic-btn.unavail{opacity:.72;background:linear-gradient(180deg,#2d261a,#19150e);border-color:#695427;color:#c9b27a}
+@keyframes aiPulse{50%{box-shadow:0 0 26px rgba(255,95,75,.85),inset 0 1px 0 rgba(255,200,190,.4)}}
+.ai-row{display:flex;gap:6px;margin-bottom:8px}
+.ai-input{
+  flex:1;min-width:0;min-height:38px;padding:0 10px;border-radius:7px;border:1px solid #6b5320;
+  background:#090806;color:#fff3cc;font-size:13px;outline:none;box-sizing:border-box;
+}
+.ai-input:focus{border-color:#e8be59;box-shadow:0 0 0 2px rgba(232,190,89,.2)}
+.ai-input::placeholder{color:#7c6d4a}
+.ai-go{
+  min-width:52px;min-height:38px;padding:0 12px;border-radius:7px;border:1px solid #e2ba56;
+  background:linear-gradient(180deg,#8a6922,#4f3b11);color:#fff6d6;font-weight:900;font-size:12px;
+  letter-spacing:.8px;cursor:pointer;
+}
+.ai-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}
+.ai-chip{
+  min-height:30px;padding:4px 4px;border-radius:6px;border:1px solid #59451c;
+  background:linear-gradient(180deg,#262015,#15120c);color:#ebd088;font-size:10.5px;font-weight:800;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ai-chip:active{background:#3a2e19;border-color:#e2ba56}
+.ai-status{
+  min-height:34px;padding:7px 9px;border-radius:7px;border:1px solid #352b16;
+  background:#070a08;color:#7dff9f;font-family:"Courier New",monospace;font-size:11.5px;line-height:1.35;
+  box-shadow:inset 0 0 10px rgba(0,0,0,.85);word-break:break-word;
+}
+.ai-status.err{color:#ff9385;border-color:#5a2620}
+.ai-status .ai-said{display:block;color:#c9b27a;font-size:10.5px;margin-bottom:2px}
+@media (orientation:landscape) and (max-height:540px){
+  #aiDrawer{max-height:calc(100vh - 68px);overflow-y:auto;padding:8px 10px 10px}
+  .ai-mic-btn{min-height:36px;margin-bottom:6px;font-size:12px}
+  .ai-row{margin-bottom:6px}
+  .ai-input,.ai-go{min-height:32px}
+  .ai-chips{margin-bottom:6px}
+  .ai-status{min-height:26px;padding:5px 8px;font-size:11px}
+}
+
 </style>
 </head>
 <body class="skin-v5">
@@ -2115,11 +2204,32 @@ body.land-mode #view-grain .gh-pad{min-height:0 !important;height:100%;}
   <button class="mb-btn" id="mbPlay" type="button"><span class="leddot"></span>&#9654; PLAY</button>
   <button class="mb-btn" id="mbRec" type="button"><span class="leddot"></span>REC</button>
   <button class="mb-btn" id="mbSave" type="button">&#128190; SAVE</button>
+  <button class="mb-btn" id="mbAi" type="button" aria-expanded="false" aria-controls="aiDrawer"><span class="ai-mic-ic">&#127897;</span>AI</button>
   <div id="mbBpm">
     <button id="mbBpmDn" type="button" aria-label="BPM down">&minus;</button>
     <div><div id="mbBpmVal">90</div><small>BPM</small></div>
     <button id="mbBpmUp" type="button" aria-label="BPM up">+</button>
   </div>
+</div>
+
+<div id="aiDrawer" role="dialog" aria-label="RAWRAX Voice AI">
+  <div class="ai-hd">
+    <div class="ai-title"><span class="ai-dot"></span>RAWRAX VOICE AI</div>
+    <button id="aiSpeakToggle" class="ai-spk-btn on" type="button" aria-pressed="true">VOICE: ON</button>
+    <button id="aiCloseBtn" class="ai-close" type="button" aria-label="Close Voice AI">&times;</button>
+  </div>
+  <button id="aiMicBtn" class="ai-mic-btn" type="button"><span aria-hidden="true">&#127897;</span><span id="aiMicLbl">TAP TO TALK</span></button>
+  <div class="ai-row">
+    <input id="aiInput" class="ai-input" type="text" placeholder="Try: boom-bap 92 bpm, add reverb, load bessie smith..." autocomplete="off" spellcheck="false">
+    <button id="aiGoBtn" class="ai-go" type="button">GO</button>
+  </div>
+  <div class="ai-chips">
+    <button class="ai-chip" type="button" data-ai-cmd="drop a boom-bap at 90 bpm">Boom-Bap 90</button>
+    <button class="ai-chip" type="button" data-ai-cmd="drop a trap beat at 140 bpm">Trap 140</button>
+    <button class="ai-chip" type="button" data-ai-cmd="add 808s">Add 808s</button>
+    <button class="ai-chip" type="button" data-ai-cmd="kill all fx">Kill FX</button>
+  </div>
+  <div id="aiStatus" class="ai-status" role="status" aria-live="polite">Ready. Tap mic or type a studio command (try "help").</div>
 </div>
 
 <div id="mp3Toast" role="status" aria-live="polite"></div>
@@ -4051,7 +4161,13 @@ $("btnVinyl").addEventListener("click",function(){audio();fxState.vinyl=fxState.
 $("btnGrit").addEventListener("click",function(){audio();fxState.grit=fxState.grit>0?0:65;applyFx();renderFxUI();});
 $("btnReverb").addEventListener("click",function(){audio();fxState.reverb=fxState.reverb>0?0:45;applyFx();renderFxUI();});
 $("btnCrackle").addEventListener("click",function(){audio();fxState.crackleOn=!fxState.crackleOn;applyFx();renderFxUI();});
-$("btnFxReset").addEventListener("click",function(){fxState.vinyl=0;fxState.grit=0;fxState.reverb=0;fxState.revSize=45;fxState.lpf=100;fxState.crush=0;fxState.pixelate=0;fxState.sidechain=0;fxState.wobble=0;fxState.phaser=0;fxState.revSwell=0;fxState.delay=0;fxState.fb=35;fxState.crackleOn=false;fxState.crackle=40;applyFx();renderFxUI();});
+function resetFxDefaults(){
+  fxState.vinyl=0;fxState.grit=0;fxState.reverb=0;fxState.revSize=45;fxState.lpf=100;fxState.crush=0;fxState.pixelate=0;fxState.sidechain=0;fxState.wobble=0;fxState.phaser=0;fxState.revSwell=0;fxState.delay=0;fxState.fb=35;fxState.crackleOn=false;fxState.crackle=40;
+  fxHoldMode=false;fxActuated=false;fxRoute="all";
+  applyFxRouting();applyFx();renderFxUI();
+  if(window.syncRearFxCable) window.syncRearFxCable(fxRoute);
+}
+$("btnFxReset").addEventListener("click",resetFxDefaults);
 document.querySelectorAll("#fxRouteBtns .fx-rbtn").forEach(function(btn){
   btn.addEventListener("click",function(){
     audio();
@@ -5256,8 +5372,9 @@ window.MPCTest={
     };
   }
 
-  function applyRackSetup(data){
+  function applyRackSetup(data, opts){
     if(!data || typeof data !== "object") return false;
+    var skipFx = !!(opts && opts.skipFx);
     var barApi = window.__mseqBarAPI, bApi = window.__bassAPI, fApi = window.__fxvAPI;
     if(typeof data.bpm === "number") bpm = Math.min(180, Math.max(60, Math.round(data.bpm)));
     if(typeof data.swing === "number") swing = Math.min(60, Math.max(0, Math.round(data.swing)));
@@ -5270,7 +5387,7 @@ window.MPCTest={
         if(typeof sp.vol === "number") pads[i].vol = sp.vol;
         if(typeof sp.pitch === "number") pads[i].pitch = sp.pitch;
         if(typeof sp.trim === "number") pads[i].trim = sp.trim;
-        pads[i].atOn = !!sp.atOn;
+        pads[i].atOn = skipFx ? false : !!sp.atOn;
         pads[i].steps = new Array(MAX_STEPS).fill(false);
         if(Array.isArray(sp.steps)){
           for(var s=0;s<sp.steps.length && s<MAX_STEPS;s++) pads[i].steps[s] = !!sp.steps[s];
@@ -5346,13 +5463,20 @@ window.MPCTest={
       applyMixer();
     }
 
-    if(data.fx){
+    if(skipFx){
+      if(data.fx && data.fx.state && data.fx.state.master !== undefined){
+        fxState.master = data.fx.state.master;
+      }
+      resetFxDefaults();
+    } else if(data.fx){
       if(data.fx.state){
         Object.keys(fxState).forEach(function(k){ if(data.fx.state[k] !== undefined) fxState[k] = data.fx.state[k]; });
       }
       if(data.fx.route) fxRoute = data.fx.route;
       if(typeof data.fx.holdMode === "boolean") fxHoldMode = data.fx.holdMode;
-      renderFxUI(); applyFx();
+      fxActuated = false;
+      applyFxRouting(); renderFxUI(); applyFx();
+      if(window.syncRearFxCable) window.syncRearFxCable(fxRoute);
     }
 
     if(nameInput && data.name) nameInput.value = data.name;
@@ -5667,9 +5791,10 @@ window.MPCTest={
       var last = localStorage.getItem(LS_LAST);
       if(last){
         var found = getSavedList().find(function(x){ return x.name === last; });
-        if(found) applyRackSetup(found);
+        if(found) applyRackSetup(found, { skipFx: true });
       }
     }catch(e){}
+    resetFxDefaults();
   }
 
   window.__saveRackAPI = { capture: captureRackSetup, apply: applyRackSetup, getSavedList: getSavedList };
@@ -6757,6 +6882,794 @@ window.MPCTest={
       bootLastSavedBeat();
     }
   })();
+
+
+/* ================= TDGS-30: RAWRAX LOCAL VOICE AI + RACK COMMAND API ================= */
+(function(){
+  var UNIT_KEYS = ["mixer","soul","mpc","bass","hihat","grain","fx","mic"];
+  var speakEnabled = true;
+  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var recInst = null;
+  var isListening = false;
+  var preDuckGain = null;
+
+  function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+
+  function refreshAllViews(){
+    try{ syncTempoUI(); }catch(e){}
+    try{ renderSteps(); }catch(e){}
+    try{ if(window.__bassAPI && window.__bassAPI.render) window.__bassAPI.render(); }catch(e){}
+    try{ if(window.__hihatAPI && window.__hihatAPI.render) window.__hihatAPI.render(); }catch(e){}
+    try{ if(window.__grainAPI && window.__grainAPI.render) window.__grainAPI.render(); }catch(e){}
+    try{ if(window.__fxvAPI && window.__fxvAPI.render) window.__fxvAPI.render(); }catch(e){}
+    try{ if(window.__micLaneRender) window.__micLaneRender(); }catch(e){}
+    try{ if(window.mseqRender) window.mseqRender(); }catch(e){}
+    try{ if(window.__fsSeqAPI && window.__fsSeqAPI.refresh) window.__fsSeqAPI.refresh(); }catch(e){}
+  }
+
+  function getOpenUnits(){
+    return UNIT_KEYS.filter(function(k){
+      var el = $("view-" + k);
+      return !!(el && el.classList.contains("open"));
+    });
+  }
+
+  function getState(){
+    return {
+      bpm: bpm,
+      swing: swing,
+      playing: !!playing,
+      bars: totalBars,
+      seroLoop: SERO.name || "",
+      seroPitch: SERO.pitch || 0,
+      fx: {
+        reverb: fxState.reverb,
+        revSize: fxState.revSize,
+        grit: fxState.grit,
+        vinyl: fxState.vinyl,
+        wobble: fxState.wobble,
+        phaser: fxState.phaser,
+        sidechain: fxState.sidechain,
+        pixelate: fxState.pixelate,
+        crush: fxState.crush,
+        delay: fxState.delay,
+        fb: fxState.fb,
+        lpf: fxState.lpf,
+        revSwell: fxState.revSwell,
+        crackleOn: !!fxState.crackleOn,
+        route: fxRoute,
+        holdMode: !!fxHoldMode,
+        revWetGain: (FX && FX.revWet && FX.revWet.gain) ? FX.revWet.gain.value : 0
+      },
+      unitsOpen: getOpenUnits()
+    };
+  }
+
+  function clearNpcSteps(){
+    for(var p=0; p<NP; p++){
+      for(var s=0; s<MAX_STEPS; s++) pads[p].steps[s] = false;
+    }
+  }
+
+  function clearBassSteps(){
+    if(window.__bassAPI && window.__bassAPI.steps){
+      var bs = window.__bassAPI.steps;
+      for(var i=0; i<bs.length; i++) bs[i] = -1;
+    }
+  }
+
+  function clearHatSteps(alsoNpcHats){
+    if(window.__hihatAPI && window.__hihatAPI.steps){
+      var hs = window.__hihatAPI.steps;
+      for(var i=0; i<hs.length; i++) hs[i] = null;
+    }
+    if(alsoNpcHats){
+      [1, 5, 9, 13].forEach(function(p){
+        if(pads[p]){ for(var s=0; s<MAX_STEPS; s++) pads[p].steps[s] = false; }
+      });
+    }
+  }
+
+  function clearAllTracks(){
+    clearNpcSteps();
+    clearBassSteps();
+    clearHatSteps(false);
+    if(window.__mseqBarAPI && window.__mseqBarAPI.getSeroSteps){
+      var ss = window.__mseqBarAPI.getSeroSteps();
+      for(var i=0; i<ss.length; i++) ss[i] = null;
+    }
+    if(window.__grainAPI && window.__grainAPI.steps){
+      var gs = window.__grainAPI.steps;
+      for(var j=0; j<gs.length; j++) gs[j] = null;
+    }
+    if(window.__fxvAPI && window.__fxvAPI.steps){
+      var fs = window.__fxvAPI.steps;
+      for(var k=0; k<fs.length; k++) fs[k] = null;
+    }
+  }
+
+  function writeNpcPattern(patMap){
+    clearNpcSteps();
+    var bars = Math.max(1, totalBars || 1);
+    Object.keys(patMap).forEach(function(k){
+      var p = parseInt(k, 10);
+      if(!pads[p]) return;
+      var steps16 = patMap[k];
+      for(var b=0; b<bars; b++){
+        var off = b * STEPS;
+        for(var j=0; j<steps16.length; j++){
+          var idx = off + steps16[j];
+          if(idx < MAX_STEPS) pads[p].steps[idx] = true;
+        }
+      }
+    });
+  }
+
+  function writeBassPattern(map16){
+    if(!window.__bassAPI || !window.__bassAPI.steps) return;
+    clearBassSteps();
+    var bs = window.__bassAPI.steps;
+    var bars = Math.max(1, totalBars || 1);
+    for(var b=0; b<bars; b++){
+      var off = b * STEPS;
+      Object.keys(map16).forEach(function(st){
+        var idx = off + parseInt(st, 10);
+        if(idx < bs.length) bs[idx] = map16[st];
+      });
+    }
+  }
+
+  function writeHatPattern(map16){
+    if(!window.__hihatAPI || !window.__hihatAPI.steps) return;
+    clearHatSteps(false);
+    var hs = window.__hihatAPI.steps;
+    var bars = Math.max(1, totalBars || 1);
+    for(var b=0; b<bars; b++){
+      var off = b * STEPS;
+      Object.keys(map16).forEach(function(st){
+        var idx = off + parseInt(st, 10);
+        var spec = map16[st];
+        if(idx < hs.length) hs[idx] = { v: spec.v, div: spec.div || null, vel: spec.vel || 0.85, pitch: spec.pitch || 0 };
+      });
+    }
+  }
+
+  function generateBeat(style, customBpm, customSwing){
+    if(style === "boombap"){
+      presetName = "BOOM BAP";
+      setBpm(customBpm != null ? customBpm : 90);
+      swing = clamp(customSwing != null ? customSwing : 24, 0, 60);
+      writeNpcPattern({
+        0:  [0, 7, 10],
+        8:  [0, 10],
+        14: [4, 12],
+        1:  [0, 2, 4, 6, 8, 10, 12, 14],
+        5:  [14]
+      });
+      writeHatPattern({
+        0:{v:0,vel:0.78}, 2:{v:0,vel:0.62}, 4:{v:0,vel:0.8}, 6:{v:0,vel:0.64},
+        8:{v:0,vel:0.78}, 10:{v:0,vel:0.65}, 12:{v:0,vel:0.82}, 14:{v:3,vel:0.72}
+      });
+      writeBassPattern({ 0:0, 7:0, 10:5, 14:3 });
+    } else if(style === "trap"){
+      presetName = "TRAP";
+      setBpm(customBpm != null ? customBpm : 140);
+      swing = clamp(customSwing != null ? customSwing : 0, 0, 60);
+      writeNpcPattern({
+        12: [0, 6, 10],
+        4:  [0, 10],
+        6:  [8],
+        10: [8],
+        1:  [0, 2, 4, 6, 8, 10, 12, 14]
+      });
+      writeHatPattern({
+        0:{v:1,vel:0.86}, 2:{v:1,vel:0.76}, 3:{v:1,div:"1/32",vel:0.82},
+        4:{v:1,vel:0.85}, 6:{v:1,vel:0.74}, 7:{v:1,div:"1/16T",vel:0.88},
+        8:{v:1,vel:0.88}, 10:{v:1,vel:0.75}, 11:{v:1,div:"1/32",vel:0.84},
+        12:{v:1,vel:0.85}, 14:{v:1,div:"1/16T",vel:0.9}, 15:{v:3,vel:0.78}
+      });
+      writeBassPattern({ 0:0, 6:0, 10:7, 13:5, 14:3 });
+    } else if(style === "lofi"){
+      presetName = "LO-FI";
+      setBpm(customBpm != null ? customBpm : 84);
+      swing = clamp(customSwing != null ? customSwing : 34, 0, 60);
+      writeNpcPattern({
+        8:  [0, 9, 11],
+        2:  [4, 12],
+        14: [12],
+        1:  [0, 2, 6, 8, 10, 14],
+        5:  [15]
+      });
+      writeHatPattern({
+        0:{v:2,vel:0.62}, 2:{v:2,vel:0.5}, 6:{v:2,vel:0.58},
+        8:{v:2,vel:0.62}, 10:{v:2,vel:0.52}, 14:{v:3,vel:0.55}
+      });
+      writeBassPattern({ 0:0, 9:3, 12:7 });
+    } else if(style === "add_808s"){
+      if(bpm >= 120){
+        writeBassPattern({ 0:0, 6:0, 10:7, 13:5, 14:3 });
+      } else {
+        writeBassPattern({ 0:0, 7:0, 10:5, 14:3 });
+      }
+    } else if(style === "add_hats"){
+      writeHatPattern({
+        0:{v:1,vel:0.85}, 2:{v:1,vel:0.75}, 3:{v:1,div:"1/32",vel:0.82},
+        4:{v:1,vel:0.85}, 6:{v:1,vel:0.74}, 7:{v:1,div:"1/16T",vel:0.86},
+        8:{v:1,vel:0.86}, 10:{v:1,vel:0.76}, 11:{v:1,div:"1/32",vel:0.84},
+        12:{v:1,vel:0.85}, 14:{v:1,div:"1/16T",vel:0.9}, 15:{v:3,vel:0.76}
+      });
+    }
+    refreshAllViews();
+  }
+
+  function findLoopIndex(query){
+    if(!query) return -1;
+    var q = String(query).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    if(!q) return -1;
+    var bestIdx = -1, bestScore = 0;
+    var words = q.split(" ").filter(function(w){ return w.length > 1; });
+    for(var i=0; i<LOOPS.length; i++){
+      var hay = (LOOPS[i].name + " " + LOOPS[i].file).toLowerCase().replace(/[^a-z0-9 ]+/g, " ");
+      if(hay.indexOf(q) >= 0) return i;
+      var score = 0;
+      for(var w=0; w<words.length; w++){
+        if(hay.indexOf(words[w]) >= 0) score += words[w].length;
+      }
+      if(score > bestScore){ bestScore = score; bestIdx = i; }
+    }
+    return bestScore >= 3 ? bestIdx : -1;
+  }
+
+  function setSeroPitch(val){
+    SERO.pitch = clamp(Math.round(val), -12, 12);
+    var sl = $("seroPitch");
+    if(sl) sl.value = String(SERO.pitch);
+    var lb = $("seroPitchLbl");
+    if(lb) lb.textContent = (SERO.pitch > 0 ? "+" : "") + SERO.pitch + " st";
+    try{ syncSeroMiniKnobs(); }catch(e){}
+  }
+
+  function applyActions(actions){
+    if(!Array.isArray(actions)) return { applied: 0, state: getState() };
+    var applied = 0;
+    for(var i=0; i<actions.length; i++){
+      var a = actions[i];
+      if(!a || !a.type) continue;
+      if(a.type === "set_bpm"){
+        var nextBpm = (typeof a.delta === "number") ? (bpm + a.delta) : a.value;
+        if(typeof nextBpm === "number" && !isNaN(nextBpm)){ setBpm(nextBpm); applied++; }
+      } else if(a.type === "set_swing"){
+        var nextSw = (typeof a.delta === "number") ? (swing + a.delta) : a.value;
+        if(typeof nextSw === "number" && !isNaN(nextSw)){
+          swing = clamp(Math.round(nextSw), 0, 60);
+          syncTempoUI();
+          applied++;
+        }
+      } else if(a.type === "transport"){
+        if(a.action === "play"){ play(); applied++; }
+        else if(a.action === "stop"){ stop(); applied++; }
+        else if(a.action === "record"){ toggleRec(); applied++; }
+        else if(a.action === "save"){ if(window.openSaveModal) window.openSaveModal(); applied++; }
+        else if(a.action === "clear_beat"){ clearAllTracks(); refreshAllViews(); applied++; }
+      } else if(a.type === "generate_beat"){
+        generateBeat(a.style, a.bpm, a.swing);
+        applied++;
+      } else if(a.type === "clear_track"){
+        if(a.track === "808s") clearBassSteps();
+        else if(a.track === "drums") clearNpcSteps();
+        else if(a.track === "hats") clearHatSteps(true);
+        else if(a.track === "sero" && window.__mseqBarAPI && window.__mseqBarAPI.getSeroSteps){
+          var ss = window.__mseqBarAPI.getSeroSteps();
+          for(var q=0; q<ss.length; q++) ss[q] = null;
+        } else if(a.track === "all"){
+          clearAllTracks();
+        }
+        refreshAllViews();
+        applied++;
+      } else if(a.type === "load_sero_loop"){
+        var idx = -1;
+        if(a.random){ idx = Math.floor(Math.random() * LOOPS.length); }
+        else if(typeof a.index === "number"){ idx = clamp(Math.round(a.index), 0, LOOPS.length - 1); }
+        else if(a.query){ idx = findLoopIndex(a.query); }
+        if(idx >= 0 && LOOPS[idx]){
+          var sel = $("seroSelect");
+          if(sel) sel.value = String(idx);
+          SERO.name = LOOPS[idx].name;
+          if($("seroName")) $("seroName").textContent = LOOPS[idx].name.toUpperCase() + "  LOADING";
+          seroLoadLoop(idx, true);
+          applied++;
+        }
+      } else if(a.type === "set_sero_pitch"){
+        var nextP = (typeof a.delta === "number") ? (SERO.pitch + a.delta) : a.value;
+        if(typeof nextP === "number" && !isNaN(nextP)){ setSeroPitch(nextP); applied++; }
+      } else if(a.type === "set_fx"){
+        audio();
+        if(a.param && Object.prototype.hasOwnProperty.call(fxState, a.param)){
+          if(typeof fxState[a.param] === "boolean"){
+            fxState[a.param] = !!a.value;
+          } else {
+            var nv = (typeof a.delta === "number") ? (fxState[a.param] + a.delta) : a.value;
+            fxState[a.param] = clamp(Math.round(nv), 0, 100);
+          }
+          fxHoldMode = false;
+          applyFxRouting();
+          applyFx();
+          renderFxUI();
+          applied++;
+        }
+      } else if(a.type === "reset_fx"){
+        resetFxDefaults();
+        applied++;
+      } else if(a.type === "toggle_unit"){
+        if(a.unit === "all" && !a.open){
+          showView("rack");
+          applied++;
+        } else if(UNIT_KEYS.indexOf(a.unit) >= 0){
+          if(a.open) openUnit(a.unit, true);
+          else closeUnit(a.unit);
+          applied++;
+        }
+      }
+    }
+    return { applied: applied, state: getState() };
+  }
+
+  function normalizeText(raw){
+    return String(raw || "")
+      .toLowerCase()
+      .replace(/\b(hey|yo|ok|okay|please|rawr\s*x|raw\s*rex|raw\s*racks?|rawrax)\b/g, " ")
+      .replace(/\beight\s*(oh|o|0)\s*eight(s)?\b/g, "808s")
+      .replace(/\b8\s*oh\s*8(s)?\b/g, "808s")
+      .replace(/\bhi[\s-]*hat(s)?\b/g, "hats")
+      .replace(/\bhigh[\s-]*hat(s)?\b/g, "hats")
+      .replace(/\bboom[\s-]*bap\b/g, "boombap")
+      .replace(/\blo[\s-]*fi\b/g, "lofi")
+      .replace(/\b(8|eight)[\s-]*bit\b/g, "pixelate")
+      .replace(/\bside[\s-]*chain\b/g, "sidechain")
+      .replace(/\b(cero|siro|ceramiscer|zero\s*slicer)\b/g, "sero")
+      .replace(/\bhat\s*man\b/g, "hatman")
+      .replace(/\bgrain\s*hammer\b/g, "grainhammer")
+      .replace(/\bmix\s*quencer\b/g, "mixquencer")
+      .replace(/\bnpc[\s-]*27\b/g, "npc")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function extractBpm(s){
+    var m = s.match(/(?:at|to|bpm|tempo)\s*(\d{2,3})\b/) || s.match(/\b(\d{2,3})\s*bpm\b/);
+    if(m){
+      var v = parseInt(m[1], 10);
+      if(v >= 50 && v <= 220) return clamp(v, 60, 180);
+    }
+    return null;
+  }
+
+  function parse(raw){
+    var s = normalizeText(raw);
+    var actions = [];
+    var notes = [];
+    if(!s){
+      return { ok: false, actions: [], reply: "Say or type a command — try 'boom-bap 92 bpm' or 'help'.", normalized: "" };
+    }
+
+    // Status / Help
+    if(/\b(help|what can you do|commands)\b/.test(s)){
+      return {
+        ok: true,
+        actions: [{ type: "info", kind: "help" }],
+        reply: "Try: boom-bap 92 bpm, trap 140, lo-fi, add 808s, add hats, load bessie smith, add reverb, tape wobble, kill all fx, open sero, play, stop, save.",
+        normalized: s
+      };
+    }
+    if(/^status$|\bwhat(s| is) (the )?(status|tempo|bpm|loaded)\b/.test(s)){
+      var st = getState();
+      var onFx = ["reverb","grit","vinyl","wobble","phaser","sidechain","pixelate","crush","delay"].filter(function(k){ return st.fx[k] > 0; });
+      return {
+        ok: true,
+        actions: [{ type: "info", kind: "status" }],
+        reply: st.bpm + " BPM, swing " + st.swing + "%, " + (st.playing ? "playing" : "stopped") + ", Sero: " + (st.seroLoop || "none") + ", FX: " + (onFx.length ? onFx.join(", ") : "all off") + ".",
+        normalized: s
+      };
+    }
+
+    // Kill / Reset all FX
+    if(/\b(kill|clear|reset|turn off|disable)\s*(all\s*)?(fx|effects)\b|\b(fx|effects)\s*off\b/.test(s)){
+      actions.push({ type: "reset_fx" });
+      notes.push("All FX off");
+    }
+
+    // Clear beat / reset beat
+    if(/\b(clear|reset)\s*(the\s*)?(beat|song|all|everything)\b/.test(s)){
+      actions.push({ type: "transport", action: "clear_beat" });
+      notes.push("Beat cleared");
+    }
+
+    // Clear specific tracks
+    if(/\bclear\s*(the\s*)?(808s?|bass)\b/.test(s)){
+      actions.push({ type: "clear_track", track: "808s" });
+      notes.push("808s cleared");
+    }
+    if(/\bclear\s*(the\s*)?(drums?|npc)\b/.test(s)){
+      actions.push({ type: "clear_track", track: "drums" });
+      notes.push("Drums cleared");
+    }
+    if(/\bclear\s*(the\s*)?(hats?|hatman)\b/.test(s)){
+      actions.push({ type: "clear_track", track: "hats" });
+      notes.push("Hats cleared");
+    }
+
+    // Beat pattern generators
+    var explicitBpm = extractBpm(s);
+    if(/\bboombap\b/.test(s)){
+      var bb = explicitBpm != null ? explicitBpm : 90;
+      actions.push({ type: "generate_beat", style: "boombap", bpm: bb });
+      notes.push("Boom-bap loaded at " + bb + " BPM");
+      explicitBpm = null;
+    } else if(/\btrap\b/.test(s) && !/\btrap\s*hats?\b/.test(s)){
+      var tb = explicitBpm != null ? explicitBpm : 140;
+      actions.push({ type: "generate_beat", style: "trap", bpm: tb });
+      notes.push("Trap beat loaded at " + tb + " BPM");
+      explicitBpm = null;
+    } else if(/\b(lofi|smooth|flylo)\b/.test(s)){
+      var lb = explicitBpm != null ? explicitBpm : 84;
+      actions.push({ type: "generate_beat", style: "lofi", bpm: lb });
+      notes.push("Lo-fi groove loaded at " + lb + " BPM");
+      explicitBpm = null;
+    }
+
+    if(/\b(add|drop|give me|put)\s*(some\s*)?(808s?|bass|bassline)\b/.test(s)){
+      actions.push({ type: "generate_beat", style: "add_808s" });
+      notes.push("808s added");
+    }
+    if(/\b(add|drop|give me|put)\s*(some\s*)?(trap\s*)?(hats?|hihats?)\b|\btrap\s*hats?\b/.test(s)){
+      actions.push({ type: "generate_beat", style: "add_hats" });
+      notes.push("Hat Man pattern added");
+    }
+
+    // Tempo & Swing
+    if(explicitBpm != null){
+      actions.push({ type: "set_bpm", value: explicitBpm });
+      notes.push("BPM set to " + explicitBpm);
+    } else if(/\b(faster|speed up|bump tempo)\b/.test(s)){
+      actions.push({ type: "set_bpm", delta: 10 });
+      notes.push("Tempo +10 BPM (" + clamp(bpm + 10, 60, 180) + ")");
+    } else if(/\b(slower|slow down)\b/.test(s)){
+      actions.push({ type: "set_bpm", delta: -10 });
+      notes.push("Tempo -10 BPM (" + clamp(bpm - 10, 60, 180) + ")");
+    }
+
+    if(/\b(no|zero|clear|off)\s*swing\b|\bswing\s*off\b/.test(s)){
+      actions.push({ type: "set_swing", value: 0 });
+      notes.push("Swing 0%");
+    } else if(/\bheavy\s*swing\b/.test(s)){
+      actions.push({ type: "set_swing", value: 45 });
+      notes.push("Heavy swing (45%)");
+    } else {
+      var swm = s.match(/\bswing\s*(?:to|at)?\s*(\d{1,2})\b/);
+      if(swm){
+        var swv = clamp(parseInt(swm[1], 10), 0, 60);
+        actions.push({ type: "set_swing", value: swv });
+        notes.push("Swing " + swv + "%");
+      }
+    }
+
+    // Sero Slicer loop loading & pitch
+    if(/\brandom\s*(sero\s*)?(loop|sample)\b/.test(s)){
+      actions.push({ type: "load_sero_loop", random: true });
+      notes.push("Loading random Sero loop");
+    } else {
+      var lm = s.match(/\b(?:load|sample|pull up|switch to)\s+(?:sero\s+)?(?:loop\s+)?(.+)$/);
+      var qLoop = lm ? lm[1].trim() : s;
+      var matchedLoop = findLoopIndex(qLoop);
+      if(matchedLoop >= 0 && (lm || /\b(bessie|rainey|ethel|waters|marian|anderson|slippers|chariot|religion|ida cox|mamie|louise|frances)\b/.test(s))){
+        actions.push({ type: "load_sero_loop", index: matchedLoop });
+        notes.push("Loading " + LOOPS[matchedLoop].name);
+      }
+    }
+
+    if(/\b(reset|zero)\s*pitch\b/.test(s)){
+      actions.push({ type: "set_sero_pitch", value: 0 });
+      notes.push("Sero pitch reset to 0 st");
+    } else {
+      var pu = s.match(/\bpitch\s*up(?:\s*(\d{1,2}))?\b/);
+      var pd = s.match(/\bpitch\s*down(?:\s*(\d{1,2}))?\b/);
+      if(pu){
+        var du = pu[1] ? parseInt(pu[1], 10) : 2;
+        actions.push({ type: "set_sero_pitch", delta: du });
+        notes.push("Sero pitch +" + du + " st");
+      } else if(pd){
+        var dd = pd[1] ? parseInt(pd[1], 10) : 2;
+        actions.push({ type: "set_sero_pitch", delta: -dd });
+        notes.push("Sero pitch -" + dd + " st");
+      }
+    }
+
+    // Individual FX controls
+    var fxRules = [
+      { key: "reverb",    re: /\breverb\b/,               def: 48, step: 20, label: "Reverb" },
+      { key: "grit",      re: /\b(grit|overdrive|drive|distortion)\b/, def: 58, step: 20, label: "Grit" },
+      { key: "wobble",    re: /\b(tape\s*)?wobble\b/,    def: 55, step: 20, label: "Tape wobble" },
+      { key: "phaser",    re: /\bphaser\b/,               def: 55, step: 20, label: "Phaser" },
+      { key: "sidechain", re: /\bsidechain\b/,            def: 60, step: 20, label: "Sidechain" },
+      { key: "pixelate",  re: /\bpixelate\b/,             def: 55, step: 20, label: "Pixelate (8-bit)" },
+      { key: "vinyl",     re: /\bvinyl\b/,                def: 55, step: 20, label: "Vinyl" },
+      { key: "delay",     re: /\b(delay|echo)\b/,         def: 42, step: 18, label: "Delay" }
+    ];
+    for(var fi=0; fi<fxRules.length; fi++){
+      var fr = fxRules[fi];
+      if(fr.re.test(s)){
+        if(/\b(off|kill|remove|no|zero|disable)\b/.test(s)){
+          actions.push({ type: "set_fx", param: fr.key, value: 0 });
+          notes.push(fr.label + " off");
+        } else if(/\b(more|up|increase|boost|heavy)\b/.test(s)){
+          actions.push({ type: "set_fx", param: fr.key, delta: fr.step });
+          notes.push(fr.label + " boosted");
+        } else if(/\b(less|down|lower|light|subtle)\b/.test(s)){
+          actions.push({ type: "set_fx", param: fr.key, value: Math.round(fr.def * 0.5) });
+          notes.push("Light " + fr.label.toLowerCase());
+        } else {
+          actions.push({ type: "set_fx", param: fr.key, value: fr.def });
+          notes.push(fr.label + " on (" + fr.def + "%)");
+        }
+      }
+    }
+
+    // Open / Close machines
+    if(/\bclose\s*all\b/.test(s)){
+      actions.push({ type: "toggle_unit", unit: "all", open: false });
+      notes.push("Closed all racks");
+    } else {
+      var uAct = /\b(open|show)\b/.test(s) ? "open" : (/\b(close|hide)\b/.test(s) ? "close" : null);
+      if(uAct){
+        var unitMap = [
+          { id: "mixer", re: /\b(mixquencer|mixer|mixq)\b/ },
+          { id: "soul",  re: /\b(sero|slicer|soul)\b/ },
+          { id: "mpc",   re: /\b(npc|mpc|drums?|pads?)\b/ },
+          { id: "bass",  re: /\b(808s?|bass)\b/ },
+          { id: "hihat", re: /\b(hatman|hats?|hihat)\b/ },
+          { id: "grain", re: /\b(grainhammer|grain|synth)\b/ },
+          { id: "fx",    re: /\b(fx|effects)\b/ },
+          { id: "mic",   re: /\b(mic|microphone|vocal)\b/ }
+        ];
+        for(var ui=0; ui<unitMap.length; ui++){
+          if(unitMap[ui].re.test(s)){
+            actions.push({ type: "toggle_unit", unit: unitMap[ui].id, open: uAct === "open" });
+            notes.push((uAct === "open" ? "Opened " : "Closed ") + unitMap[ui].id.toUpperCase());
+            break;
+          }
+        }
+      }
+    }
+
+    // Transport (play / stop / record / save)
+    if(/\b(stop|pause)\b/.test(s) && !/\bstop\s*fx\b/.test(s)){
+      actions.push({ type: "transport", action: "stop" });
+      notes.push("Stopped");
+    } else if(/\b(play|start)\b/.test(s) && !/\bplay\s*mode\b/.test(s)){
+      actions.push({ type: "transport", action: "play" });
+      notes.push("Playing");
+    }
+    if(/\brecord\b/.test(s)){
+      actions.push({ type: "transport", action: "record" });
+      notes.push("Toggled record");
+    }
+    if(/\bsave(\s*beat)?\b/.test(s)){
+      actions.push({ type: "transport", action: "save" });
+      notes.push("Opened Save Beat");
+    }
+
+    if(!actions.length){
+      return {
+        ok: false,
+        actions: [],
+        reply: "Didn't catch a studio command in \"" + String(raw || "").trim() + "\". Try 'boom-bap 92 bpm', 'add reverb', 'load bessie smith', or 'help'.",
+        normalized: s
+      };
+    }
+    return {
+      ok: true,
+      actions: actions,
+      reply: notes.join(" · ") + ".",
+      normalized: s
+    };
+  }
+
+  function speakText(msg){
+    if(!speakEnabled || !msg || typeof window.speechSynthesis === "undefined") return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(msg);
+      u.rate = 1.06;
+      u.pitch = 1.0;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  function setStatus(reply, heard, isErr){
+    var el = $("aiStatus");
+    if(!el) return;
+    el.classList.toggle("err", !!isErr);
+    if(heard){
+      el.innerHTML = "";
+      var sp = document.createElement("span");
+      sp.className = "ai-said";
+      sp.textContent = "Heard: " + heard;
+      el.appendChild(sp);
+      el.appendChild(document.createTextNode(reply));
+    } else {
+      el.textContent = reply;
+    }
+  }
+
+  function exec(text, opts){
+    var res = parse(text);
+    if(res.ok && res.actions.length){
+      applyActions(res.actions);
+    }
+    setStatus(res.reply, String(text || "").trim(), !res.ok);
+    var shouldSpeak = (opts && typeof opts.speak === "boolean") ? opts.speak : speakEnabled;
+    if(shouldSpeak) speakText(res.reply);
+    return {
+      ok: res.ok,
+      actions: res.actions,
+      reply: res.reply,
+      state: getState()
+    };
+  }
+
+  function duckAudio(on){
+    if(!ctx || !masterGain) return;
+    try{
+      if(on){
+        preDuckGain = masterGain.gain.value;
+        smooth(masterGain.gain, Math.min(preDuckGain, 0.2));
+      } else if(preDuckGain != null){
+        smooth(masterGain.gain, preDuckGain);
+        preDuckGain = null;
+      }
+    }catch(e){}
+  }
+
+  function setMicUI(listening){
+    isListening = !!listening;
+    var btn = $("aiMicBtn"), lbl = $("aiMicLbl");
+    if(btn) btn.classList.toggle("listening", isListening);
+    if(lbl) lbl.textContent = isListening ? "LISTENING... TAP TO STOP" : (SpeechRec ? "TAP TO TALK" : "VOICE MIC UNAVAILABLE");
+  }
+
+  function stopListening(){
+    if(recInst){
+      try{ recInst.stop(); }catch(e){}
+    }
+    duckAudio(false);
+    setMicUI(false);
+  }
+
+  function startListening(){
+    if(!SpeechRec){
+      setStatus("Voice mic unavailable in this browser — type a command below", "", true);
+      return;
+    }
+    if(isListening){ stopListening(); return; }
+    try{
+      recInst = new SpeechRec();
+      recInst.lang = "en-US";
+      recInst.interimResults = true;
+      recInst.maxAlternatives = 1;
+      recInst.continuous = false;
+      duckAudio(true);
+      setMicUI(true);
+      setStatus("Listening... speak a RAWRAX command.", "", false);
+      var finalText = "";
+      recInst.onresult = function(ev){
+        var interim = "";
+        for(var i = ev.resultIndex; i < ev.results.length; i++){
+          var t = ev.results[i][0] ? ev.results[i][0].transcript : "";
+          if(ev.results[i].isFinal) finalText += t;
+          else interim += t;
+        }
+        var shown = (finalText || interim).trim();
+        if(shown) setStatus("Listening...", shown, false);
+      };
+      recInst.onerror = function(ev){
+        duckAudio(false);
+        setMicUI(false);
+        setStatus("Mic error (" + (ev && ev.error ? ev.error : "blocked") + ") — type a command below.", "", true);
+      };
+      recInst.onend = function(){
+        duckAudio(false);
+        setMicUI(false);
+        var cmd = finalText.trim();
+        if(cmd) exec(cmd);
+      };
+      recInst.start();
+    }catch(e){
+      duckAudio(false);
+      setMicUI(false);
+      setStatus("Voice mic unavailable in this browser — type a command below", "", true);
+    }
+  }
+
+  function openDrawer(){
+    var d = $("aiDrawer"), b = $("mbAi");
+    if(!d) return;
+    d.classList.add("open");
+    if(b){ b.classList.add("on"); b.setAttribute("aria-expanded", "true"); }
+  }
+  function closeDrawer(){
+    var d = $("aiDrawer"), b = $("mbAi");
+    stopListening();
+    if(!d) return;
+    d.classList.remove("open");
+    if(b){ b.classList.remove("on"); b.setAttribute("aria-expanded", "false"); }
+  }
+  function toggleDrawer(){
+    var d = $("aiDrawer");
+    if(d && d.classList.contains("open")) closeDrawer();
+    else openDrawer();
+  }
+
+  // Wire UI elements
+  var mbAi = $("mbAi");
+  if(mbAi) mbAi.addEventListener("click", toggleDrawer);
+  var closeBtn = $("aiCloseBtn");
+  if(closeBtn) closeBtn.addEventListener("click", closeDrawer);
+
+  var micBtn = $("aiMicBtn");
+  if(micBtn){
+    if(!SpeechRec){
+      micBtn.classList.add("unavail");
+      var ml = $("aiMicLbl");
+      if(ml) ml.textContent = "VOICE MIC UNAVAILABLE";
+    }
+    micBtn.addEventListener("click", startListening);
+  }
+
+  var spkBtn = $("aiSpeakToggle");
+  if(spkBtn){
+    spkBtn.addEventListener("click", function(){
+      speakEnabled = !speakEnabled;
+      spkBtn.classList.toggle("on", speakEnabled);
+      spkBtn.setAttribute("aria-pressed", speakEnabled ? "true" : "false");
+      spkBtn.textContent = speakEnabled ? "VOICE: ON" : "VOICE: OFF";
+      if(!speakEnabled && typeof window.speechSynthesis !== "undefined"){
+        try{ window.speechSynthesis.cancel(); }catch(e){}
+      }
+    });
+  }
+
+  var aiInput = $("aiInput"), aiGo = $("aiGoBtn");
+  function runInput(){
+    if(!aiInput) return;
+    var val = aiInput.value.trim();
+    if(!val) return;
+    aiInput.value = "";
+    exec(val);
+  }
+  if(aiGo) aiGo.addEventListener("click", runInput);
+  if(aiInput){
+    aiInput.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); runInput(); }
+    });
+  }
+
+  document.querySelectorAll("#aiDrawer .ai-chip").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var cmd = ch.getAttribute("data-ai-cmd");
+      if(cmd) exec(cmd);
+    });
+  });
+
+  window.RAWRAX_AI = {
+    getState: getState,
+    applyActions: applyActions,
+    parse: parse,
+    exec: exec,
+    open: openDrawer,
+    close: closeDrawer,
+    toggle: toggleDrawer
+  };
+})();
 
 })();
 
