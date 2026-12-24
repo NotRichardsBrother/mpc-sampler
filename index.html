@@ -3233,11 +3233,73 @@ function toggleRec(){
 /* ================= presets ================= */
 function S(str){return str.replace(/[^x.]/g,"").split("").map(function(c){return c==="x";});}
 var PRESETS={
-  boombap:{bpm:90,swing:30,p:{0:"x.......x.x.....",14:"....x.......x...",1:"x.x.x.x.x.x.x.x.",5:"..............x."}},
+  boombap:{bpm:92,swing:25,p:{0:"x.......x.x.....",14:"....x.......x...",1:"x.x.x.x.x.x.x.x.",5:"..............x."}},
   trap:{bpm:140,swing:0,p:{12:"x.....x...x.....",4:"x.....x...x.....",6:"........x.......",1:"x.xxx.x.x.xxx.xx"}},
   house:{bpm:124,swing:0,p:{0:"x...x...x...x...",10:"....x.......x...",1:"..x...x...x...x.",5:"..x...x...x...x.",3:"x..............."}},
   empty:{bpm:null,swing:null,p:{}}
 };
+function fillBassPreset(k, bars){
+  if(!window.__bassAPI || !window.__bassAPI.steps) return;
+  var bSteps = window.__bassAPI.steps;
+  bSteps.fill(-1);
+  if(k === "empty"){
+    if(window.__bassAPI.render) window.__bassAPI.render();
+    return;
+  }
+  for(var b=0; b<bars; b++){
+    var off = b * STEPS;
+    if(off + 15 >= MAX_STEPS) break;
+    if(k === "boombap"){
+      var isB = (b >= 8);
+      if(!isB){
+        // A-section (Bars 1-8): C minor 2-bar progression locked to kick
+        if(b % 2 === 0){
+          bSteps[off + 0] = 0;   // C
+          bSteps[off + 8] = 0;   // C
+          bSteps[off + 10] = 3;  // Eb
+          bSteps[off + 14] = 7;  // G
+        } else {
+          bSteps[off + 0] = 8;   // Ab
+          bSteps[off + 8] = 7;   // G
+          bSteps[off + 10] = 5;  // F
+          bSteps[off + 14] = 10; // Bb
+          if(b === 7) bSteps[off + 15] = 7; // G turnaround into B-section
+        }
+      } else {
+        // B-section (Bars 9-16): melodic lift with octave C+ & kick-locked step 3
+        if(b % 2 === 0){
+          bSteps[off + 0] = 0;   // C
+          bSteps[off + 3] = 12;  // C+ octave pop
+          bSteps[off + 8] = 10;  // Bb
+          bSteps[off + 10] = 7;  // G
+          bSteps[off + 14] = 3;  // Eb
+        } else {
+          bSteps[off + 0] = 5;   // F
+          bSteps[off + 3] = 8;   // Ab
+          bSteps[off + 8] = 7;   // G
+          bSteps[off + 10] = 10; // Bb
+          bSteps[off + 14] = 7;  // G
+          if(b === bars - 1) bSteps[off + 15] = 10; // Bb lead-in back to Bar 1 C
+        }
+      }
+    } else if(k === "trap"){
+      var tOdd = (b % 2 === 0);
+      bSteps[off + 0] = tOdd ? 0 : 8;
+      bSteps[off + 6] = tOdd ? 0 : 7;
+      bSteps[off + 10] = tOdd ? 3 : 5;
+      bSteps[off + 14] = tOdd ? 7 : 10;
+      if(b >= 8 && b % 2 === 0) bSteps[off + 12] = 12;
+    } else if(k === "house"){
+      var hRoot = (b % 4 === 0) ? 0 : (b % 4 === 1) ? 3 : (b % 4 === 2) ? 5 : 7;
+      bSteps[off + 0] = hRoot;
+      bSteps[off + 3] = hRoot;
+      bSteps[off + 6] = hRoot + 12 <= 15 ? hRoot + 12 : hRoot;
+      bSteps[off + 10] = hRoot;
+      bSteps[off + 14] = (hRoot + 7) % 12;
+    }
+  }
+  if(window.__bassAPI.render) window.__bassAPI.render();
+}
 function loadPreset(k){
   var pr=PRESETS[k];if(!pr)return;
   var bars=Math.max(1, totalBars||DEFAULT_BARS);
@@ -3251,17 +3313,31 @@ function loadPreset(k){
           if(off+j<MAX_STEPS) arr[off+j]=pat[j];
         }
       }
-      // Tasteful musical turnaround accents on bars 4, 8, 12, 16 for stock boombap
-      if(k==="boombap"){
-        for(var fb=3;fb<bars;fb+=4){
-          var fOff=fb*STEPS;
-          if(i===14 && fOff+15<MAX_STEPS) arr[fOff+15]=true;
-          if(i===5 && fOff+14<MAX_STEPS) arr[fOff+14]=true;
+    }
+    if(k==="boombap"){
+      for(var bb=0;bb<bars;bb++){
+        var bOff=bb*STEPS;
+        if(bOff+15>=MAX_STEPS) break;
+        // B-section (Bars 9-16) tighter kick pocket on step 3
+        if(i===0 && bb>=8) arr[bOff+3]=true;
+        // Turnaround fills on bars 4, 8, 12, 16
+        if(bb%4===3){
+          if(i===0) arr[bOff+7]=true;
+          if(i===14) arr[bOff+15]=true;
+          if(i===5){ arr[bOff+6]=true; arr[bOff+14]=true; }
         }
+        // Subtle Rim Shot pocket from bar 5 onward
+        if(i===2 && bb>=4){
+          arr[bOff+11]=true;
+          if(bb>=8 && bb%2===1) arr[bOff+3]=true;
+        }
+        // Section downbeat Crash on Bar 1 and Bar 9
+        if(i===3 && (bb===0 || bb===8)) arr[bOff+0]=true;
       }
     }
     pads[i].steps=arr;
   }
+  fillBassPreset(k, bars);
   if(pr.bpm){bpm=pr.bpm;}
   if(pr.swing!=null){swing=pr.swing;}
   presetName=({boombap:"BOOM BAP",trap:"TRAP",house:"HOUSE",empty:"EMPTY"})[k];
@@ -5112,7 +5188,6 @@ window.MPCTest={
   var ISBLK=[0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1];
   var bMode="808", bOct=2, bSelSemi=0, lastFreq=null, bSustain=false, activeBassStop=null;
   var bSteps=new Array(MAX_STEPS).fill(-1);
-  bSteps[0]=0; bSteps[6]=0; bSteps[10]=7; bSteps[14]=10;
 
   function midiHz(semi){
     var pitchOff = $("bPitch") ? (+$("bPitch").value) : 0;
@@ -5611,11 +5686,13 @@ window.MPCTest={
 
   function barHasAny(b){
     var off = b * STEPS;
-    var bApi = window.__bassAPI, fApi = window.__fxvAPI;
+    var bApi = window.__bassAPI, hApi = window.__hihatAPI, gApi = window.__grainAPI, fApi = window.__fxvAPI;
     for(var i=0;i<STEPS;i++){
       var g = off + i;
       if(seroSteps[g]) return true;
       if(bApi && bApi.steps[g] >= 0) return true;
+      if(hApi && hApi.steps[g]) return true;
+      if(gApi && gApi.steps[g]) return true;
       if(fApi && fApi.steps[g]) return true;
       for(var p=0;p<NP;p++){ if(pads[p] && pads[p].steps[g]) return true; }
     }
@@ -8258,8 +8335,131 @@ window.MPCTest={
   };
 })();
 
+  // === TDGS-36: FULL 16-BAR STOCK SONG (ALL CORE MACHINES LOCKED IN C MINOR @ 92 BPM) ===
+  function loadStockSong16(){
+    totalBars = DEFAULT_BARS;
+    activeBar = 0;
+    var bars = totalBars;
+
+    // 1. NPC-27 Drums + 808S Sub-Bass across all 16 bars (A-section Bars 1-8, B-section Bars 9-16)
+    loadPreset("boombap");
+
+    // 2. Hat Man: crisp syncopated hi-hat pocket in Bars 1-8, energetic rolling lift in Bars 9-16
+    if(window.__hihatAPI && window.__hihatAPI.steps){
+      var hh = window.__hihatAPI.steps;
+      hh.fill(null);
+      for(var b=0; b<bars; b++){
+        var off = b * STEPS;
+        if(off + 15 >= MAX_STEPS) break;
+        if(b < 8){
+          hh[off + 2]  = {v:1, div:null,   vel:0.55, pitch:0};
+          hh[off + 6]  = {v:0, div:null,   vel:0.65, pitch:0};
+          hh[off + 11] = {v:1, div:"1/32", vel:0.68, pitch:2};
+          hh[off + 14] = {v:3, div:null,   vel:0.55, pitch:0};
+          if(b % 4 === 3){
+            hh[off + 15] = {v:1, div:"1/32T", vel:0.75, pitch:4};
+          }
+        } else {
+          hh[off + 0]  = {v:0, div:null,   vel:0.78, pitch:0};
+          hh[off + 2]  = {v:1, div:null,   vel:0.62, pitch:1};
+          hh[off + 3]  = {v:1, div:null,   vel:0.52, pitch:0};
+          hh[off + 4]  = {v:0, div:null,   vel:0.75, pitch:0};
+          hh[off + 6]  = {v:0, div:null,   vel:0.68, pitch:0};
+          hh[off + 7]  = {v:1, div:"1/32", vel:0.74, pitch:3};
+          hh[off + 8]  = {v:0, div:null,   vel:0.80, pitch:0};
+          hh[off + 10] = {v:1, div:null,   vel:0.64, pitch:1};
+          hh[off + 11] = {v:2, div:null,   vel:0.62, pitch:0};
+          hh[off + 12] = {v:0, div:null,   vel:0.78, pitch:0};
+          hh[off + 14] = {v:3, div:null,   vel:0.64, pitch:0};
+          hh[off + 15] = {v:1, div:(b % 4 === 3 ? "1/32T" : "1/32"), vel:0.82, pitch:4};
+        }
+      }
+      if(window.__hihatAPI.render) window.__hihatAPI.render();
+    }
+
+    // 3. Sero Slicer: rhythmic soul/vocal chop phrasing across all 16 bars + preload default loop
+    if(window.__mseqBarAPI && window.__mseqBarAPI.setSeroSteps){
+      var sArr = new Array(MAX_STEPS).fill(null);
+      for(var sb=0; sb<bars; sb++){
+        var sOff = sb * STEPS;
+        if(sOff + 15 >= MAX_STEPS) break;
+        if(sb < 8){
+          if(sb % 2 === 0){
+            sArr[sOff + 0]  = {k:0, extra:0};
+            sArr[sOff + 6]  = {k:1, extra:0};
+            sArr[sOff + 10] = {k:2, extra:0};
+          } else {
+            sArr[sOff + 0]  = {k:3, extra:0};
+            sArr[sOff + 6]  = {k:4, extra:0};
+            sArr[sOff + 12] = {k:5, extra:0};
+          }
+        } else {
+          if(sb % 2 === 0){
+            sArr[sOff + 0]  = {k:4, extra:0};
+            sArr[sOff + 4]  = {k:5, extra:0};
+            sArr[sOff + 10] = {k:6, extra:0};
+            sArr[sOff + 14] = {k:7, extra:0};
+          } else {
+            sArr[sOff + 0]  = {k:2, extra:0};
+            sArr[sOff + 6]  = {k:6, extra:0};
+            sArr[sOff + 10] = {k:3, extra:0};
+            sArr[sOff + 14] = {k:1, extra:0};
+          }
+        }
+      }
+      window.__mseqBarAPI.setSeroSteps(sArr);
+    }
+    if(typeof seroLoadLoop === "function" && LOOPS && LOOPS.length){
+      var sSel = $("seroSelect");
+      if(sSel) sSel.value = "0";
+      seroLoadLoop(0, true);
+    }
+
+    // 4. Grain Hammer: warm C-minor pluck/stab accents across all 16 bars
+    if(window.__grainAPI && window.__grainAPI.steps){
+      if(window.__grainAPI.loadPreset) window.__grainAPI.loadPreset(5); // TRAP PLUCK (clean, non-muddy stabs)
+      var gh = window.__grainAPI.steps;
+      gh.fill(null);
+      for(var gb=0; gb<bars; gb++){
+        var gOff = gb * STEPS;
+        if(gOff + 15 >= MAX_STEPS) break;
+        if(gb < 4){
+          // Intro / A1: sparse C4 & G4 accents
+          gh[gOff + 0]  = {pad:0, midi:60}; // C4
+          gh[gOff + 10] = {pad:4, midi:67}; // G4
+        } else if(gb < 8){
+          // A2: fuller C minor chordal stabs
+          gh[gOff + 0]  = {pad:0, midi:60}; // C4
+          gh[gOff + 6]  = {pad:2, midi:63}; // Eb4
+          gh[gOff + 10] = {pad:4, midi:67}; // G4
+          gh[gOff + 14] = {pad:6, midi:70}; // Bb4
+        } else {
+          // B-section (Bars 9-16): melodic octave & iv-v call-and-response
+          if(gb % 2 === 0){
+            gh[gOff + 0]  = {pad:7, midi:72}; // C5
+            gh[gOff + 6]  = {pad:6, midi:70}; // Bb4
+            gh[gOff + 10] = {pad:4, midi:67}; // G4
+            gh[gOff + 14] = {pad:2, midi:63}; // Eb4
+          } else {
+            gh[gOff + 0]  = {pad:3, midi:65}; // F4
+            gh[gOff + 6]  = {pad:5, midi:68}; // Ab4
+            gh[gOff + 10] = {pad:4, midi:67}; // G4
+            gh[gOff + 14] = {pad:6, midi:70}; // Bb4
+          }
+        }
+      }
+      if(window.__grainAPI.render) window.__grainAPI.render();
+    }
+
+    if(window.__mseqBarAPI && window.__mseqBarAPI.refresh) window.__mseqBarAPI.refresh();
+    syncTempoUI();
+    resetFxDefaults();
+  }
+  window.loadStockSong16 = loadStockSong16;
+
   // Auto-preload beat from ?beat=<slug> URL param (overrides LS_LAST), or fall back to LS_LAST
   (function bootUrlBeat(){
+    loadStockSong16();
     var rawSlug = null;
     try{
       rawSlug = new URLSearchParams(window.location.search).get("beat");
