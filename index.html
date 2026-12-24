@@ -2237,6 +2237,91 @@ body.land-mode #view-mixer .mxch .hb{
 body.land-mode #view-mixer #mxStatus{
   display:none !important;
 }
+
+/* === RAWRAX v2.4: MIXQUENCER SLIM VERTICAL HARDWARE LED CHANNEL METERS === */
+#view-mixer .face .mxch{
+  grid-template-columns:78px 10px minmax(0,1fr) 40px auto !important;
+  gap:6px !important;
+}
+@media (max-width:360px){
+  #view-mixer .face .mxch{
+    grid-template-columns:66px 9px minmax(0,1fr) 36px auto !important;
+    gap:4px !important;
+  }
+}
+body.land-mode #view-mixer .mxch{
+  grid-template-columns:78px 10px minmax(0,1fr) 38px auto !important;
+  gap:5px !important;
+}
+#view-mixer .face .mxvmeter{
+  position:relative;
+  display:flex;
+  flex-direction:column-reverse;
+  align-items:stretch;
+  justify-content:space-between;
+  gap:1px;
+  width:10px;
+  height:30px;
+  padding:2px 1.5px;
+  box-sizing:border-box;
+  border-radius:3px;
+  background:linear-gradient(180deg,#05070a 0%,#0b0e14 100%);
+  border:1px solid rgba(0,0,0,.92);
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,.95),
+    inset 0 -1px 1px rgba(255,255,255,.10),
+    0 1px 0 rgba(255,255,255,.35);
+  overflow:hidden;
+  flex-shrink:0;
+  justify-self:center;
+}
+@media (max-width:360px){
+  #view-mixer .face .mxvmeter{
+    width:9px;
+    height:28px;
+  }
+}
+body.land-mode #view-mixer .face .mxvmeter{
+  width:10px;
+  height:28px;
+}
+#view-mixer .face .mxvmeter::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(90deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 42%,transparent 48%,rgba(0,0,0,.22) 100%);
+}
+#view-mixer .face .mxvmeter.is-muted{
+  opacity:.42;
+}
+#view-mixer .face .mxvmeter i{
+  flex:1 1 0;
+  display:block;
+  border-radius:1px;
+  border:0.5px solid rgba(0,0,0,.85);
+  box-shadow:inset 0 0.5px 1px rgba(0,0,0,.85);
+  transition:background .04s linear,box-shadow .06s linear;
+}
+#view-mixer .face .mxvmeter i.g{background:linear-gradient(180deg,#11261a,#0a1710);}
+#view-mixer .face .mxvmeter i.y{background:linear-gradient(180deg,#2b230b,#181306);}
+#view-mixer .face .mxvmeter i.r{background:linear-gradient(180deg,#2e1010,#1a0808);}
+#view-mixer .face .mxvmeter i.g.on{
+  background:radial-gradient(ellipse at 50% 42%,#ecfdf5 0%,#4ade80 38%,#16a34a 100%);
+  box-shadow:0 0 6px rgba(34,197,94,.95),0 0 2px #bbf7d0,inset 0 0 1.5px #fff;
+}
+#view-mixer .face .mxvmeter i.y.on{
+  background:radial-gradient(ellipse at 50% 42%,#fffbeb 0%,#facc15 40%,#ca8a04 100%);
+  box-shadow:0 0 6px rgba(250,204,21,.95),0 0 2px #fef08a,inset 0 0 1.5px #fff;
+}
+#view-mixer .face .mxvmeter i.r.on{
+  background:radial-gradient(ellipse at 50% 42%,#fff1f2 0%,#f87171 38%,#dc2626 100%);
+  box-shadow:0 0 7px rgba(239,68,68,.98),0 0 2px #fecaca,inset 0 0 1.5px #fff;
+}
+#view-mixer .face .mxvmeter i.g.pk{background:linear-gradient(180deg,#bbf7d0,#22c55e);box-shadow:0 0 5px rgba(34,197,94,.85);}
+#view-mixer .face .mxvmeter i.y.pk{background:linear-gradient(180deg,#fef08a,#eab308);box-shadow:0 0 5px rgba(234,179,8,.85);}
+#view-mixer .face .mxvmeter i.r.pk{background:linear-gradient(180deg,#fecaca,#ef4444);box-shadow:0 0 6px rgba(239,68,68,.9);}
 </style>
 </head>
 <body class="skin-v5">
@@ -2248,7 +2333,7 @@ body.land-mode #view-mixer #mxStatus{
         <img class="fp-crest-logo" src="skins/rawrax-logo-512.png" alt="RAWRAX" draggable="false">
       </div>
       <div class="fp-title">RAWRAX</div>
-      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.3</div>
+      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.4</div>
     </div>
     <nav class="fp-menu" aria-label="Studio Menu">
       <button type="button" class="fp-btn primary" id="fpEnterBtn">ENTER STUDIO</button>
@@ -2355,13 +2440,13 @@ body.land-mode #view-mixer #mxStatus{
           <input type="range" id="mxLoopBars" min="0" max="4" step="1" value="2" aria-label="Loop Length in Bars">
         </div>
         <div class="mxgrid">
-          <div class="mxch" data-ch="npc"><div class="mxname mxseq" data-seq="npc" role="button" tabindex="0" aria-label="NPC-27 sequencer">NPC-27 <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="NPC-27 volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
-          <div class="mxch" data-ch="sero"><div class="mxname mxseq" data-seq="sero" role="button" tabindex="0" aria-label="SERO SLICER sequencer">SERO SLICER <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="SERO SLICER volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
-          <div class="mxch" data-ch="808"><div class="mxname mxseq" data-seq="808" role="button" tabindex="0" aria-label="808S sequencer">808S <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="808S volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
-          <div class="mxch" data-ch="hihat"><div class="mxname mxseq" data-seq="hihat" role="button" tabindex="0" aria-label="HAT MAN sequencer">HAT MAN <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="HAT MAN volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
-          <div class="mxch" data-ch="grain"><div class="mxname mxseq" data-seq="grain" role="button" tabindex="0" aria-label="GRAIN HAMMER sequencer">GRAIN HAMMER <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="GRAIN HAMMER volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
-          <div class="mxch" data-ch="fx"><div class="mxname">ReMorFur</div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="ReMorFur volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
-          <div class="mxch" data-ch="mic"><div class="mxname mxseq" data-seq="mic" role="button" tabindex="0" aria-label="MIC sequencer">MIC <span class="mxseqpill">SEQ &#9662;</span></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="MIC volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="npc"><div class="mxname mxseq" data-seq="npc" role="button" tabindex="0" aria-label="NPC-27 sequencer">NPC-27 <span class="mxseqpill">SEQ &#9662;</span></div><div class="mxvmeter" data-ch="npc" data-level="0.000" data-lit="0" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="r"></i></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="NPC-27 volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="sero"><div class="mxname mxseq" data-seq="sero" role="button" tabindex="0" aria-label="SERO SLICER sequencer">SERO SLICER <span class="mxseqpill">SEQ &#9662;</span></div><div class="mxvmeter" data-ch="sero" data-level="0.000" data-lit="0" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="r"></i></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="SERO SLICER volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="808"><div class="mxname mxseq" data-seq="808" role="button" tabindex="0" aria-label="808S sequencer">808S <span class="mxseqpill">SEQ &#9662;</span></div><div class="mxvmeter" data-ch="808" data-level="0.000" data-lit="0" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="r"></i></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="808S volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="hihat"><div class="mxname mxseq" data-seq="hihat" role="button" tabindex="0" aria-label="HAT MAN sequencer">HAT MAN <span class="mxseqpill">SEQ &#9662;</span></div><div class="mxvmeter" data-ch="hihat" data-level="0.000" data-lit="0" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="r"></i></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="HAT MAN volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="grain"><div class="mxname mxseq" data-seq="grain" role="button" tabindex="0" aria-label="GRAIN HAMMER sequencer">GRAIN HAMMER <span class="mxseqpill">SEQ &#9662;</span></div><div class="mxvmeter" data-ch="grain" data-level="0.000" data-lit="0" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="r"></i></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="GRAIN HAMMER volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="fx"><div class="mxname">ReMorFur</div><div class="mxvmeter" data-ch="fx" data-level="0.000" data-lit="0" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="r"></i></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="ReMorFur volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
+          <div class="mxch" data-ch="mic"><div class="mxname mxseq" data-seq="mic" role="button" tabindex="0" aria-label="MIC sequencer">MIC <span class="mxseqpill">SEQ &#9662;</span></div><div class="mxvmeter" data-ch="mic" data-level="0.000" data-lit="0" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="y"></i><i class="y"></i><i class="r"></i></div><input type="range" class="mxvol" min="0" max="150" value="100" aria-label="MIC volume"><b class="mxlbl">100%</b><div class="mxbtns"><button class="hb small mxmute">MUTE</button><button class="hb small mxsolo">SOLO</button></div></div>
         </div>
         <div class="status" id="mxStatus">Tap any machine name to open its sequencer &middot; Faders, MUTE &amp; SOLO</div>
       </div>
@@ -5338,7 +5423,8 @@ function startMeterLoop(){
     if(!ctx&&!playing&&!PH.active&&_mIdle)return;
     if(ctx)ensureAnalyser();
     var m=meterLevel();var target=m?m.n:0;
-    if(!playing&&!PH.active&&target<0.002&&smooth<0.002&&vu<0.002){
+    var mxActive=window.__mxMetersActive&&window.__mxMetersActive();
+    if(!playing&&!PH.active&&!mxActive&&target<0.002&&smooth<0.002&&vu<0.002){
       if(_mIdle)return;
       smooth=0;vu=0;_mIdle=true;
     }else{
@@ -11517,9 +11603,161 @@ window.MPCTest={
       e.visEl.setAttribute("data-level", "0");
       e.visEl.setAttribute("data-lit", "0");
     });
+    clearMixquencerMeters();
     updateNpcLcd();
   }
   window.__clearAllFaceplateMeters = clearAllFaceplateMeters;
+
+  // === RAWRAX v2.4: Mixquencer Vertical Hardware Channel Meters ===
+  var mxMeterMap = new Map();
+  function ensureMixquencerMeters(){
+    var rows = document.querySelectorAll("#view-mixer .mxch");
+    var seen = new Set();
+    for(var r=0; r<rows.length; r++){
+      var row = rows[r];
+      seen.add(row);
+      var entry = mxMeterMap.get(row);
+      if(!entry || !entry.el || !entry.el.isConnected){
+        var el = row.querySelector(".mxvmeter");
+        if(!el){
+          el = document.createElement("div");
+          el.className = "mxvmeter";
+          el.setAttribute("data-ch", row.dataset.ch || "");
+          if(row.dataset.cloneId) el.setAttribute("data-clone-id", row.dataset.cloneId);
+          el.setAttribute("data-level", "0.000");
+          el.setAttribute("data-lit", "0");
+          el.setAttribute("aria-hidden", "true");
+          for(var s=0; s<8; s++){
+            var seg = document.createElement("i");
+            seg.className = s < 5 ? "g" : (s < 7 ? "y" : "r");
+            el.appendChild(seg);
+          }
+          var vol = row.querySelector(".mxvol");
+          if(vol && vol.parentNode === row) row.insertBefore(el, vol);
+          else row.appendChild(el);
+        }
+        entry = {
+          row: row,
+          el: el,
+          ch: row.dataset.ch || "",
+          cloneId: row.dataset.cloneId || "",
+          segs: el.querySelectorAll("i"),
+          smooth: 0,
+          peak: 0,
+          peakHold: 0,
+          lit: 0
+        };
+        mxMeterMap.set(row, entry);
+      }
+    }
+    mxMeterMap.forEach(function(_val, key){
+      if(!seen.has(key) || !key.isConnected) mxMeterMap.delete(key);
+    });
+  }
+
+  function clearMixquencerMeters(){
+    ensureMixquencerMeters();
+    mxMeterMap.forEach(function(e){
+      e.smooth = 0;
+      e.peak = 0;
+      e.peakHold = 0;
+      e.lit = 0;
+      setLedSegs(e.segs, 0, -1);
+      e.el.setAttribute("data-level", "0.000");
+      e.el.setAttribute("data-lit", "0");
+    });
+  }
+
+  function isMixquencerRowAudible(e){
+    if(e.cloneId && window.__getClonesRef){
+      var cl = window.__getClonesRef();
+      var anySolo = (typeof PLAYABLE_MX_CH !== "undefined" && PLAYABLE_MX_CH.some(function(k){ return window.MX && MX.ch[k] && MX.ch[k].s; })) || (window.__anyCloneSolo && window.__anyCloneSolo());
+      for(var ci=0; ci<cl.length; ci++){
+        if(cl[ci].id === e.cloneId){
+          return !cl[ci].muted && (!anySolo || !!cl[ci].solo);
+        }
+      }
+    }
+    return window.isChannelAudible ? window.isChannelAudible(e.ch) : true;
+  }
+
+  window.__mxMetersActive = function(){
+    var active = false;
+    mxMeterMap.forEach(function(e){
+      if(e.smooth > 0.004 || e.peak > 0.004) active = true;
+    });
+    return active;
+  };
+
+  function tickMixquencerMeters(){
+    var mixerEl = document.getElementById("view-mixer");
+    var mixerOpen = !!(mixerEl && (mixerEl.classList.contains("open") || mixerEl.offsetParent !== null));
+    if(!mixerOpen && !window.__mxMetersActive()) return;
+    ensureMixquencerMeters();
+    var isPlaying = !!(window.__transportState ? window.__transportState().playing : (typeof playing !== "undefined" && playing));
+    mxMeterMap.forEach(function(e){
+      var audible = isMixquencerRowAudible(e);
+      var volScale = 1;
+      if(!e.cloneId && window.MX && MX.ch && MX.ch[e.ch]){
+        volScale = Math.max(0, Math.min(1.5, (MX.ch[e.ch].v || 0) / 100));
+      }
+      e.el.classList.toggle("is-muted", !audible || volScale <= 0.001);
+
+      var target = 0;
+      if(audible && volScale > 0.001){
+        if(e.cloneId){
+          target = (ANIM.cloneEnv && ANIM.cloneEnv[e.cloneId]) ? ANIM.cloneEnv[e.cloneId] : 0;
+        } else {
+          var anLevel = chMeterLevel(e.ch);
+          var pScale = Math.min(1.2, volScale);
+          var pLevel = ((ANIM.chPulse && ANIM.chPulse[e.ch]) ? ANIM.chPulse[e.ch] : 0) * pScale;
+          target = Math.max(anLevel, pLevel);
+          if(e.ch === "hihat"){
+            var hp = (ANIM.hatPulse || 0) * pScale;
+            if(hp > target) target = hp;
+          }
+          if(e.ch === "fx" && target < 0.02 && isPlaying){
+            var masterL = Math.max(chMeterLevel("mixer"), (ANIM.chPulse && ANIM.chPulse.mixer) || 0);
+            if(masterL > 0.02 && window.MX && MX.ch.fx && !MX.ch.fx.m){
+              target = masterL * Math.min(1, (MX.ch.fx.v / 100) * 0.78);
+            }
+          }
+          target = Math.min(1, target);
+        }
+      }
+
+      if(!audible || volScale <= 0.001){
+        e.smooth = 0;
+        e.peak = 0;
+        e.peakHold = 0;
+      } else {
+        if(target >= e.smooth){
+          e.smooth = e.smooth + (target - e.smooth) * 0.68;
+        } else {
+          e.smooth = e.smooth + (target - e.smooth) * 0.22;
+        }
+        if(e.smooth < 0.004) e.smooth = 0;
+        if(e.smooth >= e.peak){
+          e.peak = e.smooth;
+          e.peakHold = 18;
+        } else if(e.peakHold > 0){
+          e.peakHold--;
+        } else {
+          e.peak = Math.max(e.smooth, e.peak - 0.035);
+        }
+      }
+
+      var lit = (audible && volScale > 0.001) ? Math.round(e.smooth * e.segs.length) : 0;
+      if(audible && volScale > 0.001 && e.smooth > 0.025 && lit === 0) lit = 1;
+      var peakIdx = (audible && volScale > 0.001 && e.peak > 0.08)
+        ? Math.min(e.segs.length - 1, Math.max(lit, Math.round(e.peak * e.segs.length) - 1))
+        : -1;
+      e.lit = lit;
+      setLedSegs(e.segs, lit, peakIdx);
+      e.el.setAttribute("data-level", e.smooth.toFixed(3));
+      e.el.setAttribute("data-lit", String(lit));
+    });
+  }
 
   window.__tickFaceplateVisuals = function(){
     ANIM.hatPulse = (ANIM.hatPulse || 0) * 0.84;
@@ -11606,6 +11844,7 @@ window.MPCTest={
         e.visEl.setAttribute("data-lit", String(lit));
       }
     }
+    tickMixquencerMeters();
   };
 
   // Draw initial clean idle state for all faceplate canvases
