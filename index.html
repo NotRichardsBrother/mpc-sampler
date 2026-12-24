@@ -1245,6 +1245,12 @@ body.land-mode #view-mpc .section .row2{display:none !important;}
 .omod-sec:first-of-type{border-top:0;padding-top:0;margin-top:0;}
 .omod-skin-active{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#1d3345,#132330);border:1px solid #4fa3d9;border-radius:6px;padding:8px 10px;font-size:11px;font-weight:900;color:#e8f6ff;letter-spacing:.7px;margin-bottom:7px;}
 .omod-skin-badge{font-size:9px;padding:2px 6px;border-radius:4px;background:#2ad484;color:#081c12;font-weight:900;}
+.omod-skin-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;}
+.omod-skin-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;border-radius:6px;border:1px solid #3f4b5e;background:linear-gradient(180deg,#252c36,#181d24);color:#d7e3f3;font:900 10.5px/1.15 "Courier New",monospace;letter-spacing:.65px;cursor:pointer;text-align:left;transition:border-color .12s,box-shadow .12s,background .12s;}
+.omod-skin-btn:active{transform:translateY(1px);}
+.omod-skin-btn .sk-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:#4b5768;border:1px solid rgba(255,255,255,.25);}
+.omod-skin-btn.active{background:linear-gradient(180deg,#1f3f58,#14293a);border-color:#5cc0ff;color:#ffffff;box-shadow:0 0 0 1px rgba(92,192,255,.35),inset 0 1px 0 rgba(255,255,255,.2);}
+.omod-skin-btn.active .sk-dot{background:#2ad484;box-shadow:0 0 6px #2ad484;border-color:#b8ffdc;}
 .omod-note{font-size:10px;line-height:1.45;color:#93a4ba;background:#11151b;border:1px solid #28313e;border-radius:6px;padding:8px 9px;}
 .omod-acts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:6px;}
 .omod-btn{width:100%;padding:10px 10px;border-radius:6px;border:1px solid #465366;background:linear-gradient(180deg,#2c3440,#1c2129);color:#e8f0fa;font:900 11px/1.2 "Courier New",monospace;letter-spacing:.7px;cursor:pointer;text-align:center;}
@@ -2242,7 +2248,7 @@ body.land-mode #view-mixer #mxStatus{
         <img class="fp-crest-logo" src="skins/rawrax-logo-512.png" alt="RAWRAX" draggable="false">
       </div>
       <div class="fp-title">RAWRAX</div>
-      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.2</div>
+      <div class="fp-sub">MODULAR BEAT RACK &middot; v2.3</div>
     </div>
     <nav class="fp-menu" aria-label="Studio Menu">
       <button type="button" class="fp-btn primary" id="fpEnterBtn">ENTER STUDIO</button>
@@ -2638,7 +2644,7 @@ body.land-mode #view-mixer #mxStatus{
     </div>
 
       <div class="unit u-gun" data-zoom="fx" id="unit-fx">
-        <img class="v5art" src="skins/v8-fx.jpg?v=20" alt="FX &amp; Grit Rack" draggable="false">
+        <img class="v5art" src="skins/v8-fx.jpg?v=2.3" alt="FX &amp; Grit Rack" draggable="false">
         <i class="handle hl"></i><i class="handle hr"></i>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="uhead"><span class="pwr red"></span><span class="uname">ReMorFur</span><span class="usub">MASTER FX &middot; DIGITAL SFX &middot; 2U</span></div>
@@ -2982,13 +2988,21 @@ body.land-mode #view-mixer #mxStatus{
       <button class="smod-x" id="optionsModalClose" type="button" aria-label="Close">&times;</button>
     </div>
     <div class="omod-sec">
-      <div class="smod-lbl">RACK SKINS</div>
-      <div class="omod-skin-active"><span>V6 RAWRAX (DEFAULT &middot; ACTIVE)</span><span class="omod-skin-badge">ACTIVE</span></div>
-      <div class="omod-note">Alternate skins (Industrial Metal, Grimy Purple, Warm Wood, UFO Graffiti) will appear here once real matched faceplate packs are installed.</div>
+      <div class="smod-lbl">SKINS</div>
+      <div class="omod-skin-active"><span id="optSkinActiveName">DEFAULT (RAWRAX)</span><span class="omod-skin-badge">ACTIVE</span></div>
+      <div class="omod-skin-grid" id="optSkinGrid" role="group" aria-label="Rack Skin Packs">
+        <button type="button" class="omod-skin-btn active" data-skin="default" aria-pressed="true"><span>DEFAULT</span><i class="sk-dot" aria-hidden="true"></i></button>
+        <button type="button" class="omod-skin-btn" data-skin="graff" aria-pressed="false"><span>GRAFF</span><i class="sk-dot" aria-hidden="true"></i></button>
+        <button type="button" class="omod-skin-btn" data-skin="alien" aria-pressed="false"><span>ALIEN</span><i class="sk-dot" aria-hidden="true"></i></button>
+        <button type="button" class="omod-skin-btn" data-skin="burnt" aria-pressed="false"><span>BURNT</span><i class="sk-dot" aria-hidden="true"></i></button>
+        <button type="button" class="omod-skin-btn" data-skin="wood" aria-pressed="false"><span>WOOD</span><i class="sk-dot" aria-hidden="true"></i></button>
+        <button type="button" class="omod-skin-btn" data-skin="sparkle" aria-pressed="false"><span>SPARKLY</span><i class="sk-dot" aria-hidden="true"></i></button>
+      </div>
     </div>
     <div class="omod-sec">
       <div class="smod-lbl">QUICK ACTIONS</div>
       <div class="omod-acts">
+        <button type="button" class="omod-btn pri" id="optMainMenu">&#8962; MAIN MENU</button>
         <button type="button" class="omod-btn pri" id="optSaveLoad">&#128190; SAVE / LOAD BEAT</button>
         <button type="button" class="omod-btn" id="optFlipRear">&#8644; FLIP TO REAR PATCH BAY</button>
         <button type="button" class="omod-btn" id="optReplayIntro">&#128266; REPLAY INTRO VOICE</button>
@@ -6471,6 +6485,180 @@ window.MPCTest={
   if($("optionsModalClose")) $("optionsModalClose").addEventListener("click", closeOptionsModal);
   if($("optionsModal")) $("optionsModal").addEventListener("click", function(e){ if(e.target === $("optionsModal")) closeOptionsModal(); });
   if($("optSaveLoad")) $("optSaveLoad").addEventListener("click", function(){ closeOptionsModal(); if(window.openSaveModal) window.openSaveModal(); });
+  if($("optMainMenu")) $("optMainMenu").addEventListener("click", function(){
+    closeOptionsModal();
+    if(window.__showFrontPage) window.__showFrontPage();
+  });
+
+  // === RAWRAX v2.3: 6-Pack Zero-Layout-Shift Skin Switcher + Persistence ===
+  (function(){
+    var SKIN_STORAGE_KEY = "rawrax_skin_pack_v1";
+    var SKIN_PACKS = {
+      "default": {
+        label: "DEFAULT (RAWRAX)",
+        shortLabel: "Default",
+        files: {
+          mixer: "skins/v8-mixquencer.jpg",
+          soul:  "skins/v8-sero.jpg",
+          mpc:   "skins/v8-npc27.jpg",
+          bass:  "skins/v8-808s.jpg",
+          hihat: "skins/v8-hihat.jpg",
+          grain: "skins/v8-grainhammer.jpg",
+          fx:    "skins/v8-fx.jpg?v=2.3",
+          mic:   "skins/v8-mic.jpg"
+        }
+      },
+      "graff": {
+        label: "GRAFF",
+        shortLabel: "GRAFF",
+        files: {
+          mixer: "skins/graff/mixer-graff-v1.jpg?v=2.3",
+          soul:  "skins/graff/sero-graff-v1.jpg?v=2.3",
+          mpc:   "skins/graff/npc27-graff-v1.jpg?v=2.3",
+          bass:  "skins/graff/808s-graff-v1.jpg?v=2.3",
+          hihat: "skins/graff/hihat-graff-v1.jpg?v=2.3",
+          grain: "skins/graff/grainhammer-graff-v1.jpg?v=2.3",
+          fx:    "skins/graff/fx-graff-v1.jpg?v=2.3",
+          mic:   "skins/graff/mic-graff-v1.jpg?v=2.3"
+        }
+      },
+      "alien": {
+        label: "ALIEN INSIGNIA",
+        shortLabel: "Alien",
+        files: {
+          mixer: "skins/alien/mixer-alien-v1.jpg?v=2.3",
+          soul:  "skins/alien/sero-alien-v1.jpg?v=2.3",
+          mpc:   "skins/alien/npc27-alien-v1.jpg?v=2.3",
+          bass:  "skins/alien/808s-alien-v1.jpg?v=2.3",
+          hihat: "skins/alien/hihat-alien-v1.jpg?v=2.3",
+          grain: "skins/alien/grainhammer-alien-v1.jpg?v=2.3",
+          fx:    "skins/alien/fx-alien-v1.jpg?v=2.3",
+          mic:   "skins/alien/mic-alien-v1.jpg?v=2.3"
+        }
+      },
+      "burnt": {
+        label: "BURNT & DENTED",
+        shortLabel: "Burnt",
+        files: {
+          mixer: "skins/burnt/mixer-burnt-v1.jpg?v=2.3",
+          soul:  "skins/burnt/sero-burnt-v1.jpg?v=2.3",
+          mpc:   "skins/burnt/npc27-burnt-v1.jpg?v=2.3",
+          bass:  "skins/burnt/808s-burnt-v1.jpg?v=2.3",
+          hihat: "skins/burnt/hihat-burnt-v1.jpg?v=2.3",
+          grain: "skins/burnt/grainhammer-burnt-v1.jpg?v=2.3",
+          fx:    "skins/burnt/fx-burnt-v1.jpg?v=2.3",
+          mic:   "skins/burnt/mic-burnt-v1.jpg?v=2.3"
+        }
+      },
+      "wood": {
+        label: "WOOD GRAIN",
+        shortLabel: "Wood",
+        files: {
+          mixer: "skins/wood/mixer-wood-v1.jpg?v=2.3",
+          soul:  "skins/wood/sero-wood-v1.jpg?v=2.3",
+          mpc:   "skins/wood/npc27-wood-v1.jpg?v=2.3",
+          bass:  "skins/wood/808s-wood-v1.jpg?v=2.3",
+          hihat: "skins/wood/hihat-wood-v1.jpg?v=2.3",
+          grain: "skins/wood/grainhammer-wood-v1.jpg?v=2.3",
+          fx:    "skins/wood/fx-wood-v1.jpg?v=2.3",
+          mic:   "skins/wood/mic-wood-v1.jpg?v=2.3"
+        }
+      },
+      "sparkle": {
+        label: "SPARKLY GLAM",
+        shortLabel: "Sparkly",
+        files: {
+          mixer: "skins/sparkle/mixer-sparkle-v1.jpg?v=2.3",
+          soul:  "skins/sparkle/sero-sparkle-v1.jpg?v=2.3",
+          mpc:   "skins/sparkle/npc27-sparkle-v1.jpg?v=2.3",
+          bass:  "skins/sparkle/808s-sparkle-v1.jpg?v=2.3",
+          hihat: "skins/sparkle/hihat-sparkle-v1.jpg?v=2.3",
+          grain: "skins/sparkle/grainhammer-sparkle-v1.jpg?v=2.3",
+          fx:    "skins/sparkle/fx-sparkle-v1.jpg?v=2.3",
+          mic:   "skins/sparkle/mic-sparkle-v1.jpg?v=2.3"
+        }
+      }
+    };
+    var UNIT_TO_TYPE = {
+      "unit-mixer": "mixer",
+      "unit-soul":  "soul",
+      "unit-mpc":   "mpc",
+      "unit-bass":  "bass",
+      "unit-hihat": "hihat",
+      "unit-grain": "grain",
+      "unit-fx":    "fx",
+      "unit-mic":   "mic"
+    };
+    var activeSkin = "default";
+
+    function getSkinImg(baseType, skinId){
+      var sid = (skinId && SKIN_PACKS[skinId]) ? skinId : activeSkin;
+      var pack = SKIN_PACKS[sid] || SKIN_PACKS["default"];
+      return pack.files[baseType] || SKIN_PACKS["default"].files[baseType] || "skins/v8-npc27.jpg";
+    }
+
+    function applyRackSkin(skinId, opts){
+      var sid = SKIN_PACKS[skinId] ? skinId : "default";
+      activeSkin = sid;
+      var pack = SKIN_PACKS[sid];
+
+      Object.keys(UNIT_TO_TYPE).forEach(function(uid){
+        var el = document.getElementById(uid);
+        if(!el) return;
+        var img = el.querySelector("img.v5art");
+        if(img){
+          var nextSrc = pack.files[UNIT_TO_TYPE[uid]];
+          if(nextSrc && img.getAttribute("src") !== nextSrc) img.setAttribute("src", nextSrc);
+        }
+      });
+
+      document.querySelectorAll(".unit.clone-unit").forEach(function(el){
+        var bt = el.dataset && el.dataset.cloneType;
+        if(!bt) return;
+        var img = el.querySelector("img.v5art");
+        if(img){
+          var nextSrc = getSkinImg(bt, sid);
+          if(nextSrc && img.getAttribute("src") !== nextSrc) img.setAttribute("src", nextSrc);
+        }
+      });
+
+      var lbl = $("optSkinActiveName");
+      if(lbl) lbl.textContent = pack.label;
+      var grid = $("optSkinGrid");
+      if(grid){
+        grid.querySelectorAll(".omod-skin-btn").forEach(function(b){
+          var isAct = b.getAttribute("data-skin") === sid;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+      }
+
+      if(!opts || opts.persist !== false){
+        try{ localStorage.setItem(SKIN_STORAGE_KEY, sid); }catch(e){}
+      }
+      if(opts && opts.announce && $("optStatus")){
+        $("optStatus").textContent = "Skin switched to " + pack.shortLabel + ".";
+      }
+      return sid;
+    }
+
+    window.__getSkinImg = getSkinImg;
+    window.__getActiveRackSkin = function(){ return activeSkin; };
+    window.__applyRackSkin = applyRackSkin;
+
+    var gridEl = $("optSkinGrid");
+    if(gridEl){
+      gridEl.addEventListener("click", function(e){
+        var btn = e.target && e.target.closest ? e.target.closest(".omod-skin-btn[data-skin]") : null;
+        if(!btn) return;
+        applyRackSkin(btn.getAttribute("data-skin"), { persist: true, announce: true });
+      });
+    }
+
+    var saved = "default";
+    try{ saved = localStorage.getItem(SKIN_STORAGE_KEY) || "default"; }catch(e){}
+    applyRackSkin(saved, { persist: false, announce: false });
+  })();
   if($("optFlipRear")) $("optFlipRear").addEventListener("click", function(){ closeOptionsModal(); toggleRear(); });
   if($("optResetFx")) $("optResetFx").addEventListener("click", function(){
     if($("btnFxReset")) $("btnFxReset").click();
@@ -9021,7 +9209,7 @@ window.MPCTest={
     bass:  { name:"808s", img:"skins/v8-808s.jpg", padCount:8, labels:["C","C#","D","D#","E","F","F#","G"] },
     hihat: { name:"HAT MAN", img:"skins/v8-hihat.jpg", padCount:8, labels:["CH","TK","PH","OH","CR","RD","SP","SW"] },
     grain: { name:"GRAIN HAMMER", img:"skins/v8-grainhammer.jpg", padCount:8, labels:["G1","G2","G3","G4","G5","G6","G7","G8"] },
-    fx:    { name:"ReMorFur", img:"skins/v8-fx.jpg?v=20", padCount:4, labels:["STUTTER","FILTER","CRUSH","DELAY"] },
+    fx:    { name:"ReMorFur", img:"skins/v8-fx.jpg?v=2.3", padCount:4, labels:["STUTTER","FILTER","CRUSH","DELAY"] },
     mic:   { name:"MIC & AUTO-TUNE", img:"skins/v8-mic.jpg", padCount:8, labels:["P1","P2","P3","P4","P5","P6","P7","P8"] }
   };
   var cloneSeq = 1;
@@ -9343,7 +9531,8 @@ window.MPCTest={
     unitEl.className = "unit clone-unit";
     unitEl.dataset.cloneId = cid;
     unitEl.dataset.cloneType = baseType;
-    unitEl.innerHTML = '<img class="v5art" src="' + meta.img + '" alt="' + meta.name + ' #' + num + '" draggable="false"><span class="openbadge" aria-hidden="true">&#9662; OPEN</span>';
+    var cloneImgSrc = (window.__getSkinImg ? window.__getSkinImg(baseType) : meta.img);
+    unitEl.innerHTML = '<img class="v5art" src="' + cloneImgSrc + '" alt="' + meta.name + ' #' + num + '" draggable="false"><span class="openbadge" aria-hidden="true">&#9662; OPEN</span>';
 
     // Expandable panel (ZERO duplicate IDs!)
     var expEl = document.createElement("div");
